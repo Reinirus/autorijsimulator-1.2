@@ -1,0 +1,35 @@
+{
+  "name": "Autorijsimulator M5C — besloten thuistest",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "remoteUser": "node",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "4gb"
+  },
+  "forwardPorts": [
+    4173
+  ],
+  "portsAttributes": {
+    "4173": {
+      "label": "Autorijsimulator — thuistest",
+      "onAutoForward": "openBrowser",
+      "protocol": "http",
+      "requireLocalPort": true
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postCreateCommand": "bash .devcontainer/start-preview.sh",
+  "postStartCommand": "bash .devcontainer/start-preview.sh",
+  "postAttachCommand": "bash .devcontainer/start-preview.sh",
+  "waitFor": "postStartCommand",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "remote.autoForwardPorts": true,
+        "remote.restoreForwardedPorts": true
+      }
+    }
+  }
+}

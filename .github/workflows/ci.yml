@@ -22,3 +22,30 @@ jobs:
       - run: npm run test:pages
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/
+  home-windows:
+    name: Windows thuistest (${{ matrix.browser }})
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, msedge]
+    env:
+      HOME_BROWSER_CHANNEL: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          BASE_PATH: /
+      - run: npx playwright install ${{ matrix.browser }}
+      - run: npm run test:home -- tests/e2e/progress.spec.ts tests/e2e/displays.spec.ts tests/home/preview.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-thuistest-${{ matrix.browser }}
+          path: test-results-home/
+          retention-days: 7

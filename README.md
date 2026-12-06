@@ -2,6 +2,36 @@
 
 **DEMO — NIET CBR-GECERTIFICEERD. Geen vervanging voor rijles.** Milestone 1 blijft formeel open voor hardware- en duurtests. De gebruiker heeft de ontwikkeling van Milestone 2 en 3 uitdrukkelijk toegestaan terwijl die acceptatie openstaat.
 
+## Besloten thuispreview zonder commando’s
+
+[Open of hervat je persoonlijke thuistest in GitHub Codespaces](https://codespaces.new/Reinirus/autorijsimulator-1.2/tree/codex/m5c-thuispreview?quickstart=1).
+
+Meld je aan bij GitHub. Kies de eerste keer **Create codespace**. De cloudcomputer
+zet de app automatisch klaar en opent poort **4173** in een apart browsertabblad.
+Lukt automatisch openen niet: **Ports → 4173 → Open in Browser**.
+Laat **Port Visibility** op **Private**. Er is geen CMD of installatie op de laptop
+nodig. Stop na het testen je Codespace via het menu op github.com/codespaces;
+alleen het app-tabblad sluiten is niet hetzelfde als stoppen.
+
+De preview gebruikt de werkende branch `milestone-5c-rapportage`, gecontroleerd
+op `6e856aad7fdb2118f37d5321453decc3fbfbf1b6`, met uitsluitend de preview,
+handleiding en extra controles op ontwikkelbranch `codex/m5c-thuispreview`.
+Er is niets gemerged en GitHub Pages wordt niet gestart.
+
+[Handleiding in gewone taal](public/THUISTEST.html) (na opstarten ook op
+`/THUISTEST.html`). De handleiding beschrijft alle tien missies, theorie,
+bewegende gevaarherkenning, het leerlingdashboard, JSON/CSV-downloads,
+importeren, gedeelde laptops en de drie schermmodi.
+
+Codespaces heeft een inbegrepen persoonlijk tegoed en kan daarboven kosten
+rekenen als betalen is ingeschakeld. Controleer je GitHub-budget; zie de
+[officiële gebruiksvoorwaarden en quota](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces).
+Dit is een startlink; er wordt vanuit deze wijziging geen cloudcomputer op jouw
+account aangemaakt. De definitieve privé-app-URL bestaat pas nadat jij de
+Codespace hebt aangemaakt. Bewaar die URL en gebruik daarna dezelfde Codespace
+voor dezelfde browseropslag. Exporteer altijd je JSON voordat je gegevens wist
+of van browser, laptop of Codespace wisselt.
+
 ## Milestone 5B — bewegende gevaarherkenning
 
 De knop **Gevaarherkenning in beweging** opent tien korte 3D-situaties. Kies leerstand met uitleg of oefentoets met uitleg achteraf. Bekijk de film en doorloop Kijk, Voorspel en Beslis. De rijmissie wacht tijdens de les; pauze/herhaling en toetsenbordbediening zijn beschikbaar. Alleen het laatste complete anonieme resultaat wordt lokaal bewaard. Conceptinhoud, nog niet menselijk juridisch of didactisch gevalideerd.
