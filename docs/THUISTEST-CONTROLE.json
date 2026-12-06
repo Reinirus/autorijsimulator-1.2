@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-06",
+  "baseBranch": "milestone-5c-rapportage",
+  "baseCommit": "6e856aad7fdb2118f37d5321453decc3fbfbf1b6",
+  "developmentBranch": "codex/m5c-thuispreview",
+  "startURL": "https://codespaces.new/Reinirus/autorijsimulator-1.2/tree/codex/m5c-thuispreview?quickstart=1",
+  "baseActionsRun": "https://github.com/Reinirus/autorijsimulator-1.2/actions/runs/43026717716",
+  "sourceCodeChanged": false,
+  "localChecks": {
+    "unitTests": 222,
+    "unitFiles": 22,
+    "browserTestsOnBuiltPreview": 39,
+    "browser": "installed Chromium 156 on Linux, headless software renderer",
+    "lint": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "lifecycleStartAndRepeatedAttach": "passed",
+    "downloadedJSONImportInCleanBrowser": "passed",
+    "screenModes": [
+      "single",
+      "span",
+      "windows"
+    ],
+    "startAndDriveMissions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "windowsChecks": {
+    "browsers": [
+      "Google Chrome",
+      "Microsoft Edge"
+    ],
+    "where": "GitHub Actions windows-latest",
+    "results": "See the latest Kwaliteitscontrole run for this development branch; do not infer Windows success from the Linux test."
+  },
+  "limitations": [
+    "No personal Codespace has been created or billed from this change. The user must sign in and create it once.",
+    "GitHub private port forwarding is platform authentication; no shared password is stored in this public repository. Keep port 4173 Private.",
+    "Local production preview tested; the actual Codespaces create/resume/open-browser sequence still needs the owner’s first run.",
+    "No physical Windows school laptop, managed download policy or three physical monitors were available here.",
+    "Software rendering on this Cloud computer was roughly 17 FPS single screen and 8 FPS with three windows; no school GPU performance claim.",
+    "The repo application source and all working mission, question, hazard and storage code are unchanged. Existing baseline CI was green."
+  ]
+}

@@ -1,5 +1,5 @@
 import {defineConfig} from '@playwright/test';
-const channel=process.env.HOME_BROWSER_CHANNEL==='msedge'?'msedge':undefined;
+const channel=process.env.HOME_BROWSER_CHANNEL==='msedge'?'msedge':process.env.HOME_BROWSER_CHANNEL==='chrome'?'chrome':undefined;
 export default defineConfig({
  workers:1,testDir:'./tests',testMatch:['home/**/*.spec.ts','e2e/progress.spec.ts','e2e/displays.spec.ts','e2e/theory.spec.ts','e2e/hazards.spec.ts'],outputDir:'test-results-home',
  reporter:[['list'],['json',{outputFile:'test-results-home/results.json'}]],
