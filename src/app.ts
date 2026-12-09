@@ -42,6 +42,7 @@ function frame(now:number){const elapsed=(now-previous)/1000;previous=now;const 
  animation=requestAnimationFrame(frame);
 }
 document.querySelector('#reverseGear')!.addEventListener('click',()=>{
+ (document.querySelector('#reverseGear') as HTMLButtonElement).blur();
  keyboard.clear();
  simulator.setInput(keyboard.snapshot());
  const gear=simulator.state.gear==='R'?'D':'R';
