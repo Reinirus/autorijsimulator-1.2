@@ -71,7 +71,7 @@ npm ci
 npm run dev
 ```
 
-Open de lokale Vite-URL. Start de missie. W/↑ gas, S/↓/spatie rem, A/← en D/→ sturen. Laat toetsen los om gas/stuurinput te beëindigen; de auto rolt uit. Bij focusverlies wordt de bediening gewist. Bestuur vanuit het middenvenster.
+Open de lokale Vite-URL. Start de missie. W/↑ vooruit; ↓/Z eerst remmen en daarna achteruit. S/spatie is uitsluitend remmen. A/← en D/→ sturen. Na handmatig R kiezen geeft W/↑ gas in R. Laat toetsen los om gas/stuurinput te beëindigen; de auto rolt uit. Bij focusverlies wordt de bediening gewist. Bestuur vanuit het middenvenster.
 
 ## Schermmodi
 
