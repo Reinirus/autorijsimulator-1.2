@@ -1,9 +1,12 @@
 import type {InputState,VehicleState} from './state';
-export const VEHICLE={acceleration:2.6,braking:6,drag:0.55,maxSpeed:18,steerRate:1.7,maxSteer:0.52,wheelBase:2.5} as const;
+export const VEHICLE={acceleration:2.6,braking:6,drag:0.55,maxSpeed:18,steerRate:0.85,maxSteer:0.52,wheelBase:2.5} as const;
 export function integrateVehicle(v:VehicleState,input:InputState,dt:number,gear:'D'|'R'='D'):VehicleState {
  if(!(dt>0 && dt<=0.1)) throw new Error('Ongeldige fysicastap');
- const target=(Number(input.right)-Number(input.left))*VEHICLE.maxSteer;
- const delta=Math.max(-VEHICLE.steerRate*dt,Math.min(VEHICLE.steerRate*dt,target-v.steering));
+ // Steering remains available for parking; lateral acceleration limits fast turns.
+ const maxAngle=Math.min(VEHICLE.maxSteer,Math.atan(3.2*VEHICLE.wheelBase/Math.max(1,v.speed*v.speed)));
+ const target=(Number(input.right)-Number(input.left))*maxAngle;
+ const rate=target===0?1.15:VEHICLE.steerRate;
+ const delta=Math.max(-rate*dt,Math.min(rate*dt,target-v.steering));
  const steering=v.steering+delta;
  const direction=gear==='R'?-1:1;
  const magnitude=Math.abs(v.speed);
