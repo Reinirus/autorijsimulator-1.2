@@ -15,6 +15,7 @@ import {DEFAULT_CALIBRATION,panels,type Calibration,type Side} from '../displays
 import {configureCamera} from '../displays/cameras';
 import type {WorldState} from '../core/state';
 export class DrivingView{
+ private lastFrameKey='';
  readonly profile={frames:0,mirrorRenderMs:0,readbackMs:0,copyMs:0,paintMs:0};
  readonly renderer:THREE.WebGLRenderer;private scene:THREE.Scene;private camera:THREE.PerspectiveCamera;
  private sideCameras={links:new THREE.PerspectiveCamera(72,1,.08,180),rechts:new THREE.PerspectiveCamera(72,1,.08,180)};
@@ -41,6 +42,8 @@ export class DrivingView{
  }
  render(s:WorldState,mirrorElements:Record<'links'|'rechts'|'binnen',HTMLCanvasElement>|null,options:{mode?:'single'|'span';side?:Side;calibration?:Calibration;exterior?:boolean}={}):void {
  const {vehicle:v}=s;const config=options.calibration??DEFAULT_CALIBRATION;
+ // Keep the last real image when nothing changed: pause/dialogs must not keep the GPU busy.
+ const frameKey=JSON.stringify([s.clock,s.vehicle,s.gear,s.indicator,s.input.brake,s.light,s.scenario?.id,s.mission?.id,s.course?.seed,options,this.renderer.domElement.clientWidth,this.renderer.domElement.clientHeight]);if(frameKey===this.lastFrameKey)return;this.lastFrameKey=frameKey;
  this.playerCar.position.set(v.x,0,v.z);
  this.playerCar.rotation.y=-v.heading;
  this.reverseMaterial.color.set(s.gear==='R'?'#ffffff':'#696e73');

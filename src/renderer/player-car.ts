@@ -22,7 +22,7 @@ export function makePlayerCar(reverse:THREE.Material,brake:THREE.Material,color=
  outline.lineTo(.85,-1.56);
  outline.quadraticCurveTo(.85,-1.84,.68,-1.88);
  outline.closePath();
- const body=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.56,bevelSize:.065,bevelThickness:.06,bevelSegments:3,steps:1}),paint);
+ const body=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.56,bevelSize:.065,bevelThickness:.06,bevelSegments:3,curveSegments:8,steps:1}),paint);
  body.rotation.x=-Math.PI/2;
  body.position.y=.36;
  car.add(body);
@@ -48,11 +48,11 @@ export function makePlayerCar(reverse:THREE.Material,brake:THREE.Material,color=
   }
   box(.23,.11,.19,side*.85,1.06,-.89,trim);
   for(const z of [-1.22,1.22]){
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.23,28),tyre);
+   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.23,20),tyre);
    wheel.rotation.z=Math.PI/2;
    wheel.position.set(side*.91,.34,z);
    car.add(wheel);
-   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.235,.235,.025,20),metal);
+   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.235,.235,.025,16),metal);
    rim.rotation.z=Math.PI/2;
    rim.position.set(side*1.033,.34,z);
    car.add(rim);

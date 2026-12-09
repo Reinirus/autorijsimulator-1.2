@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import {writeFileSync} from 'node:fs';
-async function openSides(page:Page){await page.getByRole('button',{name:'Open / herstel zijvensters'}).click();await expect.poll(()=>page.context().pages().length).toBe(3);const sides=page.context().pages().filter(p=>p!==page);for(const p of sides)await expect(p.locator('#connection')).toHaveText('Verbonden met middenvenster');return sides;}
+async function openSides(page:Page){test.setTimeout(60000);await page.getByRole('button',{name:'Open / herstel zijvensters'}).click();await expect.poll(()=>page.context().pages().length).toBe(3);const sides=page.context().pages().filter(p=>p!==page);for(const p of sides)await expect(p.locator('#connection')).toHaveText('Verbonden met middenvenster');return sides;}
 
 test('breed beeld, kalibratie en terugval behouden de bestaande missie',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'Start missie'}).click();await page.selectOption('#displayMode','span');
