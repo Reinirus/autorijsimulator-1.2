@@ -1,3 +1,5 @@
+import {detailWorld} from '../world/detail';
+import {detailedBike,animateRoadUser} from '../world/road-users';
 import {makePlayerCar} from './player-car';
 import {COURSES} from '../missions/advanced-course';
 import {configureCourseVisibility} from '../world/advanced';
@@ -13,6 +15,7 @@ import {DEFAULT_CALIBRATION,panels,type Calibration,type Side} from '../displays
 import {configureCamera} from '../displays/cameras';
 import type {WorldState} from '../core/state';
 export class DrivingView{
+ private lastFrameKey='';
  readonly profile={frames:0,mirrorRenderMs:0,readbackMs:0,copyMs:0,paintMs:0};
  readonly renderer:THREE.WebGLRenderer;private scene:THREE.Scene;private camera:THREE.PerspectiveCamera;
  private sideCameras={links:new THREE.PerspectiveCamera(72,1,.08,180),rechts:new THREE.PerspectiveCamera(72,1,.08,180)};
@@ -27,7 +30,7 @@ export class DrivingView{
  constructor(canvas:HTMLCanvasElement){
  this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
- this.scene=new THREE.Scene();buildWorld(this.scene);for(const object of [...this.scene.children])this.baseWorld.add(object);this.scene.add(this.baseWorld);
+ this.scene=new THREE.Scene();buildWorld(this.scene);detailWorld(this.scene);for(const object of [...this.scene.children])this.baseWorld.add(object);this.scene.add(this.baseWorld);
  this.scene.add(new THREE.HemisphereLight('#f4f7ff','#52663e',2.0));const sun=new THREE.DirectionalLight('#fff6e8',2.5);sun.position.set(8,18,20);this.scene.add(sun);
  this.camera=new THREE.PerspectiveCamera(72,1,.08,180);
  this.playerCar=makePlayerCar(this.reverseMaterial,this.brakeMaterial);
@@ -39,6 +42,8 @@ export class DrivingView{
  }
  render(s:WorldState,mirrorElements:Record<'links'|'rechts'|'binnen',HTMLCanvasElement>|null,options:{mode?:'single'|'span';side?:Side;calibration?:Calibration;exterior?:boolean}={}):void {
  const {vehicle:v}=s;const config=options.calibration??DEFAULT_CALIBRATION;
+ // Keep the last real image when nothing changed: pause/dialogs must not keep the GPU busy.
+ const frameKey=JSON.stringify([s.clock,s.vehicle,s.gear,s.indicator,s.input.brake,s.light,s.scenario?.id,s.mission?.id,s.course?.seed,options,this.renderer.domElement.clientWidth,this.renderer.domElement.clientHeight]);if(frameKey===this.lastFrameKey)return;this.lastFrameKey=frameKey;
  this.playerCar.position.set(v.x,0,v.z);
  this.playerCar.rotation.y=-v.heading;
  this.reverseMaterial.color.set(s.gear==='R'?'#ffffff':'#696e73');
@@ -48,11 +53,11 @@ export class DrivingView{
  this.renderer.setPixelRatio(Math.min(devicePixelRatio,config.pixelRatio));
  this.camera.position.set(v.x+.35*Math.sin(v.heading),1.55,v.z-.35*Math.cos(v.heading));this.camera.rotation.order='YXZ';this.camera.rotation.set(-.03,-v.heading,0);
  updateMirrorCameras(this.mirrors,v);
- const id=s.mission?'mission-'+s.mission.id:s.scenario?.id??'';if(id!==this.scenarioId){if(this.scenarioRoad)disposeGroup(this.scenarioRoad);this.scenarioRoad=s.mission?buildMissionRoad(s.mission.id):id?buildScenarioRoad(s.scenario!.id):null;if(this.scenarioRoad)this.scene.add(this.scenarioRoad);this.scenarioId=id;}
+ const id=s.mission?'mission-'+s.mission.id:s.scenario?.id??'';if(id!==this.scenarioId){if(this.scenarioRoad)disposeGroup(this.scenarioRoad);this.scenarioRoad=s.mission?buildMissionRoad(s.mission.id):id?buildScenarioRoad(s.scenario!.id):null;if(this.scenarioRoad){detailWorld(this.scenarioRoad);this.scene.add(this.scenarioRoad);}this.scenarioId=id;}
  updateSignalHeads(this.scene,s.clock);this.scene.traverse(o=>{if(o.name==='learning-guide')o.visible=s.course?.mode!=='examen';});
  const showLight=s.mission&&s.mission.id>=3?false:s.mission?Boolean(s.scenario&&SCENARIOS[s.scenario.id].signal):!s.scenario||SCENARIOS[s.scenario.id].signal;this.scene.traverse(o=>{if(o.name==='traffic-fixture')o.visible=showLight;if(o.name==='speed-sign')o.position.z=s.scenario?30:18;if(o.name.startsWith('cross-lamp-')&&o instanceof THREE.Mesh){const name=o.name.slice(11);(o.material as THREE.MeshBasicMaterial).color.set(name===s.scenario?.crossLight?(name==='rood'?'#fb2939':name==='oranje'?'#fcb02e':'#36e16b'):'#33383b');}});this.red.visible=showLight;this.yellow.visible=showLight;this.green.visible=showLight;
  for(const mesh of this.actorPool.values())mesh.visible=false;
- s.actors.forEach((a,i)=>{const key=a.kind+':'+(a.id??i);let mesh=this.actorPool.get(key);if(!mesh){mesh=a.kind==='auto'?makeCar('#cf6143'):a.kind==='fietser'?makeBike():makePedestrian();this.actorPool.set(key,mesh);this.scene.add(mesh);}mesh.visible=true;mesh.position.set(a.x,0,a.z);mesh.rotation.y=-a.heading;});
+ s.actors.forEach((a,i)=>{const key=a.kind+':'+(a.id??i);let mesh=this.actorPool.get(key);if(!mesh){mesh=a.kind==='auto'?makeCar('#cf6143'):a.kind==='fietser'?makeBike():a.kind==='brommer'?detailedBike(true):makePedestrian();this.actorPool.set(key,mesh);this.scene.add(mesh);}mesh.visible=true;mesh.position.set(a.x,0,a.z);mesh.rotation.y=-a.heading;animateRoadUser(mesh,s.clock,a.speed);});
  for(const [name,mesh] of [['rood',this.red],['oranje',this.yellow],['groen',this.green]] as const){(mesh.material as THREE.MeshBasicMaterial).color.set(name===s.light?(name==='rood'?'#fb2939':name==='oranje'?'#fcb02e':'#36e16b'):'#33383b');}
  const probe=import.meta.env.DEV?new URLSearchParams(location.search).get('mirrorProbe'):null;
  if(mirrorElements&&probe!=='off')for(const name of ['links','rechts','binnen'] as const){const stage=performance.now(),target=this.targets[name];this.renderer.setRenderTarget(target);this.renderer.render(this.scene,this.mirrors[name]);

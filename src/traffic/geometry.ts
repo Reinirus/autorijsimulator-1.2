@@ -1,5 +1,5 @@
 import type {Actor,VehicleState} from '../core/state';
-const dimensions=(a:Actor|VehicleState)=>'kind' in a?(a.kind==='auto'?[.8,1.58]:a.kind==='fietser'?[.3,.85]:[.3,.3]):[.8,1.58];
+const dimensions=(a:Actor|VehicleState)=>'kind' in a?(a.kind==='auto'?[.8,1.58]:a.kind==='fietser'?[.3,.85]:a.kind==='brommer'?[.35,.9]:[.3,.3]):[.8,1.58];
 export function overlapBodies(a:Actor|VehicleState,b:Actor|VehicleState):boolean {
  const [aw,al]=dimensions(a),[bw,bl]=dimensions(b);
  const axes=(h:number)=>[{x:Math.cos(h),z:Math.sin(h)},{x:Math.sin(h),z:-Math.cos(h)}];

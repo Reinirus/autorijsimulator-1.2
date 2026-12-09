@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
-export function makePlayerCar(reverse:THREE.Material,brake:THREE.Material):THREE.Group {
+export function makePlayerCar(reverse:THREE.Material,brake:THREE.Material,color='#21588b'):THREE.Group {
  const car=new THREE.Group();
- const paint=new THREE.MeshPhongMaterial({color:'#21588b',specular:'#c8d7e3',shininess:85});
+ const paint=new THREE.MeshPhongMaterial({color,specular:'#c8d7e3',shininess:85});
  const trim=new THREE.MeshLambertMaterial({color:'#202730'});
  const glass=new THREE.MeshPhongMaterial({color:'#294454',specular:'#d3edfc',shininess:110,side:THREE.DoubleSide});
  const metal=new THREE.MeshPhongMaterial({color:'#aebbc7',shininess:65});
@@ -22,7 +22,7 @@ export function makePlayerCar(reverse:THREE.Material,brake:THREE.Material):THREE
  outline.lineTo(.85,-1.56);
  outline.quadraticCurveTo(.85,-1.84,.68,-1.88);
  outline.closePath();
- const body=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.56,bevelSize:.065,bevelThickness:.06,bevelSegments:3,steps:1}),paint);
+ const body=new THREE.Mesh(new THREE.ExtrudeGeometry(outline,{depth:.56,bevelSize:.065,bevelThickness:.06,bevelSegments:3,curveSegments:8,steps:1}),paint);
  body.rotation.x=-Math.PI/2;
  body.position.y=.36;
  car.add(body);
@@ -48,11 +48,11 @@ export function makePlayerCar(reverse:THREE.Material,brake:THREE.Material):THREE
   }
   box(.23,.11,.19,side*.85,1.06,-.89,trim);
   for(const z of [-1.22,1.22]){
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.23,28),tyre);
+   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.23,20),tyre);
    wheel.rotation.z=Math.PI/2;
    wheel.position.set(side*.91,.34,z);
    car.add(wheel);
-   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.235,.235,.025,20),metal);
+   const rim=new THREE.Mesh(new THREE.CylinderGeometry(.235,.235,.025,16),metal);
    rim.rotation.z=Math.PI/2;
    rim.position.set(side*1.033,.34,z);
    car.add(rim);
@@ -64,5 +64,7 @@ export function makePlayerCar(reverse:THREE.Material,brake:THREE.Material):THREE
  box(1.48,.13,.085,0,.43,1.91,trim);
  box(.39,.10,.03,0,.62,1.937,new THREE.MeshBasicMaterial({color:'#edbd2b'}));
  box(.23,.035,.038,0,1.44,.881,brake);
- return car;
+ for(const side of [-1,1]){box(.35,.15,.035,side*.56,.76,-1.94,new THREE.MeshBasicMaterial({color:'#f4f1d8'}));box(.08,.08,.04,side*.77,.7,-1.95,new THREE.MeshBasicMaterial({color:'#eaa13b'}));}
+ box(.62,.15,.04,0,.56,-1.95,trim);box(.39,.1,.03,0,.76,-1.966,new THREE.MeshBasicMaterial({color:'#edbd2b'}));box(.055,.1,.035,-.168,.76,-1.97,new THREE.MeshBasicMaterial({color:'#285caa'}));
+ car.scale.set(.765,1,.798);return car;
 }

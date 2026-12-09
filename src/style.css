@@ -26,3 +26,8 @@
 /* M5C local summary: readable on school displays and small screens. */
 #progressDialog{max-height:90dvh;overflow:auto;width:min(740px,calc(100vw - 20px))}#progressDialog li{line-height:1.55;margin:.5rem 0}#progressDialog button{display:block;width:100%;min-height:48px;text-align:left;margin:.7rem 0}#progressDialog p{line-height:1.5}
 #exerciseImport{max-width:100%}
+.drive-task{top:auto;bottom:150px;max-height:calc(100% - 190px);overflow:auto;white-space:pre-line;line-height:1.4;font-size:1rem}
+.drive-task.traffic-alert{border-left:7px solid #ffb4b4;background:#651f2df2;color:#fff}
+#missionReview:empty{display:none}#missionReview{margin:12px 0;padding:12px;background:#172b3a;border:1px solid #7895a6;border-radius:8px}#missionReview li{margin:10px 0;line-height:1.5}
+
+.drive-task.traffic-alert::before{content:"✕ Verkeersmelding · ";font-weight:800;color:#ffb6b6}

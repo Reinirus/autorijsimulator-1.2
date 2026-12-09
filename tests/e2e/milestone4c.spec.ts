@@ -9,7 +9,7 @@ for(const id of [5,6])test(`M4C missie ${id}: volledige fysieke browserrit, gebe
   function frame(){const el=document.querySelector<HTMLElement>('.screen')!,v=JSON.parse(el.dataset.vehicle!),m=JSON.parse(el.dataset.mission!),t=JSON.parse(el.dataset.traffic!),clock=Number(el.dataset.clock);minDelta=Math.min(minDelta,clock-lastClock);maxJump=Math.max(maxJump,Math.hypot(v.x-last.x,v.z-last.z));lastClock=clock;last=v;
    if(m.completed||performance.now()-start>320000){for(const k of [...held])key(k,false);resolve({completed:m.completed,clock,minDelta,maxJump});return;}
    if(route.id===6&&m.index>=3&&!indicator){document.querySelector<HTMLButtonElement>('#indicatorRight')!.click();indicator=true;}
-   const input=drive(route,m.index,m.encounterIndex,v,t);key('ArrowUp',input.throttle);key('ArrowDown',input.brake);key('ArrowLeft',input.left);key('ArrowRight',input.right);requestAnimationFrame(frame);
+   const input=drive(route,m.index,m.encounterIndex,v,t);key('ArrowUp',input.throttle);key('s',input.brake);key('ArrowLeft',input.left);key('ArrowRight',input.right);requestAnimationFrame(frame);
   }requestAnimationFrame(frame);
  }),{route:ROUTES[id],source:pilotInput.toString()});
  await expect.poll(async()=>JSON.parse((await page.locator('.screen').getAttribute('data-mission'))!).encounterIndex,{timeout:120000}).toBeGreaterThanOrEqual(1);await expect.poll(async()=>JSON.parse((await page.locator('.screen').getAttribute('data-mission'))!).encounterId,{timeout:140000}).toBe(ROUTES[id].encounters[id===5?1:2].id);await page.locator('.screen').screenshot({path:`docs/qa-m4c-missie-${id}-route.png`});
