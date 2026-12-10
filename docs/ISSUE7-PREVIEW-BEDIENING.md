@@ -30,7 +30,7 @@ Bij een melding over lokale wijzigingen: niet weggooien of overschrijven. Bewaar
 
 ## Wat is hersteld
 
-- De versnellingskeuze laat de toetsenbordfocus los. W kan daarna werkelijk gas geven in R. Pijl omlaag/Z remt eerst en rijdt vervolgens achteruit; W/pijl omhoog kiest na automatisch achteruitrijden weer vooruit zodra de auto stilstaat.
+- De versnellingskeuze laat de toetsenbordfocus los en brengt tijdens het rijden het rijbeeld weer in beeld. Ook de noodstop brengt het rijbeeld terug als een keuzelijst het scherm had verschoven. W kan daarna werkelijk gas geven in R. Pijl omlaag/Z remt eerst en rijdt vervolgens achteruit; W/pijl omhoog kiest na automatisch achteruitrijden weer vooruit zodra de auto stilstaat.
 - **Spatie of E** en de knop **Noodstop** remmen de rijdende auto daadwerkelijk tot nul, met een afzonderlijke sterkere modelrem. Dit is niet de pauzeknop. De noodstop werkt ook als de versnellingskeuze focus heeft. Gas wordt niet bewaard om na de noodstop onverwacht weer weg te rijden. De auto springt niet direct stil.
 - De noodstop toont remmen, stilstand, beginsnelheid en de in het model afgelegde afstand. Dit is geen belofte over de remweg van een echte auto.
 - Gemeten aanrijdingen en regelconflicten staan in leermodus in een eigen opvallende melding bovenop het rijbeeld. De tekst staat niet alleen achter een lange navigatieopdracht. Een aanrijding verdringt een gelijktijdige roodlichtmelding niet. Het ritrapport blijft beschikbaar.

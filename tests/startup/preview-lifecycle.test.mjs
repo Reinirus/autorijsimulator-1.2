@@ -1,6 +1,7 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {mkdtemp,cp,writeFile,readFile,rm,symlink,mkdir} from 'node:fs/promises';
+import {mkdtemp,cp,writeFile,readFile,rm,mkdir,realpath} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {resolve,join} from 'node:path';
 import {execFileSync,spawn} from 'node:child_process';
@@ -16,7 +17,7 @@ test('oude preview wordt vervangen; branchwissel bouwt automatisch opnieuw; gezo
  const dir=await mkdtemp(join(tmpdir(),'rijsim-versie-'));let old;
  try{
  for(const name of ['src','public','scripts','.devcontainer','index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','.gitignore'])await cp(join(root,name),join(dir,name),{recursive:true});
- await symlink(resolve(root,'node_modules'),join(dir,'node_modules'),'dir');await mkdir(join(dir,'.home-preview'),{recursive:true});
+ await cp(await realpath(resolve(root,'node_modules')),join(dir,'node_modules'),{recursive:true,verbatimSymlinks:true});await writeFile(join(dir,'node_modules/.home-preview-lock'),createHash('sha256').update(await readFile(join(dir,'package-lock.json'))).digest('hex'));await mkdir(join(dir,'.home-preview'),{recursive:true});
  run('git',['init','-b','branch-a'],dir);run('git',['config','user.name','Fictieve tester'],dir);run('git',['config','user.email','fictief@example.invalid'],dir);run('git',['add','src','public','scripts','.devcontainer','index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','.gitignore'],dir);run('git',['commit','-m','Bron A'],dir);
  // Reproduce the actual old health response and old server PID file, not a mock endpoint.
  await cp(join(root,'dist'),join(dir,'dist'),{recursive:true});await rm(join(dir,'dist','build-info.json'),{force:true});
@@ -32,6 +33,7 @@ test('oude preview wordt vervangen; branchwissel bouwt automatisch opnieuw; gezo
  assert.equal((await fetch('http://127.0.0.1:4173/.git/config')).status,404);assert.equal((await fetch(health,{method:'POST'})).status,405);
  const sourceHash=h.build.sourceHash;await writeFile(join(dir,'src/branch-test.ts'),'export const branchTest="gewijzigd zonder commit";\n');
  h=await until(async()=>{const x=await get();return x?.current&&x.build?.sourceHash!==sourceHash?x:null;});assert.equal(h.build.commit,b);assert.equal(h.build.dirty,true);assert.equal(h.source.sourceHash,h.build.sourceHash);
+ assert.ok((await readFile(join(root,'node_modules/.bin/playwright'),'utf8')).length>0,'De testfixture moet de afhankelijkheden van de echte checkout intact laten.');
  const manifest=JSON.parse(await readFile(join(dir,'dist/build-info.json'),'utf8'));assert.equal(manifest.id,h.build.id);assert.equal(manifest.branch,'branch-b');
  }finally{const h=await get();try{const c=JSON.parse(await readFile(join(dir,'.home-preview/server.json'),'utf8'));if(h?.instance===c.instance)process.kill(c.pid,'SIGTERM');}catch{/* Already stopped. */}if(old&&old.exitCode===null)try{old.kill('SIGTERM');}catch{/* Already stopped. */}await delay(500);await rm(dir,{recursive:true,force:true});}
 });
