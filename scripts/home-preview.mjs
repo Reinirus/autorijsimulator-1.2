@@ -5,7 +5,7 @@ const {fetch,AbortSignal}=globalThis;
 import {createReadStream} from 'node:fs';
 import {sourceInfo,readBuild,sameBuild} from './build-info.mjs';
 import {randomUUID} from 'node:crypto';
-import {spawn} from 'node:child_process';
+import {spawn,execFile} from 'node:child_process';
 import {openSync,closeSync} from 'node:fs';
 import {stat,realpath,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
@@ -16,8 +16,9 @@ if(process.argv.includes('--check')){
 }
 const root=await realpath(resolve('dist')),build=readBuild(),instance=randomUUID();
 await mkdir('.home-preview',{recursive:true});
-function versionHealth(){const source=sourceInfo();return {app:'autorijsimulator-m5c',pid:process.pid,instance,build,source,current:sameBuild(build,source)&&sameBuild(build,readBuild())};}
-let updating=false;const watch=setInterval(()=>{if(updating||versionHealth().current)return;updating=true;const log=openSync('.home-preview/update.log','a');const child=spawn('bash',['.devcontainer/start-preview.sh'],{detached:true,stdio:['ignore',log,log],env:process.env});child.on('error',()=>{updating=false;});child.on('exit',()=>{updating=false;});child.unref();closeSync(log);},Number(process.env.HOME_PREVIEW_WATCH_MS??3000));watch.unref();
+let source=sourceInfo();
+function versionHealth(){return {app:'autorijsimulator-m5c',pid:process.pid,instance,build,source,current:sameBuild(build,source)&&sameBuild(build,readBuild())};}
+let updating=false,checking=false;const watch=setInterval(async()=>{if(checking)return;checking=true;try{source=await new Promise((ok,bad)=>execFile(process.execPath,['scripts/preview-source.mjs'],{timeout:20000},(error,out)=>{if(error)bad(error);else try{ok(JSON.parse(out));}catch(e){bad(e);}}));}catch{source=null;}finally{checking=false;}if(updating||versionHealth().current||!source)return;updating=true;const log=openSync('.home-preview/update.log','a');const child=spawn('bash',['.devcontainer/start-preview.sh'],{detached:true,stdio:['ignore',log,log],env:process.env});child.on('error',()=>{updating=false;});child.on('exit',()=>{updating=false;});child.unref();closeSync(log);},Number(process.env.HOME_PREVIEW_WATCH_MS??3000));watch.unref();
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.mp4':'video/mp4','.mp3':'audio/mpeg','.pdf':'application/pdf','.zip':'application/zip'};
 const server=createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');res.setHeader('Cache-Control','no-store');

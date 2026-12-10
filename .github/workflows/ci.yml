@@ -21,7 +21,7 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}/
       - run: npm run test:startup
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --workers=2
       - run: npm run test:pages
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/

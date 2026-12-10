@@ -6,7 +6,7 @@ Status: DEMO — NIET CBR-GECERTIFICEERD. Geen wijziging aan de 3D-omgeving.
 
 De vorige startprocedure controleerde alleen of poort 4173 een simulatorserver antwoord gaf. Een server met oude bestanden slaagde ook. Er was geen vergelijking met de uitgecheckte branch, commit of bronbestanden. Daarnaast wisselt het opnieuw starten van een Codespace niet automatisch van branch.
 
-De nieuwe procedure vergelijkt branch, volledige commit, bronvingerafdruk en basispad met het gebouwde programma. Alleen een passende build mag worden hergebruikt. Een nieuwe build wordt eerst naast de bestaande gebouwd. Alleen een aantoonbaar eigen previewproces mag daarna worden vervangen. De server controleert ook na het opstarten op bronwijzigingen. Bij een andere branch of commit bouwt hij opnieuw.
+De nieuwe procedure vergelijkt branch, volledige commit, bronvingerafdruk en basispad met het gebouwde programma. Alleen een passende build mag worden hergebruikt. Een nieuwe build wordt eerst naast de bestaande gebouwd. Alleen een aantoonbaar eigen previewproces mag daarna worden vervangen. De server controleert ook na het opstarten op bronwijzigingen. Git wordt daarvoor in een afzonderlijk proces gelezen; HTTP-verzoeken voor zijvensters en downloads wachten niet op die inspectie. Bij een andere branch of commit bouwt hij opnieuw.
 
 Onderaan de simulator staan nu de werkelijk gebouwde branch en commit. Bij een achterhaalde build stopt het rijden. Na het bouwen verschijnt **Herlaad actuele preview**. Herladen is bewust een handeling: een lopende rit wordt niet ongemerkt weggegooid. De controle synchroniseert geen GitHub-code en doet geen automatische checkout of pull.
 
@@ -31,10 +31,10 @@ Bij een melding over lokale wijzigingen: niet weggooien of overschrijven. Bewaar
 ## Wat is hersteld
 
 - De versnellingskeuze laat de toetsenbordfocus los en brengt tijdens het rijden het rijbeeld weer in beeld. Ook de noodstop brengt het rijbeeld terug als een keuzelijst het scherm had verschoven. W kan daarna werkelijk gas geven in R. Pijl omlaag/Z remt eerst en rijdt vervolgens achteruit; W/pijl omhoog kiest na automatisch achteruitrijden weer vooruit zodra de auto stilstaat.
-- **Spatie of E** en de knop **Noodstop** remmen de rijdende auto daadwerkelijk tot nul, met een afzonderlijke sterkere modelrem. Dit is niet de pauzeknop. De noodstop werkt ook als de versnellingskeuze focus heeft. Gas wordt niet bewaard om na de noodstop onverwacht weer weg te rijden. De auto springt niet direct stil.
+- **Spatie of E** en de knop **Noodstop** remmen de rijdende auto daadwerkelijk tot nul, met een afzonderlijke sterkere modelrem. Dit is niet de pauzeknop. De noodstop werkt ook als de versnellingskeuze focus heeft. Spatie op een geselecteerde knop blijft die knop bedienen; E is tijdens rijden de noodstoptoets, zolang geen oefendialoog openstaat. Gas wordt niet bewaard om na de noodstop onverwacht weer weg te rijden. De auto springt niet direct stil.
 - De noodstop toont remmen, stilstand, beginsnelheid en de in het model afgelegde afstand. Dit is geen belofte over de remweg van een echte auto.
 - Gemeten aanrijdingen en regelconflicten staan in leermodus in een eigen opvallende melding bovenop het rijbeeld. De tekst staat niet alleen achter een lange navigatieopdracht. Een aanrijding verdringt een gelijktijdige roodlichtmelding niet. Het ritrapport blijft beschikbaar.
-- De bestaande begrensde stuurfysica en de rotondecorrecties uit PR #6 blijven behouden. De nieuwe versie maakt hun herkomst zichtbaar; voor deze onderdelen is geen tweede onbewezen wijziging aangebracht.
+- Vanaf ongeveer 29 km/u wordt de stuurhoek rustiger opgebouwd en afgebouwd. De werkelijke stuurhoek blijft binnen de bestaande modelgrens voor zijdelingse versnelling. De rotondecorrecties uit PR #6 blijven behouden. Deze vereenvoudigde stuurhulp is geen model van één bepaald merk auto.
 
 In examenmodus blijven verkeershints tijdens de rit verborgen en verschijnt het oordeel achteraf. Dit staat nu expliciet bij de modus. De noodstopmelding blijft zichtbaar. Alleen wat de simulator meet mag als observatie worden weergegeven; kijkgedrag wordt niet verzonnen.
 
@@ -50,8 +50,8 @@ In examenmodus blijven verkeershints tijdens de rit verborgen en verschijnt het 
 
 ### Noodstop
 
-1. Start missie 9 en geef op het rechte beginstuk gas met W/pijl omhoog.
-2. Laat gas los en druk spatie of E.
+1. Start missie 9. Volg eerst de invoegroute tot je op een recht stuk van de hoofdrijbaan rijdt.
+2. Rijd daar ongeveer 50 km/u waar A1 dit toelaat. Laat gas los en druk spatie of E.
 3. Controleer NOODSTOP en daarna stilstand met 0 km/u.
 4. Druk opnieuw W: de auto moet weer kunnen wegrijden.
 5. Probeer hetzelfde met de knop Noodstop. Stop missie pauzeert de rit en is geen noodrem.
@@ -74,7 +74,7 @@ In examenmodus blijven verkeershints tijdens de rit verborgen en verschijnt het 
 
 ### Directe foutmelding
 
-1. Kies leermodus en start missie 5.
+1. Kies missie 5 in leermodus. Houd voor deze foutmeldingstest W ingedrukt en klik Start missie.
 2. Rijd uitsluitend in de demo bewust door de rode stoplijn.
 3. Controleer de rode melding op het rijbeeld; rem met E.
 4. Klik Stop missie en lees dezelfde observatie in het rapport.
@@ -82,7 +82,7 @@ In examenmodus blijven verkeershints tijdens de rit verborgen en verschijnt het 
 
 ## Wat het bewijs betekent
 
-De aanvullende browsertests gebruiken native Playwright-toetsenbordinvoer (`page.keyboard`), de gebouwde productiepagina en opgenomen browserbeelden. De ritpiloot leest posities om toetsen te kiezen, maar schrijft geen voertuigposities, verkeersdeelnemers of voltooiingsstatus. Een apart bovenaanzicht is een duidelijk gelabelde inspectie van dezelfde productie-renderer; dit is geen bestuurdersrit.
+De aanvullende rotondeproef rijdt bewust rustig. De volledige aanvullende rijproeven gebruiken de bestaande pixelschaal 0,5 om de softwarematige test-GPU te ontlasten; de drie spiegels blijven actief. De korte bedieningstests gebruiken de standaardweergave. De aanvullende browsertests gebruiken native Playwright-toetsenbordinvoer (`page.keyboard`), de gebouwde productiepagina en opgenomen browserbeelden. De ritpiloot leest posities om toetsen te kiezen, maar schrijft geen voertuigposities, verkeersdeelnemers of voltooiingsstatus. Een apart bovenaanzicht is een duidelijk gelabelde inspectie van dezelfde productie-renderer; dit is geen bestuurdersrit.
 
 De opstartintegratietest maakt werkelijk een tijdelijke Git-repository, start de oude server, vervangt hem via de nieuwe procedure en wisselt daarna daadwerkelijk van branch/commit. Ook een ongewijzigde herstart en een lokale bronwijziging worden getest.
 

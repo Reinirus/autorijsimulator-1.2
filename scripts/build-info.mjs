@@ -6,7 +6,7 @@ import {resolve,relative} from 'node:path';
 export const PR6='6f14b6360461adf15e7fb83aad4e3ecf221177fc';
 export function sourceInfo(cwd=process.cwd(),base='/'){
  const git=(...args)=>{try{return execFileSync('git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{return '';}};
- const inputs=['src','public','index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','scripts/build-info.mjs','scripts/home-preview.mjs','scripts/ensure-home-preview.mjs','.devcontainer/start-preview.sh'];
+ const inputs=['src','public','index.html','package.json','package-lock.json','tsconfig.json','vite.config.ts','scripts/build-info.mjs','scripts/home-preview.mjs','scripts/preview-source.mjs','scripts/ensure-home-preview.mjs','.devcontainer/start-preview.sh'];
  const files=[];function collect(p){const full=resolve(cwd,p);if(!existsSync(full))return;const entries=readdirSafe(full);if(entries){for(const e of entries.filter(e=>!e.startsWith('.')).sort())collect(p+'/'+e);}else files.push(p);}
  function readdirSafe(p){try{return readdirSync(p);}catch{return null;}}
  inputs.forEach(collect);const hash=createHash('sha256');for(const p of files.sort()){hash.update(relative(cwd,resolve(cwd,p)).replaceAll('\\','/'));hash.update('\0');hash.update(readFileSync(resolve(cwd,p)));hash.update('\0');}
