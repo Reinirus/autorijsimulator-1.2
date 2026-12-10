@@ -10,3 +10,5 @@ test-results-pages/
 # Cloud preview logs and lifecycle locks (no learner results are stored here).
 .home-preview/
 test-results-home/
+
+test-results-issue7/

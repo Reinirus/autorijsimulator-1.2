@@ -1,0 +1,89 @@
+# Issue 7 — juiste preview en aantoonbare bediening
+
+Status: DEMO — NIET CBR-GECERTIFICEERD. Geen wijziging aan de 3D-omgeving.
+
+## Waarom opnieuw starten onvoldoende kon zijn
+
+De vorige startprocedure controleerde alleen of poort 4173 een simulatorserver antwoord gaf. Een server met oude bestanden slaagde ook. Er was geen vergelijking met de uitgecheckte branch, commit of bronbestanden. Daarnaast wisselt het opnieuw starten van een Codespace niet automatisch van branch.
+
+De nieuwe procedure vergelijkt branch, volledige commit, bronvingerafdruk en basispad met het gebouwde programma. Alleen een passende build mag worden hergebruikt. Een nieuwe build wordt eerst naast de bestaande gebouwd. Alleen een aantoonbaar eigen previewproces mag daarna worden vervangen. De server controleert ook na het opstarten op bronwijzigingen. Bij een andere branch of commit bouwt hij opnieuw.
+
+Onderaan de simulator staan nu de werkelijk gebouwde branch en commit. Bij een achterhaalde build stopt het rijden. Na het bouwen verschijnt **Herlaad actuele preview**. Herladen is bewust een handeling: een lopende rit wordt niet ongemerkt weggegooid. De controle synchroniseert geen GitHub-code en doet geen automatische checkout of pull.
+
+## Jouw besloten Codespace
+
+Simulator: https://animated-tribble-4j4w696gxwr4f5qw5-4173.app.github.dev/
+
+Editor: https://animated-tribble-4j4w696gxwr4f5qw5.github.dev/
+
+Deze privéomgeving kon vanuit de ontwikkelomgeving niet worden geïnspecteerd: de simulator gaf zonder jouw GitHub-aanmelding HTTP 401; de Codespaces-API weigerde de integratietoegang met HTTP 403. Daardoor is niet bewezen dat jouw huidige link al deze branch draait. Een test op een andere machine bewijst dat niet.
+
+### Eenmalig de herstelbranch kiezen — zonder terminal
+
+1. Open de editorlink en meld je aan bij GitHub.
+2. Klik linksonder op de branchnaam. Kies **codex/issue-7-preview-bediening** bij de externe branches (`origin`). Staat hij er niet, kies in het menu Broncodebeheer **Ophalen / Fetch** en probeer opnieuw. Kies niet voor samenvoegen, publiceren of synchroniseren.
+3. Open https://github.com/codespaces. Kies bij **animated-tribble** via de drie puntjes **Stop codespace**. Open hem daarna opnieuw. Alleen het tabblad sluiten stopt de Codespace niet.
+4. Wacht tot de preview opent. Open anders de simulatorlink hierboven. Houd poort 4173 op **Private**; maak hem niet openbaar.
+5. Controleer de onderste versiebalk: de herstelbranch, de commit uit het pull-request en **Build klopt met deze Codespace**. Een rode balk betekent: nog niet testen. Kies na het bijwerken **Herlaad actuele preview**.
+
+Bij een melding over lokale wijzigingen: niet weggooien of overschrijven. Bewaar die eerst; de codeprocedure voert geen gedwongen Git-acties uit. Werk dat nog alleen op GitHub staat komt niet vanzelf in een al geopende Codespace.
+
+## Wat is hersteld
+
+- De versnellingskeuze laat de toetsenbordfocus los. W kan daarna werkelijk gas geven in R. Pijl omlaag/Z remt eerst en rijdt vervolgens achteruit; W/pijl omhoog kiest na automatisch achteruitrijden weer vooruit zodra de auto stilstaat.
+- **Spatie of E** en de knop **Noodstop** remmen de rijdende auto daadwerkelijk tot nul, met een afzonderlijke sterkere modelrem. Dit is niet de pauzeknop. De noodstop werkt ook als de versnellingskeuze focus heeft. Gas wordt niet bewaard om na de noodstop onverwacht weer weg te rijden. De auto springt niet direct stil.
+- De noodstop toont remmen, stilstand, beginsnelheid en de in het model afgelegde afstand. Dit is geen belofte over de remweg van een echte auto.
+- Gemeten aanrijdingen en regelconflicten staan in leermodus in een eigen opvallende melding bovenop het rijbeeld. De tekst staat niet alleen achter een lange navigatieopdracht. Een aanrijding verdringt een gelijktijdige roodlichtmelding niet. Het ritrapport blijft beschikbaar.
+- De bestaande begrensde stuurfysica en de rotondecorrecties uit PR #6 blijven behouden. De nieuwe versie maakt hun herkomst zichtbaar; voor deze onderdelen is geen tweede onbewezen wijziging aangebracht.
+
+In examenmodus blijven verkeershints tijdens de rit verborgen en verschijnt het oordeel achteraf. Dit staat nu expliciet bij de modus. De noodstopmelding blijft zichtbaar. Alleen wat de simulator meet mag als observatie worden weergegeven; kijkgedrag wordt niet verzonnen.
+
+## Zelf controleren — maximaal vijf stappen per proef
+
+### Achteruit, missie 2
+
+1. Kies missie 2 en klik Start missie.
+2. Kies R bij stilstand, houd W ingedrukt: de auto rijdt achteruit.
+3. Druk E en wacht op stilstand. Kies Opnieuw en Start missie.
+4. Houd pijl omlaag of Z ingedrukt: de auto rijdt achteruit.
+5. Laat los en druk E. Het dashboard toont nul. Voor vooruit: laat E los en druk opnieuw W.
+
+### Noodstop
+
+1. Start missie 9 en geef op het rechte beginstuk gas met W/pijl omhoog.
+2. Laat gas los en druk spatie of E.
+3. Controleer NOODSTOP en daarna stilstand met 0 km/u.
+4. Druk opnieuw W: de auto moet weer kunnen wegrijden.
+5. Probeer hetzelfde met de knop Noodstop. Stop missie pauzeert de rit en is geen noodrem.
+
+### Rotondes, missie 7
+
+1. Kies missie 7 in leermodus en start.
+2. Nader langzaam de toerit: haaientanden staan vóór de rijbaan van de rotonde.
+3. Laat verkeer op de rotonde voorgaan bij B6/haaientanden. D1 alleen bepaalt geen voorrang.
+4. Rijd de aangegeven route en gebruik richtingaanwijzers waar gevraagd.
+5. Bekijk aan het einde het ritrapport; bij moeilijk sturen eerst gas loslaten en kleine tikjes sturen.
+
+### Sturen op snelheid, missie 9
+
+1. Start missie 9 en rijd op het rechte beginstuk.
+2. Geef met de pijltjestoets een korte stuurcorrectie, houd hem niet langdurig vast.
+3. Laat los: de stuurhoek loopt weer terug.
+4. Volg de invoegroute en wissel alleen als de gemeten verkeersruimte dit toelaat.
+5. Bekijk na afloop het rapport. Begrensd sturen vervangt geen veilige snelheid of afstand.
+
+### Directe foutmelding
+
+1. Kies leermodus en start missie 5.
+2. Rijd uitsluitend in de demo bewust door de rode stoplijn.
+3. Controleer de rode melding op het rijbeeld; rem met E.
+4. Klik Stop missie en lees dezelfde observatie in het rapport.
+5. Herhaal alleen in de demo met missie 3 bij een daadwerkelijke aanrijding. Dichtbij rijden alleen is geen bewezen botsing.
+
+## Wat het bewijs betekent
+
+De aanvullende browsertests gebruiken native Playwright-toetsenbordinvoer (`page.keyboard`), de gebouwde productiepagina en opgenomen browserbeelden. De ritpiloot leest posities om toetsen te kiezen, maar schrijft geen voertuigposities, verkeersdeelnemers of voltooiingsstatus. Een apart bovenaanzicht is een duidelijk gelabelde inspectie van dezelfde productie-renderer; dit is geen bestuurdersrit.
+
+De opstartintegratietest maakt werkelijk een tijdelijke Git-repository, start de oude server, vervangt hem via de nieuwe procedure en wisselt daarna daadwerkelijk van branch/commit. Ook een ongewijzigde herstart en een lokale bronwijziging worden getest.
+
+Dit bewijst geen geslaagde gebruikerstest in jouw besloten Codespace, op een echte schoollaptop of met een fysiek toetsenbord. De automatische bediening loopt via de browser op de testmachine. Werkelijke schoolprestaties, browserbeleid en jouw aangemelde preview moeten daar nog worden beoordeeld. Alleen fictieve gegevens zijn gebruikt.

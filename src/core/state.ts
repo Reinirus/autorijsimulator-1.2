@@ -1,7 +1,7 @@
 import type {CourseState} from '../missions/advanced-course';
 import type {ScenarioRuntime} from '../scenarios/model';
 import type {RouteRuntime} from '../missions/route';
-export type InputState={throttle:boolean;brake:boolean;left:boolean;right:boolean};
+export type InputState={emergency?:boolean;throttle:boolean;brake:boolean;left:boolean;right:boolean};
 export type VehicleState={x:number;z:number;heading:number;speed:number;steering:number};
 export type Actor={kind:'auto'|'fietser'|'voetganger'|'brommer';id?:string;route?:{x:number;z:number}[];progress?:number;desiredSpeed?:number;mode?:'rijden'|'wachten'|'noodrem';x:number;z:number;heading:number;speed:number};
 export type LightState='rood'|'oranje'|'groen';

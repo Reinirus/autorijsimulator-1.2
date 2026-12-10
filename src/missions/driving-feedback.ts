@@ -17,4 +17,10 @@ export function monitorDriving(before:WorldState,s:WorldState,r:MissionRoute){co
  if(over&&!monitor.over&&distance<3.2&&!m.events.slice(before.mission!.events.length).some(e=>e.code.includes('SPEED')))emit('SPEED:'+monitor.sequence++,'regel','Te hard: hier staat maximaal '+limit+' km/u aangegeven.','Laat gas los en rem rustig. Pas verder aan zicht en verkeer aan.',['SPEED']);monitor.over=over;
 }
 export function important(e:TrafficEvidence){return /CONTACT/.test(e.code)||e.category==='regel'||e.category==='advies'&&!/BEGIN|COMPLETE|END|LIGHT_|YELLOW_MODEL/.test(e.code);}
-export function shortFeedback(e:TrafficEvidence){if(/CONTACT/.test(e.code))return 'Aanrijding: je auto raakte een verkeersdeelnemer. Stop veilig.';if(e.code.includes('GIVE_WAY'))return e.ruleIds.includes('RED')?'Je reed door waar je voor het verkeerslicht moest stoppen.':'Je reed door terwijl je voorrang moest geven.';return e.message;}
+export function shortFeedback(e:TrafficEvidence){if(/CONTACT/.test(e.code))return 'Aanrijding: je auto raakte een verkeersdeelnemer. Stop veilig.';if(e.category==='regel'&&(e.ruleIds.includes('RED')||e.facts.some(f=>f.includes('licht rood'))))return 'Rood licht: je reed door waar je moest stoppen. Stop veilig.';if(e.code.includes('GIVE_WAY'))return e.ruleIds.includes('RED')?'Je reed door waar je voor het verkeerslicht moest stoppen.':'Je reed door terwijl je voorrang moest geven.';return e.message;}
+
+export function liveFeedback(events:TrafficEvidence[],clock:number):TrafficEvidence[]{
+ const recent=[...events].reverse().filter(e=>important(e)&&clock-e.time<8),contact=recent.find(e=>e.code.includes('CONTACT')),red=recent.find(e=>e.category==='regel'&&(e.ruleIds.includes('RED')||e.facts.includes('licht rood'))),rule=recent.find(e=>e.category==='regel');
+ const selected=[...new Set([contact,red,rule].filter((e):e is TrafficEvidence=>Boolean(e)))];
+ return selected.length?selected:recent.slice(0,1);
+}

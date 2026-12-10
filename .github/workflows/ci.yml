@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -17,11 +19,34 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+      - run: npm run test:startup
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - run: npm run test:pages
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/
+  issue7-browserbewijs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          BASE_PATH: /
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:issue7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue7-browserbewijs
+          path: test-results-issue7/
+          retention-days: 7
   home-windows:
     name: Windows thuistest (${{ matrix.browser }})
     runs-on: windows-latest
@@ -34,6 +59,8 @@ jobs:
       HOME_BROWSER_CHANNEL: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -41,8 +68,15 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /
-      - run: npx playwright install ${{ matrix.browser }}
+      - run: npx playwright install ${{ matrix.browser }} ffmpeg
       - run: npm run test:home -- tests/e2e/progress.spec.ts tests/e2e/displays.spec.ts tests/home/preview.spec.ts
+      - run: npm run test:issue7 -- --grep "Versie zichtbaar|Noodstop:|roodlichtconflict|stuurcorrectie"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-issue7-${{ matrix.browser }}
+          path: test-results-issue7/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
