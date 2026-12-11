@@ -91,3 +91,7 @@ Dit bewijst geen geslaagde gebruikerstest in jouw besloten Codespace, op een ech
 ### Wat de rijproeven nog niet bewijzen
 
 De lange automatische rotondeproef liep op de lokale testcomputer zonder normale videokaart vast bij een afslag. Dezelfde native toetsenbordproef voltooide de route in GitHub CI. Dat verschil is niet volledig verklaard; het automatische stuurprogramma en de invoerlatentie spelen mogelijk mee. Daarom is soepel rijden op iedere laptop niet bewezen. De korte bedieningstests zijn wel uitgevoerd. Jouw echte thuis- en schoollaptop blijven nodig voor de beoordeling van het stuurgevoel. Dit is geen definitieve vrijgave van de demo.
+
+## Terugspringend scherm bij ingedrukte rijtoetsen
+
+Op de thuiscomputer bleek een aanvullende fout: herhaalde toetsdrukken werden overgeslagen voordat de standaard browseractie werd tegengehouden. Daardoor konden vastgehouden pijltjestoetsen de pagina laten schuiven. De native browserproef reproduceerde op commit 5243a45c een verschuiving van 245 pixels. De afhandeling houdt nu eerst de browseractie tegen en negeert pas daarna de herhaling voor de rijbediening. Gewone bediening van keuzelijsten en invoervelden blijft beschikbaar. De regressieproef controleert vertrouwde herhaalde browsertoetsen, een stilstaande pagina, werkelijk sturen, vooruit- en achteruitrijden en de noodstop op een laptopvenster van 1366 × 768.
