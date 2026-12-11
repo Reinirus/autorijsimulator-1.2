@@ -139,3 +139,7 @@ Bij het verlaten van een rijmissie bleven de vorige verbeterpunten, het missiera
 De native browserproef slaagt na herstel (16,7 seconden): missie 6 starten/pauzeren, rapport bewaren, baloefening kiezen, remmen, alleen actuele waarnemingen controleren, opnieuw starten, bewaard resultaat vergelijken en via de missie-keuze naar een andere losse oefening gaan. De oude versie faalt op het zichtbaar achterblijvende missierapport. Lint, typecheck en productiebuild slagen. De balproef voor noodstop en afronding slaagt eveneens (21,7 seconden). De nieuwe overstapproef draait ook mee in de Windows-matrix.
 
 Bekende CI-beperking op 31ab8856: de volledige native missie-6-rit faalde op Linux en in beide Windows-browsers; daarnaast faalden een M7-druk-regressie en een roodlichtproef. Deze UI-reparatie lost die rij-/bewijsproblemen niet op en maakt geen aanspraak op een volledig groene testmatrix. De lokale geslaagde missie-6-rit blijft een lokale uitvoerbaarheidscontrole.
+
+## Snelweg met tankstop
+
+Een extra route bij missie 9: snelweg, afrit, verplichte tankstop bij pomp 1, terug naar de snelweg en parkeerfinish. [Starten, toetsen en geteste werking](SNELWEG-TANKSTOP.md). De nieuwe route gebruikt aparte volledige browserproeven voor Chromium en Windows Chrome/Edge. De bestaande volledige rijtestproblemen zijn daarmee niet als opgelost verklaard.

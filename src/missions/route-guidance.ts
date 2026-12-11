@@ -1,11 +1,13 @@
 import type {WorldState} from '../core/state';
 import {COURSES} from './advanced-course';
 import {routePosition} from './driving-feedback';
-import {ROUTES,encounterCount} from './route';
+import {SERVICE,canRefuel} from './service-trip';
+import {activeRoute,ROUTES,encounterCount} from './route';
 export type RouteGuidance={kind:'route'|'lost'|'finish'|'complete';text:string};
 export function routeGuidance(s:WorldState):RouteGuidance|null{
  const m=s.mission;if(!m)return null;
  if(m.completed)return {kind:'complete',text:'✓ Route afgerond. Je bent klaar. Bekijk je rapport en verbeterpunten.'};
+ if(s.course?.serviceRoute){const fuel=s.course.fuel;if(fuel?.phase==='filling')return {kind:'finish',text:`Tanken: ${Math.round(fuel.level)}%. Wacht nog ${Math.ceil(SERVICE.fillSeconds-fuel.seconds)} seconden.`};if(m.index===SERVICE.pumpIndex)return {kind:'finish',text:canRefuel(s)?'Je staat naast pomp 1. Klik onder het rijbeeld op Tanken.':'Tankstation: stop recht in het gele vak naast pomp 1. Druk daarna op Tanken.'};const definition=activeRoute(s),g=definition.points[m.index];if(routePosition(s,definition).distance>8)return {kind:'lost',text:'Je bent van de tankstationroute af. Stop veilig. Klik Opnieuw om bij de toerit te beginnen.'};return {kind:'route',text:g.instruction+' Afstand '+Math.hypot(s.vehicle.x-g.x,s.vehicle.z-g.z).toFixed(0)+' m.'};}
  if(m.id!==7){if(m.id>=3&&m.id<=6){const g=ROUTES[m.id].points[m.index],dx=g.x-s.vehicle.x,dz=g.z-s.vehicle.z,ahead=dx*Math.sin(s.vehicle.heading)-dz*Math.cos(s.vehicle.heading);if(ahead< -4)return {kind:'lost',text:'Je bent een routepunt voorbijgereden. Stop veilig. Klik Opnieuw om de route vanaf de start te volgen.'};}return null;}
  const route=ROUTES[7],goal=route.points[m.index],end=route.points.at(-1)!,remaining=COURSES[7].zones[m.encounterIndex];
  const endDistance=Math.hypot(s.vehicle.x-end.x,s.vehicle.z-end.z);

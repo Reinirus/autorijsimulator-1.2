@@ -1,0 +1,4 @@
+import {test,expect} from '@playwright/test';
+test('Tankroute en standaard snelweg blijven kiesbaar op productie-subpad',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('./');await expect(page.locator('#missionSelect option')).toHaveCount(11);await page.click('#serviceRoute');await expect(page.locator('#fuelPanel')).toContainText('Brandstof 20%');await expect(page.locator('#refuel')).toBeDisabled();await expect(page.locator('#journeyMode')).toBeDisabled();await page.click('#reset');await expect(page.locator('#fuelPanel')).toBeVisible();await expect(page.locator('.mirrors canvas')).toHaveCount(3);await page.click('#serviceRoute');await expect(page.locator('#fuelPanel')).toBeHidden();await expect(page.locator('#refuel')).toBeHidden();await expect(page.locator('#journeyMode')).toBeEnabled();expect(errors).toEqual([]);
+});

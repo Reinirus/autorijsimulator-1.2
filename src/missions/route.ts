@@ -1,3 +1,4 @@
+import {SERVICE_TRIP,SERVICE,advanceServiceProgress} from './service-trip';
 import {onStreet} from './roads';
 import {monitorDriving,type DriveMonitor} from './driving-feedback';
 import {JOURNEYS,journeyInitial} from './journey-course';
@@ -27,18 +28,22 @@ export const ROUTES:Record<number,MissionRoute>={
 };
 for(const id of [7,8] as const)ROUTES[id]={id,encounters:[],points:COURSES[id].path};
 for(const id of [9,10] as const)ROUTES[id]={id,encounters:[],points:JOURNEYS[id].path};
-export function encounterCount(id:number):number{return id===9||id===10?JOURNEYS[id].gates.length:id===7||id===8?COURSES[id].zones.length:ROUTES[id].encounters.length;}
+export function activeRoute(s:WorldState):MissionRoute{return s.course?.serviceRoute?{...ROUTES[9],points:SERVICE_TRIP.path}:ROUTES[s.mission!.id];}
+export function encounterCount(id:number,service=false):number{if(service)return SERVICE_TRIP.gates.length;return id===9||id===10?JOURNEYS[id].gates.length:id===7||id===8?COURSES[id].zones.length:ROUTES[id].encounters.length;}
 export function encounterInstruction(e:Encounter):string {return definitionFor(e).instruction;}
 function streetRoute(id:number,encounters:Encounter[]):MissionRoute{return {id,encounters,points:[...encounters.flatMap((e,i)=>[p(1.55,e.z+17,`Nader verkeersmoment ${i+1}. ${encounterInstruction(e)}`,false,0),p(1.55,e.z-15,'Rijd rechtdoor zodra je veilig kunt passeren.',false,0)]),p(1.55,encounters.at(-1)!.z-32,'Rem en stop volledig in het gemarkeerde eindvak.',true,0)]};}
-export function routeState(id:number,difficulty:Difficulty='rustig'):WorldState {
+export function routeState(id:number,difficulty:Difficulty='rustig',service=false):WorldState {
+ service=service&&id===9;
  if(!ROUTES[id])throw new Error('Deze missie is nog in ontwikkeling');
- const advanced:Partial<WorldState>=id===9||id===10?journeyInitial(id,difficulty):id===7||id===8?advancedInitial(id,difficulty):{};
+ const advanced:Partial<WorldState>=id===9||id===10?journeyInitial(id,difficulty,service?SERVICE_TRIP:undefined):id===7||id===8?advancedInitial(id,difficulty):{};
+ if(service&&id===9&&advanced.course){advanced.course.serviceRoute=true;advanced.course.fuel={phase:'approach',seconds:0,level:20};}
  const base=id===2?scenarioState('wegrijden'):initialState();
  return {...base,...advanced,actors:id===2?base.actors:advanced.actors??[],light:'groen',gear:'D',mission:{id,index:0,completed:false,distance:0,maxKmh:0,steered:false,braked:false,reversed:0,dwell:0,events:[],encounters:[],encounterIndex:0,encounterStart:0,encounterId:id===2?'m2-wegrijden':'',lastEventCount:0,overspeed:false,finishClock:null}};
 }
 export function advanceRoute(before:WorldState,next:WorldState,dt:number):WorldState {
- const old=before.mission!,m:RouteRuntime={...old,events:[...old.events],encounters:old.encounters.map(e=>({...e}))};next={...next,mission:m};const route=ROUTES[m.id];
+ const old=before.mission!,m:RouteRuntime={...old,events:[...old.events],encounters:old.encounters.map(e=>({...e}))};next={...next,mission:m};const route=activeRoute(next);
  if(m.completed)return {...next,running:false,vehicle:{...next.vehicle,speed:0}};
+ if(next.course?.serviceRoute)advanceServiceProgress(next);
  if(m.id===9||m.id===10)next=advanceJourney(before,next,dt);
  else if(m.id===7||m.id===8)next=advanceAdvanced(before,next,dt);
  else {const encounter=route.encounters[m.encounterIndex];
@@ -62,7 +67,8 @@ export function advanceRoute(before:WorldState,next:WorldState,dt:number):WorldS
  const passed=m.id>=3&&!goal.stop&&!goal.reverse&&along>0&&along<length+goal.radius&&insideCorridor&&forward>.8;
  const at=(Math.hypot(v.x-goal.x,v.z-goal.z)<goal.radius||passed)&&aligned&&(!goal.reverse||(m.reversed>=2&&parkedInside(v)));
  m.dwell=at&&speed<.12?m.dwell+dt:0;
- if(at&&(!goal.stop||m.dwell>=.6)&&(!goal.stop||m.braked||m.id===7)&&(!goal.stop||m.id!==1||(m.steered&&m.maxKmh>=1.8))&&(m.index<route.points.length-1||m.encounterIndex===encounterCount(m.id))){
+ const fuelReady=!next.course?.serviceRoute||m.index!==SERVICE.pumpIndex||next.course.fuel?.phase==='filled';
+ if(fuelReady&&at&&(!goal.stop||m.dwell>=.6)&&(!goal.stop||m.braked||m.id===7||next.course?.serviceRoute)&&(!goal.stop||m.id!==1||(m.steered&&m.maxKmh>=1.8))&&(m.index<route.points.length-1||m.encounterIndex===encounterCount(m.id,Boolean(next.course?.serviceRoute)))){
   if(m.id===2&&(m.index===1||m.index===4)&&next.indicator!=='rechts')m.events.push({time:next.clock,scenarioId:'wegrijden',code:`m2-turn-${m.index}`,category:'advies',ruleIds:['TURN_SIGNAL'],message:'Oefenfeedback: bij dit afslag-/parkeermeetpunt stond rechts richting niet aan.',facts:[`routepunt ${m.index+1}`,`richting ${next.indicator??'uit'}`],alternative:'Geef vóór een rechtse richtingsverandering tijdig rechts richting aan. De nieuwe routedetectie vraagt nog menselijke review.'});
   m.index++;m.dwell=0;if(m.index===route.points.length){m.completed=true;m.finishClock=next.clock;next={...next,running:false,vehicle:{...v,speed:0},input:{throttle:false,brake:false,left:false,right:false}};}
  }

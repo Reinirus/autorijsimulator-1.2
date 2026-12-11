@@ -125,3 +125,7 @@ De M4-ontwikkelversie staat voor beoordeling op branch milestone-4-rijmissies va
 Lees docs/TESTVERSLAG.md voor de werkelijk uitgevoerde controles en beperkingen, docs/OVERDRACHT_M3.md voor de pakketvergelijking, docs/M4_TECHNISCHE_BASIS.md voor het oordeel over M4 en docs/ARCHITECTUUR.md voor de opbouw. Historische verslagen zijn afzonderlijk bewaard. De zes M3-situaties zijn een begrensd verkeersmodel; menselijke juridische/didactische review en hardware-/duuracceptatie blijven open. Eigen code MIT, procedurele geometrie, geen gekopieerde CBR-content.
 
 Voor controle van de actieve preview en vijf korte bedieningsproeven: [Issue 7 — preview en bediening](docs/ISSUE7-PREVIEW-BEDIENING.md).
+
+### Extra snelwegroute met tankstop
+
+Kies **Snelweg met tankstop** bij de missiekeuze. Rijd naar pomp 1, tank, voeg opnieuw in en eindig op de parkeerplaats. [Handleiding met browserbeelden](docs/SNELWEG-TANKSTOP.md).

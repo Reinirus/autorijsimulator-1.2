@@ -16,7 +16,8 @@
     "preview:home": "node scripts/home-preview.mjs",
     "test:home": "playwright test --config playwright.home.config.ts",
     "test:startup": "node --test tests/startup/*.test.mjs",
-    "test:issue7": "playwright test --config playwright.issue7.config.ts"
+    "test:issue7": "playwright test --config playwright.issue7.config.ts",
+    "test:service": "playwright test --config playwright.service.config.ts"
   },
   "dependencies": {
     "three": "^0.180.0"

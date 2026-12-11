@@ -95,7 +95,7 @@ jobs:
       - run: npx playwright install ${{ matrix.browser }} ffmpeg
       - run: npm run test:home -- tests/e2e/progress.spec.ts tests/e2e/displays.spec.ts tests/home/preview.spec.ts
       - run: >-
-          npm run test:issue7 -- --grep "Versie zichtbaar|Noodstop:|roodlichtconflict|stuurcorrectie|Versiecontract|Ingedrukte|Overstekende|Routehulp|Bal en kinderen|Losse oefening|Missie 6: complete native"
+          npm run test:issue7 -- --grep "Versie zichtbaar|Noodstop:|roodlichtconflict|stuurcorrectie|Versiecontract|Ingedrukte|Overstekende|Routehulp|Bal en kinderen|Losse oefening|Richtingaanwijzers|Missie 6: complete native"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -107,4 +107,43 @@ jobs:
         with:
           name: windows-thuistest-${{ matrix.browser }}
           path: test-results-home/
+          retention-days: 7
+
+  service-trip-proof:
+    name: Tankroute (${{ matrix.browser }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+          - os: windows-latest
+            browser: chrome
+          - os: windows-latest
+            browser: msedge
+    env:
+      HOME_BROWSER_CHANNEL: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          BASE_PATH: /
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: npx playwright install ${{ matrix.browser }} ffmpeg
+      - run: npm run test:service
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tankroute-${{ matrix.browser }}
+          path: test-results-service/
           retention-days: 7
