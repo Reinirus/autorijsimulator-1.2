@@ -131,3 +131,11 @@ Lokale functionele browserproeven: de volledige missie-6-rit slaagt met native t
 **DEMO — NIET CBR-GECERTIFICEERD.**
 
 Laatste lokale eindcontrole: lint, typecheck, 274 unit-tests, productiebuild en alle 15 productie-subpadtests slagen. Ook de balproef via de nieuwe knop slaagt (22,4 seconden). De Windows-matrix neemt beide nieuwe native proeven mee. De native CI-job krijgt 30 minuten wegens de extra complete missie-6-rit; de individuele bewijseisen zijn niet versoepeld. De volledige nieuwe GitHub-matrix is nog niet als geslaagd bevestigd. De eerdere volledige rotondeproef had wisselende uitkomsten; deze wijziging bewijst geen algehele definitieve vrijgave.
+
+## Oude missiemeldingen bij de baloefening
+
+Bij het verlaten van een rijmissie bleven de vorige verbeterpunten, het missierapport en de navigatietekst in de DOM staan. Dat was zichtbaar naast de nieuwe balwaarnemingen. Deactiveren én de weergave zonder actieve missie ruimen nu uitsluitend die missieteksten en hun renderkenmerken op. Opgeslagen rapporten en de actuele scenario-observaties worden niet verwijderd. De bovenste status vertelt nu ook of de baloefening klaar is, loopt of gepauzeerd is.
+
+De native browserproef slaagt na herstel (16,7 seconden): missie 6 starten/pauzeren, rapport bewaren, baloefening kiezen, remmen, alleen actuele waarnemingen controleren, opnieuw starten, bewaard resultaat vergelijken en via de missie-keuze naar een andere losse oefening gaan. De oude versie faalt op het zichtbaar achterblijvende missierapport. Lint, typecheck en productiebuild slagen. De balproef voor noodstop en afronding slaagt eveneens (21,7 seconden). De nieuwe overstapproef draait ook mee in de Windows-matrix.
+
+Bekende CI-beperking op 31ab8856: de volledige native missie-6-rit faalde op Linux en in beide Windows-browsers; daarnaast faalden een M7-druk-regressie en een roodlichtproef. Deze UI-reparatie lost die rij-/bewijsproblemen niet op en maakt geen aanspraak op een volledig groene testmatrix. De lokale geslaagde missie-6-rit blijft een lokale uitvoerbaarheidscontrole.
