@@ -62,7 +62,9 @@ for(const id of [7,9] as const)test(`Missie ${id}: complete toetsenbordrit met a
    }catch(e){reject(e);}}requestAnimationFrame(()=>void frame());
   });
  },{definition,source,id});
- for(const k of [...held])await key(k,false);await writeFile(test.info().outputPath('metingen.json'),JSON.stringify({...result,pixelRatio:0.5},null,2));expect(result.completed).toBe(true);expect(result.observations).toBeGreaterThan(100);expect(Number.isFinite(result.minX)).toBe(true);expect(result.maxStep).toBeGreaterThan(.01);expect(result.maxStep).toBeLessThan(2);if(id===9)expect(result.minX).toBeGreaterThan(-11.5);await shot(page,`09-volledige-missie-${id}`);
+ for(const k of [...held])await key(k,false);await writeFile(test.info().outputPath('metingen.json'),JSON.stringify({...result,pixelRatio:0.5},null,2));expect(result.completed).toBe(true);expect(result.observations).toBeGreaterThan(100);expect(Number.isFinite(result.minX)).toBe(true);expect(result.maxStep).toBeGreaterThan(.01);expect(result.maxStep).toBeLessThan(2);if(id===9)expect(result.minX).toBeGreaterThan(-11.5);
+ if(id===7){const actors=JSON.parse((await page.locator('.screen').getAttribute('data-traffic'))!).actors;for(const [actorId,endX] of [['m7-voetganger-in',-5],['m7-voetganger-uit',94]] as const)expect(actors.find((a:{id:string})=>a.id===actorId).x).toBeCloseTo(endX);}
+ await shot(page,`09-volledige-missie-${id}`);
 });
 
 test('Missie 7: visuele inspectie van alle acht toeritten uit exact dezelfde productie-bundle',async({page})=>{

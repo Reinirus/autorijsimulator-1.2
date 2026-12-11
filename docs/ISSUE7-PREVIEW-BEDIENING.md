@@ -95,3 +95,11 @@ De lange automatische rotondeproef liep op de lokale testcomputer zonder normale
 ## Terugspringend scherm bij ingedrukte rijtoetsen
 
 Op de thuiscomputer bleek een aanvullende fout: herhaalde toetsdrukken werden overgeslagen voordat de standaard browseractie werd tegengehouden. Daardoor konden vastgehouden pijltjestoetsen de pagina laten schuiven. De native browserproef reproduceerde op commit 5243a45c een verschuiving van 245 pixels. De afhandeling houdt nu eerst de browseractie tegen en negeert pas daarna de herhaling voor de rijbediening. Gewone bediening van keuzelijsten en invoervelden blijft beschikbaar. De regressieproef controleert vertrouwde herhaalde browsertoetsen, een stilstaande pagina, werkelijk sturen, vooruit- en achteruitrijden en de noodstop op een laptopvenster van 1366 × 768.
+
+## Voetgangers bij de rotonde en loopanimatie
+
+Een beennaam eindigde bij zowel links als rechts op `-1`, waardoor beide benen dezelfde fase kregen. Voetgangers hebben nu afzonderlijke boven- en onderbenen, vlakke schoenen en tegengesteld meebewegende armen. Tijdens een stap blijft één voet op de bestaande hoogte van het wegdek; de andere voet komt omhoog. De animatie volgt de afgelegde afstand. Bij stilstand stopt ook de loopbeweging.
+
+De voetgangers wachtten bovendien op stilstand binnen een strikte afstand en op de geregistreerde routevoortgang. Een veilige stop vlak vóór de oversteek of een gemist eerder routepunt kon hen laten wachten. Overstekend verkeer wordt nu ook geactiveerd wanneer de auto fysiek in de buurt komt. Een begonnen oversteek vervalt niet doordat de auto iets gaat rollen. De fysieke botsingsbeveiliging blijft gelden: een persoon loopt niet door een auto die op de oversteek staat en hervat na het vrijmaken.
+
+De regressieproeven controleren beide rotondeoversteken, een nog niet bereikt routepunt, een geblokkeerde oversteek en om-en-om geplaatste voeten. De aanvullende eerste-oversteekproef rijdt met native browsertoetsen naar de zebra, remt, wacht op de voetganger en legt de volledige oversteek met beelden en posities vast. De volledige native rotondeproef controleert daarnaast dat beide voetgangers hun overkant bereiken. Een proef met een veilige auto op een specifieke plaats in een unit-test is geen complete browserrit.
