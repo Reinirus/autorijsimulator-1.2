@@ -79,9 +79,10 @@ test('Missie 7: visuele inspectie van alle acht toeritten uit exact dezelfde pro
 
 test('Versiecontract: achterhaalde build pauzeert de rit en houdt herladen beschikbaar na herstel',async({page})=>{
  await start(page,9);await page.keyboard.down('w');await expect.poll(async()=>(await vehicle(page)).speed).toBeGreaterThan(1);await page.keyboard.up('w');
- const current=await(await page.request.get('/__home_preview_health')).json();let stale=true;
+ const current=await(await page.request.get('/__home_preview_health')).json();let stale=false,unknown=true;
  // Only this UI contract uses a simulated response. Actual server branch switches are tested in test:startup.
- await page.route('**/__home_preview_health',route=>route.fulfill({json:stale?{...current,current:false,build:{...current.build,id:'contract-test-andere-build'}}:current}));
+ await page.route('**/__home_preview_health',route=>route.fulfill({json:unknown?{...current,current:null,source:null}:stale?{...current,current:false,build:{...current.build,id:'contract-test-andere-build'}}:current}));
+ await expect(page.locator('#buildStatus')).toContainText('live broncontrole niet beschikbaar');await expect(page.locator('#buildVersion')).not.toHaveClass(/outdated/);const availableClock=Number(await page.locator('.screen').getAttribute('data-clock'));await expect.poll(async()=>Number(await page.locator('.screen').getAttribute('data-clock'))).toBeGreaterThan(availableClock);unknown=false;stale=true;
  await expect(page.locator('#buildVersion')).toHaveClass(/outdated/);await expect(page.locator('#reloadPreview')).toBeVisible();const clock=await page.locator('.screen').getAttribute('data-clock');await page.waitForTimeout(300);expect(await page.locator('.screen').getAttribute('data-clock')).toBe(clock);
  stale=false;await expect(page.locator('#buildStatus')).toContainText('Herlaad');await page.waitForTimeout(3500);await expect(page.locator('#reloadPreview')).toBeVisible();await page.unroute('**/__home_preview_health');await page.click('#reloadPreview');await expect(page.locator('#buildVersion')).toHaveAttribute('data-current','true');await expect(page.locator('#start')).toBeEnabled();
 });

@@ -94,7 +94,7 @@ jobs:
           BASE_PATH: /
       - run: npx playwright install ${{ matrix.browser }} ffmpeg
       - run: npm run test:home -- tests/e2e/progress.spec.ts tests/e2e/displays.spec.ts tests/home/preview.spec.ts
-      - run: npm run test:issue7 -- --grep "Versie zichtbaar|Noodstop:|roodlichtconflict|stuurcorrectie"
+      - run: npm run test:issue7 -- --grep "Versie zichtbaar|Noodstop:|roodlichtconflict|stuurcorrectie|Versiecontract"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

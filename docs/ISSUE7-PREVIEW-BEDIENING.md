@@ -8,7 +8,7 @@ De vorige startprocedure controleerde alleen of poort 4173 een simulatorserver a
 
 De nieuwe procedure vergelijkt branch, volledige commit, bronvingerafdruk en basispad met het gebouwde programma. Alleen een passende build mag worden hergebruikt. Een nieuwe build wordt eerst naast de bestaande gebouwd. Alleen een aantoonbaar eigen previewproces mag daarna worden vervangen. De server controleert ook na het opstarten op bronwijzigingen. Git wordt daarvoor in een afzonderlijk proces gelezen; HTTP-verzoeken voor zijvensters en downloads wachten niet op die inspectie. Bij een andere branch of commit bouwt hij opnieuw.
 
-Onderaan de simulator staan nu de werkelijk gebouwde branch en commit. Bij een achterhaalde build stopt het rijden. Na het bouwen verschijnt **Herlaad actuele preview**. Herladen is bewust een handeling: een lopende rit wordt niet ongemerkt weggegooid. De controle synchroniseert geen GitHub-code en doet geen automatische checkout of pull.
+Onderaan de simulator staan nu de werkelijk gebouwde branch en commit. Bij een achterhaalde build stopt het rijden. Na het bouwen verschijnt **Herlaad actuele preview**. Herladen is bewust een handeling: een lopende rit wordt niet ongemerkt weggegooid. Bij een productieversie onder een subpad wordt geen thuispreview-adres opgevraagd: die statische omgeving heeft geen beheerde broncontrole. De ingebouwde branch en commit blijven zichtbaar. Een tijdelijk mislukte broninspectie geeft een onbekende status, geen verzonnen bronwijziging. De reeds geladen rit wordt daardoor niet onterecht geblokkeerd. Zodra een afwijking aantoonbaar is, blijft herladen verplicht. De controle synchroniseert geen GitHub-code en doet geen automatische checkout of pull.
 
 ## Jouw besloten Codespace
 
@@ -21,7 +21,7 @@ Deze privéomgeving kon vanuit de ontwikkelomgeving niet worden geïnspecteerd: 
 ### Eenmalig de herstelbranch kiezen — zonder terminal
 
 1. Open de editorlink en meld je aan bij GitHub.
-2. Klik linksonder op de branchnaam. Kies **codex/issue-7-preview-bediening** bij de externe branches (`origin`). Staat hij er niet, kies in het menu Broncodebeheer **Ophalen / Fetch** en probeer opnieuw. Kies niet voor samenvoegen, publiceren of synchroniseren.
+2. Klik linksonder op de branchnaam. Kies **codex/issue-7-preview-bediening** bij de externe branches (`origin`). Staat hij er niet, kies in het menu Broncodebeheer **Ophalen / Fetch** en probeer opnieuw. Bestaat deze branch al lokaal, kies dan in Broncodebeheer **Ophalen uit / Pull** om nieuwe commits binnen te halen. Kies niet voor samenvoegen, publiceren of synchroniseren.
 3. Open https://github.com/codespaces. Kies bij **animated-tribble** via de drie puntjes **Stop codespace**. Open hem daarna opnieuw. Alleen het tabblad sluiten stopt de Codespace niet.
 4. Wacht tot de preview opent. Open anders de simulatorlink hierboven. Houd poort 4173 op **Private**; maak hem niet openbaar.
 5. Controleer de onderste versiebalk: de herstelbranch, de commit uit het pull-request en **Build klopt met deze Codespace**. Een rode balk betekent: nog niet testen. Kies na het bijwerken **Herlaad actuele preview**.
