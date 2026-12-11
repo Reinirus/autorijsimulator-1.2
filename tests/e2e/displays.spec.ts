@@ -57,7 +57,11 @@ test('tijdelijk pakketverlies bevriest het zijbeeld en herstelt automatisch',asy
  await page.goto('/');await page.getByRole('button',{name:'Start missie'}).click();const sides=await openSides(page);const side=sides[0];
  await side.addInitScript(`const NativeChannel=window.BroadcastChannel;window.__dropFrames=false;window.BroadcastChannel=class extends NativeChannel {set onmessage(handler){super.onmessage=event=>{if(!window.__dropFrames)handler(event);};}};`);
  await side.reload();await expect(side.locator('#connection')).toHaveText('Verbonden met middenvenster');
- await side.evaluate('window.__dropFrames=true');await expect(side.locator('#lostConnection')).toBeVisible({timeout:5000});
+ // Start the fault only from a rendered, connected frame. A stale startup overlay is not evidence of this injected loss.
+ await expect(side.locator('#lostConnection')).toBeHidden();
+ await side.evaluate('window.__dropFrames=true');
+ // Drain the 100 ms interpolation buffer and the 1500 ms stale threshold before sampling the frozen frame.
+ await side.waitForTimeout(1700);await expect(side.locator('#lostConnection')).toBeVisible({timeout:5000});
  const frozen=await side.locator('#sideDrive').getAttribute('data-clock');await page.waitForTimeout(400);await expect(side.locator('#sideDrive')).toHaveAttribute('data-clock',frozen!);
  await side.evaluate('window.__dropFrames=false');await expect(side.locator('#lostConnection')).toBeHidden();
  await expect.poll(async()=>Number(await side.locator('#sideDrive').getAttribute('data-clock'))).toBeGreaterThan(Number(frozen));
