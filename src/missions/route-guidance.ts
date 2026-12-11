@@ -6,7 +6,7 @@ export type RouteGuidance={kind:'route'|'lost'|'finish'|'complete';text:string};
 export function routeGuidance(s:WorldState):RouteGuidance|null{
  const m=s.mission;if(!m)return null;
  if(m.completed)return {kind:'complete',text:'✓ Route afgerond. Je bent klaar. Bekijk je rapport en verbeterpunten.'};
- if(m.id!==7)return null;
+ if(m.id!==7){if(m.id>=3&&m.id<=6){const g=ROUTES[m.id].points[m.index],dx=g.x-s.vehicle.x,dz=g.z-s.vehicle.z,ahead=dx*Math.sin(s.vehicle.heading)-dz*Math.cos(s.vehicle.heading);if(ahead< -4)return {kind:'lost',text:'Je bent een routepunt voorbijgereden. Stop veilig. Klik Opnieuw om de route vanaf de start te volgen.'};}return null;}
  const route=ROUTES[7],goal=route.points[m.index],end=route.points.at(-1)!,remaining=COURSES[7].zones[m.encounterIndex];
  const endDistance=Math.hypot(s.vehicle.x-end.x,s.vehicle.z-end.z);
  if(endDistance<6){

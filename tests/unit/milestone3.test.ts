@@ -34,7 +34,7 @@ const cases:[string,Partial<TrafficFacts>,string][]=[
 ];
 describe('RVV expliciete feiten en uitzonderingen',()=>{
  it.each(cases)('%s',(_title,facts,action)=>expect(decideTraffic({...BASE_FACTS,...facts}).action).toBe(action));
- it('alle zes situaties hebben bronversie, artikel en open menselijke review',()=>{expect(Object.keys(SCENARIOS)).toHaveLength(6);for(const d of Object.values(SCENARIOS))for(const id of d.rules){expect(RULES[id].article).toContain('RVV');expect(RULES[id].version).toBe('2026-07-01');expect(RULES[id].reviewedByHuman).toBe(false);expect(RULES[id].source).toContain('wetten.overheid.nl');}});
+ it('alle zes situaties hebben bronversie, artikel en open menselijke review',()=>{expect(Object.keys(SCENARIOS).filter(id=>id!=='bal')).toHaveLength(6);expect(SCENARIOS.bal.rules).toEqual([]);for(const d of Object.values(SCENARIOS))for(const id of d.rules){expect(RULES[id].article).toContain('RVV');expect(RULES[id].version).toBe('2026-07-01');expect(RULES[id].reviewedByHuman).toBe(false);expect(RULES[id].source).toContain('wetten.overheid.nl');}});
 });
 function crossing(id:ScenarioId,other:boolean){const sim=new Simulation();sim.selectScenario(id);sim.state.vehicle={...sim.state.vehicle,z:SCENARIOS[id].gateZ+1.6,speed:8};if(!other)sim.state.actors=[];else if(id==='rechts'||id==='haaientanden'){
  const a=sim.state.actors[0],from=id==='rechts'?3:-1,z=id==='rechts'?-1.55:1.55,end=id==='rechts'?-22:22;sim.state.actors=[{...a,x:from,z,speed:5,route:[{x:from,z},{x:end,z}],progress:0,heading:id==='rechts'?-Math.PI/2:Math.PI/2}];}

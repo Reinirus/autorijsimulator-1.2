@@ -3,7 +3,7 @@ import type {ScenarioRuntime} from '../scenarios/model';
 import type {RouteRuntime} from '../missions/route';
 export type InputState={emergency?:boolean;throttle:boolean;brake:boolean;left:boolean;right:boolean};
 export type VehicleState={x:number;z:number;heading:number;speed:number;steering:number};
-export type Actor={kind:'auto'|'fietser'|'voetganger'|'brommer';id?:string;route?:{x:number;z:number}[];progress?:number;desiredSpeed?:number;mode?:'rijden'|'wachten'|'noodrem';x:number;z:number;heading:number;speed:number};
+export type Actor={child?:boolean;kind:'auto'|'fietser'|'voetganger'|'brommer';id?:string;route?:{x:number;z:number}[];progress?:number;desiredSpeed?:number;mode?:'rijden'|'wachten'|'noodrem';x:number;z:number;heading:number;speed:number};
 export type LightState='rood'|'oranje'|'groen';
 export type WorldState={mission?:RouteRuntime;course?:CourseState;gear?:'D'|'R';scenario?:ScenarioRuntime;indicator?:'uit'|'links'|'rechts';clock:number;vehicle:VehicleState;actors:Actor[];light:LightState;input:InputState;running:boolean};
 export const DEFAULT_INPUT:InputState={throttle:false,brake:false,left:false,right:false};

@@ -7,7 +7,7 @@ const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 const angle=(a:number,b:number,t:number)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
 export function interpolate(a:WorldState,b:WorldState,t:number):WorldState {
  const pose=(x:WorldState['vehicle'],y:WorldState['vehicle'])=>({...y,x:lerp(x.x,y.x,t),z:lerp(x.z,y.z,t),heading:angle(x.heading,y.heading,t),speed:lerp(x.speed,y.speed,t),steering:lerp(x.steering,y.steering,t)});
- return {...a,clock:lerp(a.clock,b.clock,t),vehicle:pose(a.vehicle,b.vehicle),actors:a.actors.map((x,i)=>{const y=b.actors[i]??x;return {...x,x:lerp(x.x,y.x,t),z:lerp(x.z,y.z,t),heading:angle(x.heading,y.heading,t)};})};
+ return {...a,scenario:a.scenario?.ball&&b.scenario?.ball?{...a.scenario,ball:{...a.scenario.ball,x:lerp(a.scenario.ball.x,b.scenario.ball.x,t),distance:lerp(a.scenario.ball.distance,b.scenario.ball.distance,t)}}:a.scenario,clock:lerp(a.clock,b.clock,t),vehicle:pose(a.vehicle,b.vehicle),actors:a.actors.map((x,i)=>{const y=b.actors[i]??x;return {...x,x:lerp(x.x,y.x,t),z:lerp(x.z,y.z,t),heading:angle(x.heading,y.heading,t)};})};
 }
 export class SnapshotBuffer {
  private packets:Snapshot[]=[];latest:Snapshot|null=null;
