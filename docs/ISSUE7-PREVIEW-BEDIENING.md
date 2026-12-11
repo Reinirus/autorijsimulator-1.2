@@ -103,3 +103,13 @@ Een beennaam eindigde bij zowel links als rechts op `-1`, waardoor beide benen d
 De voetgangers wachtten bovendien op stilstand binnen een strikte afstand en op de geregistreerde routevoortgang. Een veilige stop vlak vóór de oversteek of een gemist eerder routepunt kon hen laten wachten. Overstekend verkeer wordt nu ook geactiveerd wanneer de auto fysiek in de buurt komt. Een begonnen oversteek vervalt niet doordat de auto iets gaat rollen. De fysieke botsingsbeveiliging blijft gelden: een persoon loopt niet door een auto die op de oversteek staat en hervat na het vrijmaken.
 
 De regressieproeven controleren beide rotondeoversteken, een nog niet bereikt routepunt, een geblokkeerde oversteek en om-en-om geplaatste voeten. De aanvullende eerste-oversteekproef rijdt met native browsertoetsen naar de zebra, remt, wacht op de voetganger en legt de volledige oversteek met beelden en posities vast. De volledige native rotondeproef controleert daarnaast dat beide voetgangers hun overkant bereiken. Een proef met een veilige auto op een specifieke plaats in een unit-test is geen complete browserrit.
+
+## Route kwijt en afronden in het eindvak
+
+Bij missie 7 worden de 112 interne meetpunten niet meer als 112 lesopdrachten getoond. Het rijbeeld gebruikt de zes herkenbare verkeersmomenten en geeft aan waar de blauwe oefenlijn ligt. Ver buiten het verwachte routedeel verschijnt een blijvende gele melding: stop veilig en gebruik Opnieuw. Dit is routehulp, geen verzonnen verkeersovertreding.
+
+Op de ring kunnen iets ruimere lijnen een gepasseerd meetpunt bereiken, mits de auto dezelfde richting volgt en alle vier de autohoeken op de rijbaan blijven. De ruimere marge geldt niet op de rechte weg, niet bij stopplaatsen en niet op het eiland of in het gras. Andere missies houden hun bestaande meetgrenzen.
+
+Vlak bij het eindvak zegt de app wat nog ontbreekt: routeonderdelen volgen, tot het midden rijden, de auto rechtzetten of tot nul remmen. Een niet gereden route wordt niet voltooid door rechtstreeks het eindvak in te rijden. Wanneer de rotonderoute wel is afgereden, is correct stilstaan voldoende; een eerdere geregistreerde remactie is geen extra verborgen eis meer. Na voltooiing blijft een groene melding 'Route afgerond. Je bent klaar' in het rijbeeld staan. Dat betekent geen officiële slaagscore en wist geen verkeersobservaties.
+
+De nieuwe unit-proeven bouwen gericht een ruimere rijlijn en eindvaksituaties op; dat zijn geen volledige browserritten. De native routehulp-proef rijdt bewust verkeerd, controleert de melding en gebruikt de echte knop Opnieuw. De volledige native rotonderit controleert de groene afrondmelding en beide overgestoken voetgangers.

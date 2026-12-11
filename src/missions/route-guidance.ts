@@ -1,0 +1,22 @@
+import type {WorldState} from '../core/state';
+import {COURSES} from './advanced-course';
+import {routePosition} from './driving-feedback';
+import {ROUTES,encounterCount} from './route';
+export type RouteGuidance={kind:'route'|'lost'|'finish'|'complete';text:string};
+export function routeGuidance(s:WorldState):RouteGuidance|null{
+ const m=s.mission;if(!m)return null;
+ if(m.completed)return {kind:'complete',text:'✓ Route afgerond. Je bent klaar. Bekijk je rapport en verbeterpunten.'};
+ if(m.id!==7)return null;
+ const route=ROUTES[7],goal=route.points[m.index],end=route.points.at(-1)!,remaining=COURSES[7].zones[m.encounterIndex];
+ const endDistance=Math.hypot(s.vehicle.x-end.x,s.vehicle.z-end.z);
+ if(endDistance<6){
+  if(m.encounterIndex<encounterCount(7)||m.index<route.points.length-4)return {kind:'finish',text:'Je bent bij het eindvak, maar de route is nog niet klaar. Nog te doen: '+(remaining?.title??'volg de blauwe oefenlijn')+'. Klik Opnieuw als je de route kwijt bent.'};
+  if(m.index<route.points.length-1||endDistance>=end.radius)return {kind:'finish',text:'Eindvak: rijd rustig tot het midden van het gele vak.'};
+  if(Math.abs(Math.atan2(Math.sin(s.vehicle.heading-(end.heading??0)),Math.cos(s.vehicle.heading-(end.heading??0))))>=.35)return {kind:'finish',text:'Eindvak: zet de auto recht in het gele vak.'};
+  return {kind:'finish',text:Math.abs(s.vehicle.speed)>=.12?'Eindvak: rem tot 0 km/u en blijf stilstaan.':'Houd de auto even stil. De oefening wordt afgerond.'};
+ }
+ const d=Math.hypot(goal.x-s.vehicle.x,goal.z-s.vehicle.z),bearing=Math.atan2(Math.sin(Math.atan2(goal.x-s.vehicle.x,-(goal.z-s.vehicle.z))-s.vehicle.heading),Math.cos(Math.atan2(goal.x-s.vehicle.x,-(goal.z-s.vehicle.z))-s.vehicle.heading)),position=routePosition(s,route);
+ if(position.distance>8||(d>6&&Math.abs(bearing)>2.4&&position.distance>3.2))return {kind:'lost',text:'Route kwijt. Je bent '+position.distance.toFixed(0)+' meter van de oefenroute. Stop veilig. Klik onder het rijbeeld op Opnieuw om bij de start te beginnen.'};
+ const direction=Math.abs(bearing)<.5?'recht voor je':Math.abs(bearing)>2.4?'achter je':bearing>0?'rechtsvoor':'linksvoor';
+ return {kind:'route',text:(remaining?'Onderdeel '+(m.encounterIndex+1)+'/'+COURSES[7].zones.length+': '+remaining.title+'. '+remaining.instruction:'Rijd naar het gele eindvak en stop.')+' Blauwe oefenlijn: '+direction+'.'};
+}

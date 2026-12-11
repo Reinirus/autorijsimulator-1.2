@@ -1,7 +1,7 @@
 import {monitorDriving,type DriveMonitor} from './driving-feedback';
 import {JOURNEYS,journeyInitial} from './journey-course';
 import {advanceJourney} from './journey-runtime';
-import {COURSES,type Difficulty} from './advanced-course';
+import {COURSES,courseOnRoad,type Difficulty} from './advanced-course';
 import {advancedInitial,advanceAdvanced} from './advanced-runtime';
 import {initialState,type WorldState} from '../core/state';
 import {scenarioState,advanceScenario} from '../scenarios/runtime';
@@ -56,10 +56,11 @@ export function advanceRoute(before:WorldState,next:WorldState,dt:number):WorldS
  const goal=route.points[m.index];const aligned=goal.heading===undefined||Math.abs(Math.atan2(Math.sin(v.heading-goal.heading),Math.cos(v.heading-goal.heading)))<.35;
  // Dense curve points describe a corridor, not mandatory pin-point stopping targets.
  const following=route.points[m.index+1],dx=following?following.x-goal.x:0,dz=following?following.z-goal.z:0,length=Math.hypot(dx,dz),along=length?((v.x-goal.x)*dx+(v.z-goal.z)*dz)/length:0,side=length?((v.x-goal.x)*dz-(v.z-goal.z)*dx)/length:Infinity,forward=length?(Math.sin(v.heading)*dx-Math.cos(v.heading)*dz)/length:0;
- const passed=m.id>=7&&!goal.stop&&!goal.reverse&&along>0&&along<length+goal.radius&&Math.abs(side)<goal.radius&&forward>.8;
+ const insideCorridor=Math.abs(side)<goal.radius||(m.id===7&&Math.abs(side)<2.5&&COURSES[7].rings.some(r=>Math.abs(Math.hypot(goal.x-r.x,goal.z-r.z)-14)<.1&&following&&Math.abs(Math.hypot(following.x-r.x,following.z-r.z)-14)<.1)&&[-.8,.8].every(x=>[-1.58,1.58].every(z=>courseOnRoad(COURSES[7],{x:v.x+x*Math.cos(v.heading)+z*Math.sin(v.heading),z:v.z+x*Math.sin(v.heading)-z*Math.cos(v.heading)}))));
+ const passed=m.id>=7&&!goal.stop&&!goal.reverse&&along>0&&along<length+goal.radius&&insideCorridor&&forward>.8;
  const at=(Math.hypot(v.x-goal.x,v.z-goal.z)<goal.radius||passed)&&aligned&&(!goal.reverse||(m.reversed>=2&&parkedInside(v)));
  m.dwell=at&&speed<.12?m.dwell+dt:0;
- if(at&&(!goal.stop||m.dwell>=.6)&&(!goal.stop||m.braked)&&(!goal.stop||m.id!==1||(m.steered&&m.maxKmh>=1.8))&&(m.index<route.points.length-1||m.encounterIndex===encounterCount(m.id))){
+ if(at&&(!goal.stop||m.dwell>=.6)&&(!goal.stop||m.braked||m.id===7)&&(!goal.stop||m.id!==1||(m.steered&&m.maxKmh>=1.8))&&(m.index<route.points.length-1||m.encounterIndex===encounterCount(m.id))){
   if(m.id===2&&(m.index===1||m.index===4)&&next.indicator!=='rechts')m.events.push({time:next.clock,scenarioId:'wegrijden',code:`m2-turn-${m.index}`,category:'advies',ruleIds:['TURN_SIGNAL'],message:'Oefenfeedback: bij dit afslag-/parkeermeetpunt stond rechts richting niet aan.',facts:[`routepunt ${m.index+1}`,`richting ${next.indicator??'uit'}`],alternative:'Geef vóór een rechtse richtingsverandering tijdig rechts richting aan. De nieuwe routedetectie vraagt nog menselijke review.'});
   m.index++;m.dwell=0;if(m.index===route.points.length){m.completed=true;m.finishClock=next.clock;next={...next,running:false,vehicle:{...v,speed:0},input:{throttle:false,brake:false,left:false,right:false}};}
  }
