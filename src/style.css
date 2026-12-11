@@ -38,3 +38,5 @@ body{padding-bottom:72px}.build-version{position:fixed;bottom:0;left:0;right:0;z
 .traffic-alert-overlay{white-space:pre-line}
 
 .drive-task.mission-complete{background:#145a38f5;border:3px solid #8aefb1;color:#fff;font-size:1.25rem}.drive-task.mission-help{background:#593b08f5;border:3px solid #ffe095;color:#fff;font-size:1.1rem}
+
+.screen:has(#emergencyStatus:not([hidden])) .drive-task{bottom:230px}
