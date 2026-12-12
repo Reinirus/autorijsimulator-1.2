@@ -30,6 +30,14 @@ function fence(g:THREE.Object3D,a:{x:number;z:number},b:{x:number;z:number}){con
 export function buildLandscape(id=1,service=false):THREE.Group {
  // Materials are owned by this landscape; disposal must not invalidate another view.
  materialCache.clear();const layout=landscapeLayout(id,service),root=new THREE.Group(),fixed=new THREE.Group();root.name='landscape';root.userData.layout=layout;root.add(fixed);
+ for(const garden of layout.gardens){const g=new THREE.Group(),h=garden.home;g.position.set(h.x,0,h.z);g.rotation.y=h.heading;fixed.add(g);
+  // The door is at local x=1.45. Leave a broad paved approach clear of planting.
+  box(g,1.45,.035,-4.8,1.35,.055,3.2,'#b4afa1');
+  for(const bed of garden.beds){box(g,bed.x,.045,bed.z,bed.w,.09,bed.d,'#6e563d');if(bed.kind==='front'){for(const x of [-.6,.6])for(const z of [-.4,.4])flower(g,bed.x+x,bed.z+z,x<0?'#e98ba3':'#f1cb55');}
+   else if(bed.x<0){for(const z of [-1,1])ball(g,bed.x,.38,bed.z+z*Math.min(1.4,bed.d*.3),Math.min(.43,bed.w*.4),.42,.55,'#50854b');}
+   else {for(const z of [-1,1])flower(g,bed.x,bed.z+z*Math.min(1.4,bed.d*.3),'#b79be1');const t=new THREE.Group();t.position.set(bed.x,0,bed.z);t.scale.setScalar(Math.min(.7,bed.w*.5));tree(t);g.add(t);}}
+  box(g,-2.05,.24,-3.7,.6,.48,.6,'#a96846');for(const x of [-2.2,-1.9])flower(g,x,-3.7,'#e68fac',.48);
+ }
  for(const f of layout.fences)fence(fixed,f.a,f.b);
  for(const p of layout.plots){const plot=new THREE.Group();plot.name='landscape-'+p.kind;plot.position.set(p.x,0,p.z);plot.rotation.y=-p.heading;root.add(plot);
   box(fixed,p.x,-.012,p.z,p.w,.025,p.d,'#80a165').rotation.y=-p.heading;

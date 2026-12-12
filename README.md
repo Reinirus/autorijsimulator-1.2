@@ -139,3 +139,5 @@ Voor bochtadvies, cruisecontrol en de finish van missie 8: [Buitenwegen](docs/BU
 Voor dierenweides, tuinen en werkende hekken: [Omgeving](docs/OMGEVING.md).
 
 Voor vrije huisingangen, vierkante weides en rijden met dimlicht: [Dag, avond en erven](docs/DAG-AVOND-EN-ERVEN.md).
+
+Voor voortuintjes, zijtuinen en de hemel in alle missies: [Huistuinen en luchtomgeving](docs/HUISTUINEN-EN-LUCHT.md).

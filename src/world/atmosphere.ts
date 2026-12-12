@@ -6,7 +6,7 @@ export class Atmosphere{
  constructor(){
  this.group.name='day-evening-lighting';this.sunlight.position.set(8,18,20);this.group.add(this.ambient,this.sunlight,this.sky);this.sky.add(this.clouds);
  const cloudMaterial=new THREE.MeshBasicMaterial({color:'#fff4e6',fog:false});
- const clouds=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),cloudMaterial,48),matrix=new THREE.Matrix4();for(let i=0;i<12;i++){const a=i*Math.PI/6;for(let j=0;j<4;j++){matrix.makeScale(6,2.1+j%2,3.8);matrix.setPosition(Math.sin(a)*110+j*4,32+i%3*9,Math.cos(a)*110);clouds.setMatrixAt(i*4+j,matrix);}}this.clouds.add(clouds);
+ const clouds=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),cloudMaterial,48),matrix=new THREE.Matrix4();for(let i=0;i<12;i++){const a=i*Math.PI/6;for(let j=0;j<4;j++){matrix.makeScale(6,2.1+j%2,3.8);matrix.setPosition(Math.sin(a)*110+j*4,32+i%3*9,Math.cos(a)*110);clouds.setMatrixAt(i*4+j,matrix);}}clouds.name='sky-clouds';this.clouds.add(clouds);
  this.sun=new THREE.Mesh(new THREE.SphereGeometry(5,16,12),new THREE.MeshBasicMaterial({color:'#ffe49a',fog:false}));this.sun.position.set(45,25,-110);this.sun.name='sky-sun';this.sky.add(this.sun);
  this.moon=new THREE.Mesh(new THREE.SphereGeometry(3,12,10),new THREE.MeshBasicMaterial({color:'#dce4ef',fog:false}));this.moon.position.set(-45,25,-110);this.moon.name='sky-moon';this.sky.add(this.moon);
  for(const side of [-1,1]){const l=new THREE.SpotLight('#fff0cb',14,60,.23,.65,0);l.name='ego-dimlicht';l.userData.side=side;this.group.add(l,l.target);this.lamps.push(l);}

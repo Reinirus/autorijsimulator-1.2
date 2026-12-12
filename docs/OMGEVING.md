@@ -23,3 +23,5 @@ Onderstaande beelden gebruiken de echte modellen met een inspectiecamera; het zi
 ![Lama’s](beelden-vrije-huizen/llama.png)
 
 ![Hond op de stoep](beelden-vrije-huizen/sidewalk.png)
+
+Huizen buiten de snelwegmissie hebben nu ook voor- en zijtuintjes met een vrij pad naar de deur. De rotonde- en buitenwegmissie hebben enkele buitenhuizen met tuinen. [Beelden en controle per missie](HUISTUINEN-EN-LUCHT.md).
