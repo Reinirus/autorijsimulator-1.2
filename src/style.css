@@ -31,3 +31,14 @@
 #missionReview:empty{display:none}#missionReview{margin:12px 0;padding:12px;background:#172b3a;border:1px solid #7895a6;border-radius:8px}#missionReview li{margin:10px 0;line-height:1.5}
 
 .drive-task.traffic-alert::before{content:"✕ Verkeersmelding · ";font-weight:800;color:#ffb6b6}
+
+/* Identity and measurable feedback only: the 3D environment is unchanged. */
+body{padding-bottom:72px}.build-version{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#0e2638;color:#fff;border-top:2px solid #65cbe5;padding:6px 12px;font-size:13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.build-version.outdated{background:#671b28;border-color:#ffb5b5}.build-version button{padding:4px 10px}.build-version span{overflow-wrap:anywhere}.traffic-alert-overlay{position:absolute;top:36%;left:3%;right:3%;z-index:12;background:#65172a;color:white;border:4px solid #ffb4bc;border-radius:8px;padding:14px;font-size:clamp(18px,2.2vw,26px);font-weight:800;line-height:1.3;box-shadow:0 3px 14px #0008}.traffic-alert-overlay[hidden],.emergency-status[hidden]{display:none}.emergency-status{position:absolute;bottom:120px;left:3%;right:3%;z-index:14;background:#642033;border:3px solid #ffb6b6;color:white;font-size:20px;font-weight:800;padding:12px}#emergencyStop{background:#9e1d30;color:white;border:2px solid #ffb3bb}
+
+.traffic-alert-overlay{white-space:pre-line}
+
+.drive-task.mission-complete{background:#145a38f5;border:3px solid #8aefb1;color:#fff;font-size:1.25rem}.drive-task.mission-help{background:#593b08f5;border:3px solid #ffe095;color:#fff;font-size:1.1rem}
+
+.screen:has(#emergencyStatus:not([hidden])) .drive-task{bottom:230px}
+
+.scenery-notice{position:absolute;bottom:210px;left:3%;right:3%;z-index:11;background:#5c451c;color:white;border:2px solid #edcd7b;border-radius:6px;padding:10px;font-weight:700}.scenery-notice[hidden]{display:none}

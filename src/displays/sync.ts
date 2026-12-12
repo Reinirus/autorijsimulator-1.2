@@ -7,7 +7,7 @@ const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 const angle=(a:number,b:number,t:number)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*t;
 export function interpolate(a:WorldState,b:WorldState,t:number):WorldState {
  const pose=(x:WorldState['vehicle'],y:WorldState['vehicle'])=>({...y,x:lerp(x.x,y.x,t),z:lerp(x.z,y.z,t),heading:angle(x.heading,y.heading,t),speed:lerp(x.speed,y.speed,t),steering:lerp(x.steering,y.steering,t)});
- return {...a,clock:lerp(a.clock,b.clock,t),vehicle:pose(a.vehicle,b.vehicle),actors:a.actors.map((x,i)=>{const y=b.actors[i]??x;return {...x,x:lerp(x.x,y.x,t),z:lerp(x.z,y.z,t),heading:angle(x.heading,y.heading,t)};})};
+ return {...a,scenario:a.scenario?.ball&&b.scenario?.ball?{...a.scenario,ball:{...a.scenario.ball,x:lerp(a.scenario.ball.x,b.scenario.ball.x,t),distance:lerp(a.scenario.ball.distance,b.scenario.ball.distance,t)}}:a.scenario,clock:lerp(a.clock,b.clock,t),vehicle:pose(a.vehicle,b.vehicle),actors:a.actors.map((x,i)=>{const y=b.actors[i]??x;return {...x,x:lerp(x.x,y.x,t),z:lerp(x.z,y.z,t),heading:angle(x.heading,y.heading,t)};})};
 }
 export class SnapshotBuffer {
  private packets:Snapshot[]=[];latest:Snapshot|null=null;
@@ -15,7 +15,7 @@ export class SnapshotBuffer {
   if(p.type!=='snapshot'||!Number.isFinite(p.sentAt)||!Number.isFinite(p.seq)||!p.state||!p.calibration)return false;
   const last=this.latest;
   if(last&&(p.sentAt<last.sentAt||(p.epoch===last.epoch&&p.seq<=last.seq)))return false;
-  if(last&&(p.epoch!==last.epoch||p.state.clock<last.state.clock||p.state.scenario?.id!==last.state.scenario?.id||p.state.mission?.id!==last.state.mission?.id||p.state.course?.seed!==last.state.course?.seed||p.state.course?.mode!==last.state.course?.mode||p.state.mission?.encounterId!==last.state.mission?.encounterId))this.packets=[];
+  if(last&&(p.epoch!==last.epoch||p.state.clock<last.state.clock||p.state.scenario?.id!==last.state.scenario?.id||p.state.mission?.id!==last.state.mission?.id||p.state.course?.seed!==last.state.course?.seed||p.state.course?.mode!==last.state.course?.mode||p.state.course?.serviceRoute!==last.state.course?.serviceRoute||p.state.mission?.encounterId!==last.state.mission?.encounterId))this.packets=[];
   this.latest=p;this.packets.push(p);if(this.packets.length>12)this.packets.shift();return true;
  }
  age(now:number){return this.latest?Math.max(0,now-this.latest.sentAt):Infinity;}

@@ -12,7 +12,7 @@ test('bediening, loslaten, focusverlies en vraagpauze',async({page})=>{
  await page.keyboard.up('d');await expect(page.locator('#wheel')).toHaveText('◯');
  await page.keyboard.down('w');await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
  await expect(page.locator('#gas')).toHaveText('uit');await page.keyboard.up('w');
- await page.keyboard.down(' ');await expect(page.locator('#brake')).toHaveText('aan');
+ await page.keyboard.down(' ');await expect(page.locator('#brake')).toHaveText('NOODSTOP');
  await expect(page.locator('#speed')).toHaveText('0');await page.keyboard.up(' ');
  await expect(page.locator('#brake')).toHaveText('uit');
  await page.getByRole('button',{name:'Inzichtvraag'}).click();

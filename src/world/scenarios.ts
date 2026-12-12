@@ -1,9 +1,11 @@
+import {cycleLane,bicycleSymbol} from './road-markings';
 import * as THREE from 'three';
 import type {ScenarioId,ScenarioDefinition} from '../scenarios/model';
 import {SCENARIOS} from '../scenarios/catalog';
 export function buildScenarioRoad(id:ScenarioId,definition?:ScenarioDefinition,routeSignals=false):THREE.Group {
  const def=definition??SCENARIOS[id],group=new THREE.Group();
  const box=(x:number,z:number,w:number,d:number,color:string)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,.025,d),new THREE.MeshLambertMaterial({color}));m.position.set(x,.08,z);group.add(m);return m;};
+ if(id==='fietser'){for(const [a,b] of [[16,4.1],[-4.1,-24]]){group.add(cycleLane([{x:3.05,z:a},{x:3.05,z:b}],1));group.add(bicycleSymbol(3.05,(a+b)/2,0,.6));}}
  if(def.sign==='B6'){
   for(let x=.55;x<3.6;x+=.9){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([x-.32,.1,4.9,x+.32,.1,4.9,x,.1,5.55],3));g.computeVertexNormals();group.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:'white',side:THREE.DoubleSide})));}
   const shape=new THREE.Shape();shape.moveTo(-.75,.6);shape.lineTo(.75,.6);shape.lineTo(0,-.7);shape.closePath();

@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -17,15 +19,62 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+      - run: npm run test:startup
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
       - run: npm run test:pages
         env:
           PAGES_BASE: /${{ github.event.repository.name }}/
+  browser-regressie:
+    name: Browserregressie (${{ matrix.shard }}/2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      # Every test still runs, on one worker per independent GPU/CPU budget.
+      - run: npm run test:e2e -- --workers=1 --shard=${{ matrix.shard }}/2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browserregressie-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7
+  issue7-browserbewijs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          BASE_PATH: /
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:issue7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue7-browserbewijs
+          path: test-results-issue7/
+          retention-days: 7
   home-windows:
     name: Windows thuistest (${{ matrix.browser }})
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -34,6 +83,8 @@ jobs:
       HOME_BROWSER_CHANNEL: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -41,11 +92,58 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /
-      - run: npx playwright install ${{ matrix.browser }}
+      - run: npx playwright install ${{ matrix.browser }} ffmpeg
       - run: npm run test:home -- tests/e2e/progress.spec.ts tests/e2e/displays.spec.ts tests/home/preview.spec.ts
+      - run: >-
+          npm run test:issue7 -- --grep "Versie zichtbaar|Noodstop:|roodlichtconflict|stuurcorrectie|Versiecontract|Ingedrukte|Overstekende|Routehulp|Bal en kinderen|Losse oefening|Hekken:|Buitenweg:|Cruisecontrol|Richtingaanwijzers|Missie 6: complete native"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-issue7-${{ matrix.browser }}
+          path: test-results-issue7/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: windows-thuistest-${{ matrix.browser }}
           path: test-results-home/
+          retention-days: 7
+
+  service-trip-proof:
+    name: Tankroute (${{ matrix.browser }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+          - os: windows-latest
+            browser: chrome
+          - os: windows-latest
+            browser: msedge
+    env:
+      HOME_BROWSER_CHANNEL: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          BASE_PATH: /
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: npx playwright install ${{ matrix.browser }} ffmpeg
+      - run: npm run test:service
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tankroute-${{ matrix.browser }}
+          path: test-results-service/
           retention-days: 7

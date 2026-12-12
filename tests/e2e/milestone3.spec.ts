@@ -25,8 +25,9 @@ test('M3 wegrijden zonder richting geeft observatie; reset met richting geeft di
  await page.keyboard.down('ArrowUp');await expect.poll(async()=>Number(await page.locator('#speed').textContent())).toBeGreaterThan(1);await page.keyboard.up('ArrowUp');await expect(page.locator('[data-code="INDICATOR"]')).toHaveCount(0);
 });
 test('M3 situatie en NPC synchroniseren naar zijvensters en breedbeeld blijft werken',async({page})=>{
+ test.setTimeout(60000);
  await choose(page,'fietser');await page.getByRole('button',{name:'Open / herstel zijvensters'}).click();await expect.poll(()=>page.context().pages().length).toBe(3);
- const sides=page.context().pages().filter(p=>p!==page);for(const p of sides)await expect(p.locator('#sideDrive')).toHaveAttribute('data-scenario','fietser');
+ const sides=page.context().pages().filter(p=>p!==page);for(const p of sides){await expect(p.locator('#connection')).toHaveText('Verbonden met middenvenster',{timeout:15000});await expect(p.locator('#sideDrive')).toHaveAttribute('data-scenario','fietser');}
  await page.waitForTimeout(3500);const clocks=await Promise.all([page.locator('.screen').getAttribute('data-clock'),...sides.map(p=>p.locator('#sideDrive').getAttribute('data-clock'))]);const spread=Math.max(...clocks.map(Number))-Math.min(...clocks.map(Number));expect(spread).toBeLessThan(.3);
  writeFileSync('docs/qa-m3-performance.json',JSON.stringify({center:await page.locator('#displayMetrics').textContent(),sides:await Promise.all(sides.map(p=>p.locator('#sideMetrics').textContent())),clockSpreadSeconds:spread},null,2));
  await page.selectOption('#scenarioSelect','zebra');await page.getByRole('button',{name:'Start missie',exact:true}).click();for(const p of sides)await expect(p.locator('#sideDrive')).toHaveAttribute('data-scenario','zebra');

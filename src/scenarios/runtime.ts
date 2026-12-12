@@ -1,3 +1,4 @@
+import {advanceBall,ballState} from './ball';
 import {initialState,type WorldState,type Actor} from '../core/state';
 import {assessStopping} from '../core/stopping';
 import type {SignalFrame} from '../traffic/signals';
@@ -10,6 +11,7 @@ import type {ScenarioId,ScenarioDefinition,TrafficEvidence} from './model';
 export const EGO_FRONT=1.58;
 export function scenarioState(id:ScenarioId):WorldState {
  const def=SCENARIOS[id],base=initialState(),route=def.actor.route;
+ if(id==='bal')return ballState(base,def);
  const actor:Actor={id:def.actor.id,kind:def.actor.kind,x:route[0].x,z:route[0].z,heading:Math.atan2(route[1].x-route[0].x,-(route[1].z-route[0].z)),speed:0,desiredSpeed:def.actor.speed,route:structuredClone(route),progress:0,mode:'wachten'};
  return {...base,vehicle:{...base.vehicle,...def.spawn},actors:[actor],indicator:'uit',scenario:{id,crossLight:def.signal?crossLight(0):undefined,phase:'naderen',events:[],decision:{action:'onzeker',ruleIds:[],reason:'Start de situatie.'},startedActors:false,crossed:false,contacts:[]}};
 }
@@ -29,6 +31,7 @@ export function scenarioFacts(state:WorldState,def:ScenarioDefinition):TrafficFa
  return {...BASE_FACTS,known,signalActive:def.signal,light:state.light,yellowCanStop:state.scenario?.yellowAt?.canStop??null,movement:def.movement,conflicting,otherFromRight:def.id==='rechts',sign:def.sign,pedestrianIntent:def.zebra&&conflicting,pedestrianLight:state.scenario?.pedestrianLight??'geen',sameRoadCyclist:def.id==='fietser'};
 }
 export function advanceScenario(previous:WorldState,next:WorldState,dt:number,environment:{definition?:ScenarioDefinition;signals?:SignalFrame}={}):WorldState {
+ if(previous.scenario?.id==='bal')return advanceBall(previous,next,dt);
  const old=previous.scenario!;const def=environment.definition??SCENARIOS[old.id];const runtime={...old,hazardTriggered:next.scenario?.hazardTriggered??old.hazardTriggered,events:[...old.events],contacts:[...old.contacts]};if(environment.definition)runtime.description={title:def.title,instruction:def.instruction,objective:def.objective,rules:def.rules};next={...next,scenario:runtime,light:environment.signals?.ego??cycleLight(next.clock)};
  runtime.startedActors=old.startedActors||runtime.hazardTriggered===true||next.vehicle.z<19||def.id==='wegrijden'||def.id==='fietser'||def.id==='lichten';
  runtime.crossLight=def.signal?(environment.signals?.cross??crossLight(next.clock)):undefined;runtime.pedestrianLight=environment.signals?.pedestrian;
@@ -62,7 +65,7 @@ export function advanceScenario(previous:WorldState,next:WorldState,dt:number,en
  if((turning&&next.indicator!=='rechts')||(departing&&next.indicator!=='links'))emit({code:'INDICATOR',category:'regel',ruleIds:[turning?'TURN_SIGNAL':'INDICATOR'],message:'De verwachte richtingaanwijzer stond niet aan bij deze beweging.',facts:[...evidence(),`richtingaanwijzer ${next.indicator??'uit'}`],alternative:turning?'Geef vóór rechts afslaan rechts richting aan.':'Geef vóór wegrijden naar links richting aan en laat het overige verkeer voor.'});
  if(Math.abs(next.vehicle.x)<4&&next.vehicle.z>4&&next.vehicle.speed*3.6>30+1e-6)emit({code:'SPEED',category:'regel',ruleIds:['SPEED'],message:'De snelheid was hoger dan de door bord A1 aangegeven 30 km/u.',facts:evidence(),alternative:'Verminder snelheid tot maximaal 30 km/u; pas verder aan de situatie aan.'});
  for(const actor of next.actors){if(overlapBodies(next.vehicle,actor)){
-  const id=actor.id??actor.kind;if(!runtime.contacts.includes(id)){runtime.contacts.push(id);emit({code:'CONTACT_'+id,category:'advies',ruleIds:[],message:'De gemodelleerde voertuigcontouren raakten elkaar.',facts:evidence(),alternative:'Stop en bespreek het conflict. Deze geometrische melding is geen vaststelling van juridische schuld.'});}next.vehicle={...next.vehicle,speed:0};
+  const id=actor.id??actor.kind;if(!runtime.contacts.includes(id)){runtime.contacts.push(id);emit({code:'CONTACT_'+id,category:'advies',ruleIds:[],message:'De gemodelleerde voertuigcontouren raakten elkaar.',facts:evidence(),alternative:'Stop en bespreek het conflict. Deze geometrische melding is geen vaststelling van juridische schuld.'});}const prior=previous.actors.find(a=>a.id===actor.id)??actor,wasTouching=overlapBodies(previous.vehicle,prior),oldDistance=Math.hypot(previous.vehicle.x-prior.x,previous.vehicle.z-prior.z),newDistance=Math.hypot(next.vehicle.x-actor.x,next.vehicle.z-actor.z);if(!wasTouching||newDistance<=oldDistance)next.vehicle={...previous.vehicle,speed:0};
  }}
  const goal=def.id==='fietser'?next.vehicle.x>10&&Math.abs(next.vehicle.z)<5:def.id==='wegrijden'?next.vehicle.x>.5&&next.vehicle.x<2.8&&next.vehicle.z<12&&Math.abs(next.vehicle.heading)<.4:next.vehicle.z<(def.zebra?5:-8)&&Math.abs(next.vehicle.x)<3.8;
  if(goal||old.phase==='afgerond'){runtime.phase='afgerond';emit({code:'COMPLETE',category:'waarneming',ruleIds:[],message:'De eindpositie van deze oefensituatie is bereikt.',facts:evidence(),alternative:'Bekijk de observaties; dit is geen officieel slaag-/zakresultaat.'});}

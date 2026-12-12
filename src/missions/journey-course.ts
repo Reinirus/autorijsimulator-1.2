@@ -1,7 +1,7 @@
 import {line,bezier,lengths,routePoints,trip,COURSES,type Point,type Difficulty,type CourseState} from './advanced-course';
 import type {RoutePoint} from './route';
 import type {Actor,WorldState} from '../core/state';
-export type JourneyGate={id:string;s:number;kind:'rechts'|'B6'|'licht'|'rotonde'|'uitrit'|'links'|'rechtswissel'|'volgen';actor?:string};
+export type JourneyGate={id:string;s:number;kind:'rechts'|'B6'|'licht'|'rotonde'|'uitrit'|'links'|'rechtswissel'|'volgen'|'tanken';actor?:string};
 export type JourneyPart={kind:'woonwijk'|'rotonde'|'buitenweg'|'snelweg'|'eindstop';start:number;end:number;origin:Point;heading:number};
 export type Journey={id:9|10;path:RoutePoint[];parts:JourneyPart[];endLimitAt:number;gates:JourneyGate[];npcs:{id:string;kind:Actor['kind'];path:Point[];speed:number;trigger:number;onlyDruk?:boolean;brake?:boolean;gate?:{s:number;center:Point}}[]};
 export const transform=(p:Point,o:Point,h:number)=>({x:o.x+Math.cos(h)*(p.x-1.55)-Math.sin(h)*(p.z-23),z:o.z+Math.sin(h)*(p.x-1.55)+Math.cos(h)*(p.z-23)});
@@ -19,5 +19,5 @@ function make(id:9|10):Journey {const path:Point[]=[],parts:JourneyPart[]=[],gat
  return {id,path:points,parts,endLimitAt:at(-640),gates,npcs};}
 export const JOURNEYS:Record<9|10,Journey>={9:make(9),10:make(10)};
 export type JourneyState=CourseState&{mode?:'leren'|'examen';ended?:boolean};
-export function journeyInitial(id:9|10,difficulty:Difficulty):{course:JourneyState;actors:Actor[]}{const c=JOURNEYS[id];return {course:{difficulty,seed:id*101+(difficulty==='druk'?1:0),routeS:0,visibility:140,limit:id===9?60:30,activated:{},checked:[],risks:[],stopDistance:null,stopReason:'',leadGap:null,leadSpeed:null,headway:null,mode:'leren'},actors:c.npcs.filter(p=>!p.onlyDruk||difficulty==='druk').map(p=>({id:p.id,kind:p.kind,route:p.path,progress:0,x:p.path[0].x,z:p.path[0].z,heading:Math.atan2(p.path[1].x-p.path[0].x,-(p.path[1].z-p.path[0].z)),speed:0,desiredSpeed:p.speed,mode:'wachten'}))};}
+export function journeyInitial(id:9|10,difficulty:Difficulty,c:Journey=JOURNEYS[id]):{course:JourneyState;actors:Actor[]}{return {course:{difficulty,seed:id*101+(difficulty==='druk'?1:0),routeS:0,visibility:140,limit:id===9?60:30,activated:{},checked:[],risks:[],stopDistance:null,stopReason:'',leadGap:null,leadSpeed:null,headway:null,mode:'leren'},actors:c.npcs.filter(p=>!p.onlyDruk||difficulty==='druk').map(p=>({id:p.id,kind:p.kind,route:p.path,progress:0,x:p.path[0].x,z:p.path[0].z,heading:Math.atan2(p.path[1].x-p.path[0].x,-(p.path[1].z-p.path[0].z)),speed:0,desiredSpeed:p.speed,mode:'wachten'}))};}
 export function journeyPart(s:WorldState){return JOURNEYS[s.mission!.id as 9|10].parts.find(p=>s.course!.routeS<=p.end)!;}
