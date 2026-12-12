@@ -6,7 +6,7 @@ export type CourseZone={id:string;end:number;title:string;instruction:string;kin
 export type CourseGate={id:string;s:number;kind:'yield'|'crossing'|'exit';ring?:number;actors?:string[]};
 export type NpcPlan={onlyDruk?:boolean;id:string;kind:Actor['kind'];path:Point[];speed:number;trigger:number;waitForStop?:boolean;gate?:{s:number;ring:number};lane?:'same'|'opposite';startS?:number};
 export type CourseDefinition={id:7|8;path:RoutePoint[];road:Point[];lengths:number[];rings:Point[];gates:CourseGate[];zones:CourseZone[];npcs:NpcPlan[];limit:number};
-export type CourseState={serviceRoute?:boolean;fuel?:{phase:'approach'|'filling'|'filled';seconds:number;level:number};mode?:'leren'|'examen';ended?:boolean;difficulty:Difficulty;seed:number;routeS:number;visibility:number;limit:number;activated:Record<string,number>;checked:string[];risks:string[];stopDistance:number|null;stopReason:string;leadGap:number|null;leadSpeed:number|null;headway:number|null};
+export type CourseState={bend?:{speedKmh:number;cruiseKmh:number;distance:number};serviceRoute?:boolean;fuel?:{phase:'approach'|'filling'|'filled';seconds:number;level:number};mode?:'leren'|'examen';ended?:boolean;difficulty:Difficulty;seed:number;routeS:number;visibility:number;limit:number;activated:Record<string,number>;checked:string[];risks:string[];stopDistance:number|null;stopReason:string;leadGap:number|null;leadSpeed:number|null;headway:number|null};
 const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z);
 const lengthCache=new WeakMap<Point[],number[]>();
 export function lengths(path:Point[]):number[]{let out=lengthCache.get(path);if(!out){out=[];let sum=0;path.forEach((p,i)=>{if(i)sum+=dist(path[i-1],p);out!.push(sum);});lengthCache.set(path,out);}return out;}

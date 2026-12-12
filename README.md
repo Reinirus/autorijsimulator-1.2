@@ -133,3 +133,5 @@ Kies **Snelweg met tankstop** bij de missiekeuze. Rijd naar pomp 1, tank, voeg o
 Voor constante snelheid en uitleg over de blauwe routehulp: [Cruisecontrol](docs/CRUISECONTROL.md).
 
 Voor de nieuwe zijlijnen, fietssymbolen en gezichten: [Wegbeeld en personen](docs/WEGBEELD.md).
+
+Voor bochtadvies, cruisecontrol en de finish van missie 8: [Buitenwegen](docs/BUITENWEGEN.md).

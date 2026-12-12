@@ -2,7 +2,7 @@
 
 In elke missie staan onder het rijbeeld een snelheidsveld en de knop **Cruisecontrol aan**. Start de missie, kies 5–60 km/u en schakel de regeling in. De ingestelde snelheid en de actieve regeling staan naast de knop; op het dashboard blijft de actieve snelheid zichtbaar.
 
-De regeling versnelt beheerst en houdt de gekozen snelheid vast, tot maximaal het door de simulator aangegeven maximum. Bij een lagere limiet remt de regeling af. Rem zelf tijdig vóór het bord: de regeling kijkt niet vooruit. Gas geven neemt tijdelijk over en kan de ingestelde snelheid overschrijden.
+De regeling versnelt beheerst en houdt de gekozen snelheid vast, tot maximaal het door de simulator aangegeven maximum. Bij een lagere limiet remt de regeling af. Rem zelf tijdig vóór het bord. In missie Buitenwegen kijkt de regeling ook vooruit naar de bochten en verlaagt daar tijdelijk de snelheid volgens het zichtbare bochtadvies. Dat advies verandert het beborde maximum niet. Gas geven neemt tijdelijk over en kan de ingestelde snelheid overschrijden.
 
 Gewoon remmen, noodstop, achteruit kiezen, pauzeren, resetten, een andere missie kiezen en tanken schakelen cruisecontrol uit. Na remmen hervat de regeling niet vanzelf. Ook bij een dialoog, verlies van vensterfocus of een geregistreerd contact in een missie wordt de regeling uitgeschakeld. Cruisecontrol stuurt niet, houdt geen afstand en stopt niet automatisch voor voorrang, verkeerslichten, een bal of het eindvak.
 

@@ -1,3 +1,4 @@
+import {onRuralRoad,ruralBendAdvice} from './rural-route';
 import {onRoundaboutRoad} from './roundabout-route';
 import {ruralFindings} from '../rules/rural';
 import type {Actor,WorldState} from '../core/state';
@@ -29,7 +30,7 @@ function advanceNpcs(c:CourseDefinition,s:WorldState,dt:number):Actor[]{const co
  return moved;
  });}
 export function advanceAdvanced(previous:WorldState,next:WorldState,dt:number):WorldState {
- const c=COURSES[next.mission!.id as 7|8],m=next.mission!,old=previous.course!,course:CourseState={...old,activated:{...old.activated},checked:[...old.checked],risks:[]},near=projection(c.path,next.vehicle,Math.max(0,m.index-3),Math.min(c.path.length-1,m.index+2));course.routeS=near.s;course.visibility=c.id===8&&near.s>125&&near.s<220?(course.difficulty==='druk'?28:45):140;course.limit=c.limit;course.stopDistance=null;course.stopReason='';course.leadGap=null;course.leadSpeed=null;course.headway=null;next={...next,course};
+ const c=COURSES[next.mission!.id as 7|8],m=next.mission!,old=previous.course!,course:CourseState={...old,activated:{...old.activated},checked:[...old.checked],risks:[]},near=projection(c.path,next.vehicle,Math.max(0,m.index-3),Math.min(c.path.length-1,m.index+2));course.routeS=near.s;course.visibility=c.id===8&&near.s>125&&near.s<220?(course.difficulty==='druk'?28:45):140;course.limit=c.limit;course.bend=ruralBendAdvice(next);course.stopDistance=null;course.stopReason='';course.leadGap=null;course.leadSpeed=null;course.headway=null;next={...next,course};
  next.actors=advanceNpcs(c,next,dt);
  const emit=(suffix:string,category:TrafficEvidence['category'],message:string,ruleIds:string[],facts:string[],alternative:string)=>{const id=m.encounterId||`m${c.id}-route`,code=id+':'+suffix;if(!m.events.some(e=>e.code===code))m.events.push({time:next.clock,scenarioId:c.id===7?'rotonde':'buitenweg',encounterId:id,code,category,message,ruleIds,facts:[...facts,`positie x=${next.vehicle.x.toFixed(2)} m, z=${next.vehicle.z.toFixed(2)} m`,`seed ${course.seed}; moeilijkheid ${course.difficulty}`],alternative});};
  const zone=c.zones[m.encounterIndex];if(zone&&!m.encounters.some(e=>e.id===zone.id)){m.encounterId=zone.id;m.encounters.push({id:zone.id,scenario:c.id===7?'rotonde':'buitenweg',actorKind:zone.kind,startedAt:previous.clock,finishedAt:null,instruction:zone.instruction});emit('BEGIN','waarneming',zone.title,[],[],zone.instruction);}
@@ -47,7 +48,7 @@ export function advanceAdvanced(previous:WorldState,next:WorldState,dt:number):W
  const findings=ruralFindings({known:near.distance<3.2,speedKmh:Math.abs(next.vehicle.speed)*3.6,signedLimit:c.limit,headway:course.headway,visibleDistance:course.visibility-1.58,modelStoppingDistance:brake.stoppingDistance});
  for(const f of findings){course.risks.push(f.code);if(!old.risks.includes(f.code))emit(f.code+'_'+next.clock.toFixed(3),f.category,f.message,f.ruleIds,[`snelheid ${(Math.abs(next.vehicle.speed)*3.6).toFixed(1)} km/u`,`afstand ${course.leadGap?.toFixed(1)??'n.v.t.'} m; tijdafstand ${course.headway?.toFixed(2)??'n.v.t.'} s`,`zicht ${course.visibility} m; modelremweg ${brake.stoppingDistance.toFixed(1)} m`],f.advice);}
 
- if(near.distance>3.2&&!onRoundaboutRoad(next))emit('ROUTE','advies','De auto wijkt af van de oefenrijlijn.',[],[`afstand tot route ${near.distance.toFixed(1)} m`],'Keer veilig terug naar je rijstrook of herstart; dit is geen algemene juridische rijstrookbeoordeling.');
+ if(near.distance>3.2&&!onRoundaboutRoad(next)&&!onRuralRoad(next))emit('ROUTE','advies','De auto wijkt af van de oefenrijlijn.',[],[`afstand tot route ${near.distance.toFixed(1)} m`],'Keer veilig terug naar je rijstrook of herstart; dit is geen algemene juridische rijstrookbeoordeling.');
  for(const a of next.actors){if(a.mode==='noodrem'&&previous.actors.find(b=>b.id===a.id)?.mode!=='noodrem')emit('NPC_BRAKE_'+a.id,'advies','Een NPC remde voor een voorspeld fysiek conflict.',[],[`NPC ${a.id}`],'Houd ruimte en voorkom gevaar; dit is geen automatische schuldvaststelling.');if(overlapBodies(next.vehicle,a)){emit('CONTACT_'+a.id,'advies','De gemodelleerde voertuigcontouren raakten elkaar.',[],[`NPC ${a.id}`],'Stop en bespreek het conflict; geometrisch contact bewijst geen juridische schuld.');next.vehicle={...next.vehicle,speed:0};}}
  if(zone&&course.routeS>zone.end){m.encounters.find(e=>e.id===zone.id)!.finishedAt=next.clock;emit('COMPLETE','waarneming','Verkeersmoment afgerond.',[],[],zone.instruction);m.encounterIndex++;m.encounterId='';}
  return next;

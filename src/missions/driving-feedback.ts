@@ -1,3 +1,4 @@
+import {onRuralRoad} from './rural-route';
 import {onRoundaboutRoad} from './roundabout-route';
 import {onJourneyRoad} from './highway-road';
 import type {WorldState} from '../core/state';
@@ -14,9 +15,9 @@ export function monitorDriving(before:WorldState,s:WorldState,r:MissionRoute){co
  for(const a of s.actors)if(overlapBodies(s.vehicle,a)){const id=a.id??a.kind;if(!monitor.contacts.includes(id)){monitor.contacts.push(id);if(!m.events.some(e=>/CONTACT/.test(e.code)&&s.clock-e.time<.1))emit('CONTACT:'+id,'advies','Aanrijding: contact met '+(a.kind==='auto'?'een auto':a.kind==='fietser'?'een fietser':a.kind==='brommer'?'een brommer':'een voetganger')+'.','Stop veilig en begin opnieuw. De simulator stelt geen juridische schuld vast.');}s.vehicle={...s.vehicle,speed:0};}
  const {distance,offset}=routePosition(s,r),side=offset>1.25?'rechts':offset< -1.25?'links':'uit';
  if(Math.abs(offset)<.65)monitor.lane='uit';
- if(!onRoundaboutRoad(s)&&!onJourneyRoad(s)&&side!=='uit'&&side!==monitor.lane&&Math.abs(s.vehicle.speed)>.2&&s.clock-monitor.lastLaneAt>3){emit('LANE:'+monitor.sequence++,'advies','Je wijkt te ver naar '+side+' af van de oefenlijn.','Verminder snelheid en stuur rustig terug. De oefenlijn is geen wettelijke rijstrookgrens.');monitor.lane=side;monitor.lastLaneAt=s.clock;}
+ if(!onRuralRoad(s)&&!onRoundaboutRoad(s)&&!onJourneyRoad(s)&&side!=='uit'&&side!==monitor.lane&&Math.abs(s.vehicle.speed)>.2&&s.clock-monitor.lastLaneAt>3){emit('LANE:'+monitor.sequence++,'advies','Je wijkt te ver naar '+side+' af van de oefenlijn.','Verminder snelheid en stuur rustig terug. De oefenlijn is geen wettelijke rijstrookgrens.');monitor.lane=side;monitor.lastLaneAt=s.clock;}
  const limit=s.course?.limit??30,over=Math.abs(s.vehicle.speed)*3.6>limit+.05;
- if(over&&!monitor.over&&(distance<3.2||onJourneyRoad(s))&&!m.events.slice(before.mission!.events.length).some(e=>e.code.includes('SPEED')))emit('SPEED:'+monitor.sequence++,'regel','Te hard: hier staat maximaal '+limit+' km/u aangegeven.','Laat gas los en rem rustig. Pas verder aan zicht en verkeer aan.',['SPEED']);monitor.over=over;
+ if(over&&!monitor.over&&(distance<3.2||onJourneyRoad(s)||onRuralRoad(s))&&!m.events.slice(before.mission!.events.length).some(e=>e.code.includes('SPEED')))emit('SPEED:'+monitor.sequence++,'regel','Te hard: hier staat maximaal '+limit+' km/u aangegeven.','Laat gas los en rem rustig. Pas verder aan zicht en verkeer aan.',['SPEED']);monitor.over=over;
 }
 export function important(e:TrafficEvidence){return /CONTACT/.test(e.code)||e.category==='regel'||e.category==='advies'&&!/BEGIN|COMPLETE|END|LIGHT_|YELLOW_MODEL/.test(e.code);}
 function isRedViolation(e:TrafficEvidence){return e.category==='regel'&&e.ruleIds.includes('RED')&&e.facts.some(f=>f==='licht rood'||f.startsWith('licht rood;'));}
