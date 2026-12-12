@@ -1,3 +1,4 @@
+import {homes,homeLocal,homeWorld} from './housing';
 import {ROUTES} from '../missions/route';
 import {COURSES,poseAt,projection,lengths,type Point} from '../missions/advanced-course';
 import {JOURNEYS} from '../missions/journey-course';
@@ -25,13 +26,17 @@ export function landscapeLayout(id=1,service=false):Landscape {
  if(id<1||id>10)return {plots:[],furniture:[],fences:[]};
  const key=id+':'+service,old=cache.get(key);if(old)return old;
  const path=id<3?[{x:1.55,z:35},{x:1.55,z:-70}]:id===7||id===8?COURSES[id].path:id>=9?(service?SERVICE_TRIP:JOURNEYS[id as 9|10]).path:ROUTES[id].points,total=lengths(path).at(-1)!,plots:Plot[]=[],furniture:Furniture[]=[];
+ const housing=homes(id);
  const kinds:Plot['kind'][]=['pasture','garden','pond','pasture'];
- for(let attempt=0;attempt<180&&plots.length<4;attempt++){const at=poseAt(path,total*(.08+(attempt%12)/13)),side=Math.floor(attempt/12)%2?-1:1,offset=side*(26+Math.floor(attempt/24)*9),p:Plot={id:'landscape-'+id+'-'+plots.length,kind:kinds[plots.length],animal:plots.length===3?'horse':(['cow','horse','dog'] as const)[id%3],x:at.x+offset*Math.cos(at.heading),z:at.z+offset*Math.sin(at.heading),heading:at.heading,w:18,d:20};
+ for(let attempt=0;attempt<180&&plots.length<4;attempt++){const at=poseAt(path,total*(.08+(attempt%12)/13)),side=Math.floor(attempt/12)%2?-1:1,offset=side*(26+Math.floor(attempt/24)*9),p:Plot={id:'landscape-'+id+'-'+plots.length,kind:kinds[plots.length],animal:plots.length===3?'horse':'cow',x:at.x+offset*Math.cos(at.heading),z:at.z+offset*Math.sin(at.heading),heading:at.heading,w:18,d:18};
   let clear=true;for(let x=-p.w/2-2;x<=p.w/2+2;x+=2)for(let z=-p.d/2-2;z<=p.d/2+2;z+=2)if(sceneryRoadAt(id,plotWorld(p,x,z),service))clear=false;
+  if(housing.some(h=>{const q=homeLocal(h,p);return Math.abs(q.x)<p.w/2+6&&Math.abs(q.z)<p.d/2+8;}))clear=false;
   if(clear&&!plots.some(b=>Math.hypot(p.x-b.x,p.z-b.z)<29))plots.push(p);
  }
  for(let i=0;i<24;i++){const at=poseAt(path,total*(i+.5)/24),side=i%2?-1:1;for(const off of [side*6.8-1.55,side*12]){const p={x:at.x+off*Math.cos(at.heading),z:at.z+off*Math.sin(at.heading)};if(!sceneryRoadAt(id,p,service)&&![-1.2,0,1.2].some(x=>[-1.2,0,1.2].some(z=>sceneryRoadAt(id,{x:p.x+x,z:p.z+z},service)))){furniture.push({...p,heading:at.heading-side*Math.PI/2,kind:(['bench','planter','flowers','shrub','tree'] as const)[i%5]});break;}}}
  const fences:Fence[]=[];for(const p of plots)if(p.kind!=='garden'){const corners=[plotWorld(p,-p.w/2,-p.d/2),plotWorld(p,p.w/2,-p.d/2),plotWorld(p,p.w/2,p.d/2),plotWorld(p,-p.w/2,p.d/2)];corners.forEach((a,i)=>fences.push({a,b:corners[(i+1)%4]}));}
- for(let s=2;s<total-4;s+=4)for(const side of [-1,1]){const a=poseAt(path,s),b=poseAt(path,s+3.8),off=side*6.2-1.55,edge={a:{x:a.x+off*Math.cos(a.heading),z:a.z+off*Math.sin(a.heading)},b:{x:b.x+off*Math.cos(b.heading),z:b.z+off*Math.sin(b.heading)}};if([0,.5,1].every(t=>!sceneryRoadAt(id,{x:edge.a.x+(edge.b.x-edge.a.x)*t,z:edge.a.z+(edge.b.z-edge.a.z)*t},service)))fences.push(edge);}
+ for(let s=2;s<total-4;s+=4)for(const side of [-1,1]){const a=poseAt(path,s),b=poseAt(path,s+3.8),off=side*6.2-1.55,edge={a:{x:a.x+off*Math.cos(a.heading),z:a.z+off*Math.sin(a.heading)},b:{x:b.x+off*Math.cos(b.heading),z:b.z+off*Math.sin(b.heading)}};if(!housing.some(h=>[0,.5,1].some(t=>{const q=homeLocal(h,{x:edge.a.x+(edge.b.x-edge.a.x)*t,z:edge.a.z+(edge.b.z-edge.a.z)*t});return Math.abs(q.x)<7&&Math.abs(q.z)<8;}))&&[0,.5,1].every(t=>!sceneryRoadAt(id,{x:edge.a.x+(edge.b.x-edge.a.x)*t,z:edge.a.z+(edge.b.z-edge.a.z)*t},service)))fences.push(edge);}
+ // Open frontage: side boundaries end at the facade, never across a doorway or pavement.
+ for(const h of housing){for(const [a,b] of [[[-3.4,-3.3],[-3.4,3.3]],[[3.4,-3.3],[3.4,3.3]],[[-3.4,3.3],[3.4,3.3]]]){const edge={a:homeWorld(h,a[0],a[1]),b:homeWorld(h,b[0],b[1])};if([0,.5,1].every(t=>!sceneryRoadAt(id,{x:edge.a.x+(edge.b.x-edge.a.x)*t,z:edge.a.z+(edge.b.z-edge.a.z)*t},service)))fences.push(edge);}}
  const result={plots,furniture,fences};cache.set(key,result);return result;
 }

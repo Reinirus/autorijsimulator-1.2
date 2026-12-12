@@ -137,3 +137,5 @@ Voor de nieuwe zijlijnen, fietssymbolen en gezichten: [Wegbeeld en personen](doc
 Voor bochtadvies, cruisecontrol en de finish van missie 8: [Buitenwegen](docs/BUITENWEGEN.md).
 
 Voor dierenweides, tuinen en werkende hekken: [Omgeving](docs/OMGEVING.md).
+
+Voor vrije huisingangen, vierkante weides en rijden met dimlicht: [Dag, avond en erven](docs/DAG-AVOND-EN-ERVEN.md).

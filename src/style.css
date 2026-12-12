@@ -42,3 +42,4 @@ body{padding-bottom:72px}.build-version{position:fixed;bottom:0;left:0;right:0;z
 .screen:has(#emergencyStatus:not([hidden])) .drive-task{bottom:230px}
 
 .scenery-notice{position:absolute;bottom:210px;left:3%;right:3%;z-index:11;background:#5c451c;color:white;border:2px solid #edcd7b;border-radius:6px;padding:10px;font-weight:700}.scenery-notice[hidden]{display:none}
+.lighting-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:1rem 0}.lighting-controls select{width:auto}.lighting-controls span{padding:.4rem}.lighting-hud{position:absolute;right:1rem;bottom:4.7rem;z-index:5;background:#162534e8;border-radius:.4rem;color:#ffe4a0;padding:.4rem .7rem;pointer-events:none}.lighting-hud:empty{display:none}

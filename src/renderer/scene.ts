@@ -1,3 +1,4 @@
+import {Atmosphere} from '../world/atmosphere';
 import {buildLandscape,animateLandscape} from '../world/landscape';
 import {detailWorld} from '../world/detail';
 import {detailedBike,animateRoadUser,roadUserHeight} from '../world/road-users';
@@ -16,6 +17,7 @@ import {DEFAULT_CALIBRATION,panels,type Calibration,type Side} from '../displays
 import {configureCamera} from '../displays/cameras';
 import type {WorldState} from '../core/state';
 export class DrivingView{
+ private atmosphere=new Atmosphere();
  private lastFrameKey='';
  readonly profile={frames:0,mirrorRenderMs:0,readbackMs:0,copyMs:0,paintMs:0};
  readonly renderer:THREE.WebGLRenderer;private scene:THREE.Scene;private camera:THREE.PerspectiveCamera;
@@ -33,7 +35,7 @@ export class DrivingView{
  this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  this.scene=new THREE.Scene();buildWorld(this.scene);detailWorld(this.scene);for(const object of [...this.scene.children])this.baseWorld.add(object);this.scene.add(this.baseWorld);
- this.scene.add(new THREE.HemisphereLight('#f4f7ff','#52663e',2.0));const sun=new THREE.DirectionalLight('#fff6e8',2.5);sun.position.set(8,18,20);this.scene.add(sun);
+ this.scene.add(this.atmosphere.group);
  this.camera=new THREE.PerspectiveCamera(72,1,.08,180);
  this.playerCar=makePlayerCar(this.reverseMaterial,this.brakeMaterial);
  const ballBody=new THREE.Mesh(new THREE.SphereGeometry(.18,16,12),new THREE.MeshLambertMaterial({color:'#ff9d20'}));this.ball.add(ballBody);for(const h of [0,Math.PI/2]){const stripe=new THREE.Mesh(new THREE.TorusGeometry(.181,.012,5,20),new THREE.MeshLambertMaterial({color:'#142b58'}));stripe.rotation.y=h;this.ball.add(stripe);}this.ball.name='practice-ball';this.ball.visible=false;this.scene.add(this.ball);
@@ -46,12 +48,13 @@ export class DrivingView{
  render(s:WorldState,mirrorElements:Record<'links'|'rechts'|'binnen',HTMLCanvasElement>|null,options:{mode?:'single'|'span';side?:Side;calibration?:Calibration;exterior?:boolean}={}):void {
  const {vehicle:v}=s;const config=options.calibration??DEFAULT_CALIBRATION;
  // Keep the last real image when nothing changed: pause/dialogs must not keep the GPU busy.
- const frameKey=JSON.stringify([s.clock,s.vehicle,s.gear,s.indicator,s.input.brake,s.light,s.scenario?.id,s.mission?.id,s.course?.serviceRoute,s.course?.seed,options,this.renderer.domElement.clientWidth,this.renderer.domElement.clientHeight]);if(frameKey===this.lastFrameKey)return;this.lastFrameKey=frameKey;
+ const frameKey=JSON.stringify([s.environment,s.clock,s.vehicle,s.gear,s.indicator,s.input.brake,s.light,s.scenario?.id,s.mission?.id,s.course?.serviceRoute,s.course?.seed,options,this.renderer.domElement.clientWidth,this.renderer.domElement.clientHeight]);if(frameKey===this.lastFrameKey)return;this.lastFrameKey=frameKey;
  this.playerCar.position.set(v.x,0,v.z);
  this.playerCar.rotation.y=-v.heading;
  this.reverseMaterial.color.set(s.gear==='R'?'#ffffff':'#696e73');
  this.brakeMaterial.color.set(s.input.brake?'#ff2828':'#861821');
  configureCourseVisibility(this.scene,s.mission?.id===8||s.mission?.id===10&&(s.course?.visibility??140)<140?COURSES[8]:undefined,s.course?.visibility??140);
+ this.atmosphere.update(this.scene,s);
  this.baseWorld.visible=!s.mission||s.mission.id<3;
  this.renderer.setPixelRatio(Math.min(devicePixelRatio,config.pixelRatio));
  this.camera.position.set(v.x+.35*Math.sin(v.heading),1.55,v.z-.35*Math.cos(v.heading));this.camera.rotation.order='YXZ';this.camera.rotation.set(-.03,-v.heading,0);
