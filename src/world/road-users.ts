@@ -2,8 +2,8 @@ import type {WorldState,Actor} from '../core/state';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {makePlayerCar} from '../renderer/player-car';
-function mergeStatic(group:THREE.Group){group.updateMatrixWorld(true);const sets=new Map<THREE.Material,THREE.BufferGeometry[]>();for(const o of [...group.children])if(o instanceof THREE.Mesh&&!Array.isArray(o.material)){let a=sets.get(o.material);if(!a){a=[];sets.set(o.material,a);}const geo=o.geometry.clone().applyMatrix4(o.matrix);geo.deleteAttribute('uv');a.push(geo.index?geo.toNonIndexed():geo);o.removeFromParent();o.geometry.dispose();}for(const [material,list] of sets){const geometry=mergeGeometries(list,false);if(geometry)group.add(new THREE.Mesh(geometry,material));list.forEach(g=>g.dispose());}}
-export function detailedCar(color:string){const g=makePlayerCar(new THREE.MeshBasicMaterial({color:'#ddd'}),new THREE.MeshBasicMaterial({color:'#ad2433'}),color);mergeStatic(g);return g;}
+function mergeStatic(group:THREE.Group){group.updateMatrixWorld(true);const sets=new Map<THREE.Material,THREE.BufferGeometry[]>();for(const o of [...group.children])if(o instanceof THREE.Mesh&&!Array.isArray(o.material)){let a=sets.get(o.material);if(!a){a=[];sets.set(o.material,a);}const geo=o.geometry.clone().applyMatrix4(o.matrix);geo.deleteAttribute('uv');a.push(geo.index?geo.toNonIndexed():geo);o.removeFromParent();o.geometry.dispose();}for(const [material,list] of sets){const geometry=mergeGeometries(list,false);if(geometry){const mesh=new THREE.Mesh(geometry,material);mesh.name=material.name;group.add(mesh);}list.forEach(g=>g.dispose());}}
+export function detailedCar(color:string){const g=makePlayerCar(new THREE.MeshBasicMaterial({color:'#ddd'}),new THREE.MeshBasicMaterial({color:'#ff263b'}),color);mergeStatic(g);visibilityKit(g,'auto');return g;}
 function tube(g:THREE.Group,a:number[],b:number[],radius:number,material:THREE.Material){const v=new THREE.Vector3(...a),w=new THREE.Vector3(...b),delta=w.clone().sub(v),mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,delta.length(),7),material);mesh.position.copy(v.add(w).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());g.add(mesh);}
 const paint=(color:string)=>new THREE.MeshLambertMaterial({color});
 function face(x:number,y:number,z:number):THREE.Group {
@@ -24,7 +24,7 @@ export function detailedPedestrian(){
   const ankle=new THREE.Group();ankle.name='walking-ankle';ankle.position.y=-.4;
   const foot=new THREE.Mesh(new THREE.BoxGeometry(.14,.11,.27),shoe);foot.name='walking-foot-'+name;foot.position.set(0,-.055,-.055);ankle.add(foot);knee.add(ankle);leg.add(knee);g.add(leg);
  }
- mergeStatic(g);return g;
+ mergeStatic(g);visibilityKit(g,'voetganger');return g;
 }
 export function detailedBike(scooter=false){const g=new THREE.Group(),metal=paint('#98a7af'),dark=paint('#232d33'),blue=paint('#2a678b'),skin=paint('#d9ab86');
  for(const z of [-.67,.67]){const wheel=new THREE.Group();wheel.name='rolling-wheel';wheel.position.set(0,scooter?.33:.38,z);const tyre=new THREE.Mesh(new THREE.TorusGeometry(scooter?.25:.34,scooter?.075:.038,8,20),dark);tyre.rotation.y=Math.PI/2;wheel.add(tyre);for(let i=0;i<6;i++){const a=i*Math.PI/3;tube(wheel,[0,0,0],[0,Math.sin(a)*.3,Math.cos(a)*.3],.009,metal);}mergeStatic(wheel);g.add(wheel);}
@@ -33,7 +33,7 @@ export function detailedBike(scooter=false){const g=new THREE.Group(),metal=pain
  if(scooter){const body=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.65,4,10),blue);body.rotation.x=Math.PI/2;body.position.set(0,.5,.15);g.add(body);const shield=new THREE.Mesh(new THREE.SphereGeometry(.31,10,8),blue);shield.scale.set(1,1.6,.3);shield.position.set(0,.7,-.45);g.add(shield);const plate=new THREE.Mesh(new THREE.BoxGeometry(.18,.13,.025),paint('#f2c334'));plate.position.set(0,.5,.98);g.add(plate);}
  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.4,4,10),paint(scooter?'#6a7382':'#d6a53c'));torso.position.set(0,1.27,.1);torso.rotation.x=-.25;g.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),skin);head.position.set(0,1.67,-.1);g.add(head,face(0,1.67,-.1));if(scooter){const helmet=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10,0,Math.PI*2,0,Math.PI*.65),paint('#edf0ee'));helmet.position.copy(head.position);g.add(helmet);}
  for(const s of [-1,1]){tube(g,[s*.14,1.4,-.01],[s*.23,1.1,-.58],.05,skin);tube(g,[s*.1,1,.18],[s*.16,.67,-.12],.075,paint('#34506c'));tube(g,[s*.16,.67,-.12],[s*.16,.34,.1],.06,paint('#34506c'));}
- mergeStatic(g);g.userData.groundOffset=.095;g.scale.z=scooter?.85:.8;return g;
+ mergeStatic(g);visibilityKit(g,scooter?'brommer':'fietser');g.userData.groundOffset=.095;g.scale.z=scooter?.85:.8;return g;
 }
 export function animateRoadUser(g:THREE.Group,clock:number,speed:number,travelled?:number){
  const previous=g.userData.walkClock as number|undefined;
@@ -58,4 +58,15 @@ export function roadUserHeight(s:WorldState,a:Actor):number {
  const base=!s.mission||s.mission.id<3,bike=a.kind==='fietser'||a.kind==='brommer';
  if(base&&Math.abs(a.z)>5&&a.x>4.1&&a.x<5.3)return bike?.21:.12;
  return bike?.095:0;
+}
+
+function visibilityKit(g:THREE.Group,kind:string){
+ const kit=new THREE.Group();kit.name='road-user-visibility';g.add(kit);const materials=new Map<string,THREE.MeshBasicMaterial>();
+ const patch=(name:string,x:number,y:number,z:number,w:number,h:number,d:number,color:string)=>{let material=materials.get(name+color);if(!material){material=new THREE.MeshBasicMaterial({color});material.name=name;materials.set(name+color,material);}const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.name=name;m.position.set(x,y,z);kit.add(m);};
+ if(kind==='auto'){for(const side of [-1,1]){patch('npc-headlamp',side*.56,.76,-1.965,.34,.14,.035,'#fff5ce');patch('npc-tail-lamp',side*.656,.805,1.98,.2,.08,.03,'#ff263b');}}
+ else {if(kind!=='voetganger'){patch('npc-headlamp',0,1.02,-.72,.12,.1,.09,'#fff5ce');patch('npc-tail-lamp',0,.78,.85,.11,.08,.06,'#ff263b');for(const z of [-.67,.67])for(const side of [-1,1])patch('wheel-reflector',side*.065,.4,z,.025,.08,.13,'#f8cb42');}
+ // Front, rear and side bands, including children scaled with their parent.
+ for(const z of [-.18,.27]){patch('reflective-clothing',0,1.25,z,.3,.065,.025,'#edf6c7');for(const x of [-.11,.11])patch('reflective-clothing',x,1.34,z,.035,.23,.025,'#efff75');}
+ for(const side of [-1,1])patch('reflective-clothing',side*.18,1.25,.04,.025,.065,.32,'#edf6c7');}
+ mergeStatic(kit);
 }

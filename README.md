@@ -2,6 +2,13 @@
 
 **DEMO — NIET CBR-GECERTIFICEERD. Geen vervanging voor rijles.** Milestone 1 blijft formeel open voor hardware- en duurtests. De gebruiker heeft de ontwikkeling van Milestone 2 en 3 uitdrukkelijk toegestaan terwijl die acceptatie openstaat.
 
+## Nieuwe oefeningen en zichtbaarheid
+
+- [Achteruit fileparkeren en achteruit een parkeervak in](docs/EXTRA-PARKEREN.md): kies de extra oefening, klik Start missie en schakel met R naar achteruit.
+- [Zebraborden en verlaagde verkeerslichten](docs/ZEBRABORDEN-EN-VERKEERSLICHTEN.md).
+- [Verlichting van andere weggebruikers, huisramen en gevaarlijke punten](docs/VERLICHTING-OMGEVING.md): kies Avond; L bedient de eigen dimlichten.
+- [Onderzoek naar de vijf CI-fouten op fcba33f](docs/CI-FCBA-HERCONTROLE.md). Volledige CI-acceptatie blijft afzonderlijk nodig.
+
 ## Besloten thuispreview zonder commando’s
 
 [Open of hervat je persoonlijke thuistest in GitHub Codespaces](https://codespaces.new/Reinirus/autorijsimulator-1.2/tree/codex/m5c-thuispreview?quickstart=1).

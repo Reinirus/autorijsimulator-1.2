@@ -8,8 +8,9 @@ export function pilotInput(route:MissionRoute,index:number,encounterIndex:number
   if(e.signals){const gate=e.signalPedestrian?14:6,occupied=e.signalPedestrian&&!clear; if(ego.z>gate&&((traffic.light!=='groen')||occupied))desired=Math.min(desired,Math.sqrt(Math.max(0,ego.z-gate-3.3)*2));}
   else if(!clear)desired=Math.min(desired,Math.sqrt(Math.max(0,ego.z-16)*2));
  }
- const distance=Math.hypot(g.x-v.x,g.z-v.z),prev=route.points[index-1]??{x:1.55,z:23},dx=g.x-prev.x,dz=g.z-prev.z,len=Math.hypot(dx,dz),along=Math.max(0,Math.min(len,((v.x-prev.x)*dx+(v.z-prev.z)*dz)/len+4)),aim={x:prev.x+dx*along/len,z:prev.z+dz*along/len},aimDistance=Math.hypot(aim.x-v.x,aim.z-v.z),alpha=Math.atan2(Math.sin(Math.atan2(aim.x-v.x,-(aim.z-v.z))-v.heading),Math.cos(Math.atan2(aim.x-v.x,-(aim.z-v.z))-v.heading)),steer=Math.atan2(5*Math.sin(alpha),Math.max(1,aimDistance));
+ const distance=Math.hypot(g.x-v.x,g.z-v.z),prev=route.points[index-1]??{x:1.55,z:23},dx=g.x-prev.x,dz=g.z-prev.z,len=Math.hypot(dx,dz),along=Math.max(0,Math.min(len,((v.x-prev.x)*dx+(v.z-prev.z)*dz)/len+4)),aim=g.stop?{x:g.x+8*Math.sin(g.heading??Math.atan2(dx,-dz)),z:g.z-8*Math.cos(g.heading??Math.atan2(dx,-dz))}:{x:prev.x+dx*along/len,z:prev.z+dz*along/len},aimDistance=Math.hypot(aim.x-v.x,aim.z-v.z),alpha=Math.atan2(Math.sin(Math.atan2(aim.x-v.x,-(aim.z-v.z))-v.heading),Math.cos(Math.atan2(aim.x-v.x,-(aim.z-v.z))-v.heading)),steer=Math.atan2(5*Math.sin(alpha),Math.max(1,aimDistance));
  if(route.id===6&&index>=3&&index<=5)desired=Math.min(desired,2);
  if(g.stop)desired=Math.min(desired,Math.sqrt(Math.max(0,distance-.4)*1.5));
- return {throttle:Math.abs(v.speed)<desired-.08,brake:Math.abs(v.speed)>desired+.08,left:steer<-.06&&v.steering>steer+.03,right:steer>.06&&v.steering<steer-.03};
+ const h=g.heading??Math.atan2(dx,-dz),stop=g.stop&&((g.x-v.x)*Math.sin(h)-(g.z-v.z)*Math.cos(h))<.5;
+ return {throttle:!stop&&Math.abs(v.speed)<desired-.08,brake:stop||Math.abs(v.speed)>desired+.08,left:steer<-.06&&v.steering>steer+.03,right:steer>.06&&v.steering<steer-.03};
 }

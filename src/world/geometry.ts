@@ -1,3 +1,4 @@
+import {SIGNAL_HEIGHTS} from './signals';
 import {homes} from '../environment/housing';
 import {streetEdges,cycleLane,bicycleSymbol} from './road-markings';
 import {detailedCar,detailedBike,detailedPedestrian} from './road-users';
@@ -21,8 +22,8 @@ export function buildWorld(scene:THREE.Scene):void{
  const signCanvas=document.createElement('canvas');signCanvas.width=256;signCanvas.height=256;const ctx=signCanvas.getContext('2d');if(ctx){ctx.fillStyle='#fff';ctx.fillRect(0,0,256,256);ctx.strokeStyle='#d81f31';ctx.lineWidth=24;ctx.beginPath();ctx.arc(128,128,92,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#111';ctx.font='bold 100px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('30',128,135);}
  const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(signCanvas),side:THREE.DoubleSide}));sign.name='speed-sign';sign.position.set(4.6,2.9,18);scene.add(sign);box(4.6,1.2,18,.09,2.4,.09,'#9ca2a8').name='speed-sign';
  for(const x of [-10,10])for(let z=-68;z<55;z+=19){const trunk=box(x,1,z,.45,2,.45,'#725037');const crown=new THREE.Mesh(new THREE.ConeGeometry(2,5,7),material('#2f7446'));crown.position.set(trunk.position.x,5,z);scene.add(crown);}
- const lightPost=box(3.9,2.6,3.5,.12,5.2,.12,'#45494c');lightPost.name='traffic-fixture';
- box(3.9,5.25,3.5,.7,1.7,.4,'#22282b').name='traffic-fixture';
+ const lightPost=box(5.6,SIGNAL_HEIGHTS.pole/2,3.5,.12,SIGNAL_HEIGHTS.pole,.12,'#45494c');lightPost.name='traffic-fixture';
+ box(5.6,SIGNAL_HEIGHTS.housing,3.5,.7,1.5,.4,'#22282b').name='traffic-fixture';
 }
 export const makeCar=detailedCar;
 export const makeBike=()=>detailedBike(false);
