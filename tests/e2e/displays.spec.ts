@@ -3,6 +3,7 @@ import {writeFileSync} from 'node:fs';
 async function openSides(page:Page){test.setTimeout(60000);await page.getByRole('button',{name:'Open / herstel zijvensters'}).click();await expect.poll(()=>page.context().pages().length).toBe(3);const sides=page.context().pages().filter(p=>p!==page);for(const p of sides)await expect(p.locator('#connection')).toHaveText('Verbonden met middenvenster',{timeout:15000});return sides;}
 
 test('breed beeld, kalibratie en terugval behouden de bestaande missie',async({page})=>{
+ test.setTimeout(60000); // Windows software rendering also captures a full-page span screenshot.
  await page.goto('/');await page.getByRole('button',{name:'Start missie'}).click();await page.selectOption('#displayMode','span');
  await expect(page.locator('.screen')).toHaveAttribute('data-mode','span');
  await page.locator('summary').click();await page.locator('#leftAngle').fill('70');await page.locator('#leftAngle').dispatchEvent('change');

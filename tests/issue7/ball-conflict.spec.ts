@@ -20,7 +20,7 @@ test('Losse oefening verwijdert het vorige missierapport en behoudt opgeslagen r
 });
 
 test('Missie 6: complete native rit rijdt na alle vier conflicten verder en stopt in het eindvak',async({page})=>{
- test.setTimeout(300000);await page.goto('/');await page.selectOption('#missionSelect','6');await page.click('#start');await page.locator('.display-settings summary').click();await page.locator('#pixelRatio').fill('0.5');await page.locator('#pixelRatio').press('Tab');await page.locator('.display-settings summary').click();await page.locator('.screen').scrollIntoViewIfNeeded();
+ test.setTimeout(300000);await page.setViewportSize({width:1000,height:800});await page.goto('/');await page.selectOption('#missionSelect','6');await page.click('#start');await page.locator('.display-settings summary').click();await page.locator('#pixelRatio').fill('0.5');await page.locator('#pixelRatio').press('Tab');await page.locator('.display-settings summary').click();await page.locator('.screen').scrollIntoViewIfNeeded();
  const keys=new Set<string>();let index=0,complete=false;const samples:unknown[]=[];const begin=Date.now();
  while(!complete&&Date.now()-begin<260000){const state=await page.locator('.screen').evaluate(el=>({v:JSON.parse((el as HTMLElement).dataset.vehicle!),m:JSON.parse((el as HTMLElement).dataset.mission!),t:JSON.parse((el as HTMLElement).dataset.traffic!),clock:Number((el as HTMLElement).dataset.clock)}));complete=state.m.completed;if(complete)break;
   if(state.m.index!==index){index=state.m.index;samples.push(state);}

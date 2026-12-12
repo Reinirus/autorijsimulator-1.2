@@ -11,5 +11,5 @@ export function pilotInput(route:MissionRoute,index:number,encounterIndex:number
  const distance=Math.hypot(g.x-v.x,g.z-v.z),prev=route.points[index-1]??{x:1.55,z:23},dx=g.x-prev.x,dz=g.z-prev.z,len=Math.hypot(dx,dz),along=Math.max(0,Math.min(len,((v.x-prev.x)*dx+(v.z-prev.z)*dz)/len+4)),aim={x:prev.x+dx*along/len,z:prev.z+dz*along/len},aimDistance=Math.hypot(aim.x-v.x,aim.z-v.z),alpha=Math.atan2(Math.sin(Math.atan2(aim.x-v.x,-(aim.z-v.z))-v.heading),Math.cos(Math.atan2(aim.x-v.x,-(aim.z-v.z))-v.heading)),steer=Math.atan2(5*Math.sin(alpha),Math.max(1,aimDistance));
  if(route.id===6&&index>=3&&index<=5)desired=Math.min(desired,2);
  if(g.stop)desired=Math.min(desired,Math.sqrt(Math.max(0,distance-.4)*1.5));
- return {throttle:Math.abs(v.speed)<desired-.08,brake:Math.abs(v.speed)>desired+.08,left:steer<v.steering-.02,right:steer>v.steering+.02};
+ return {throttle:Math.abs(v.speed)<desired-.08,brake:Math.abs(v.speed)>desired+.08,left:steer<-.06&&v.steering>steer+.03,right:steer>.06&&v.steering<steer-.03};
 }
