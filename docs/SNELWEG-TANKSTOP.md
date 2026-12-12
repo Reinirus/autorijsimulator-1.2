@@ -23,7 +23,7 @@ De knop **Standaard snelwegroute** kiest de oorspronkelijke route van missie 9. 
 | Gewoon remmen | S |
 | Noodstop | Spatie of E |
 | Sturen | ← / → of A / D |
-| Richting links / rechts / uit | Q / C / X |
+| Richting links / rechts / uit | G / H / N (ook Q / C / X) |
 
 De richtingknoppen blijven ook beschikbaar. De sneltoetsen werken tijdens rijden; Ctrl+C, invoervelden en oefendialogen houden hun eigen bediening.
 
