@@ -9,3 +9,5 @@ Voor gemakkelijker sturen: schakel cruisecontrol in. De regeling kijkt in deze m
 Je blijft zelf sturen en afstand houden. Rem zelf voor verkeer en het eindvak. Gewoon remmen of noodstop schakelt cruisecontrol uit. Gas geven kan tijdelijk de regeling overnemen.
 
 Gecontroleerd: lint, typecheck, productiebuild en 332 unit-tests. De volledige native Chromium-rit tot de groene finish slaagt op lage testsnelheid (ongeveer vier minuten), evenals de aparte browsercontrole voor anticiperend afremmen met cruisecontrol. Dit is geen bewijs van foutloos rijden op normale rijsnelheid of van alle Windows-browsers.
+
+Bij inhalen telt de volledige fysieke rijbaan mee, inclusief de linker rijstrook en de bochten. De blauwe routehulp is geen verplichte lijn voor de wielen. Let zelf op tegenliggers en geef richting aan. Buiten de witte wegranden blijft de afwijkingscontrole actief.

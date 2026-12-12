@@ -6,7 +6,7 @@ export function onRuralRoad(s:WorldState):boolean {return s.mission?.id===8&&cou
 export function advanceRuralProgress(s:WorldState):void {
  const m=s.mission!,c=COURSES[8];if(c.path[m.index].stop)return;
  const near=projection(c.path,s.vehicle,Math.max(0,m.index-3),Math.min(c.path.length-1,m.index+12)),heading=poseAt(c.path,near.s).heading,v=s.vehicle;
- if(near.distance>4.4||Math.cos(v.heading-heading)<.8)return;
+ if(near.distance>5.5||Math.cos(v.heading-heading)<.8)return;
  if(![-.8,.8].every(x=>[-1.58,1.58].every(z=>courseOnRoad(c,{x:v.x+x*Math.cos(v.heading)+z*Math.sin(v.heading),z:v.z+x*Math.sin(v.heading)-z*Math.cos(v.heading)}))))return;
  while(m.index<c.path.length-1&&!c.path[m.index].stop&&c.lengths[m.index]<near.s){m.index++;m.dwell=0;}
 }

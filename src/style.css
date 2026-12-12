@@ -40,3 +40,5 @@ body{padding-bottom:72px}.build-version{position:fixed;bottom:0;left:0;right:0;z
 .drive-task.mission-complete{background:#145a38f5;border:3px solid #8aefb1;color:#fff;font-size:1.25rem}.drive-task.mission-help{background:#593b08f5;border:3px solid #ffe095;color:#fff;font-size:1.1rem}
 
 .screen:has(#emergencyStatus:not([hidden])) .drive-task{bottom:230px}
+
+.scenery-notice{position:absolute;bottom:210px;left:3%;right:3%;z-index:11;background:#5c451c;color:white;border:2px solid #edcd7b;border-radius:6px;padding:10px;font-weight:700}.scenery-notice[hidden]{display:none}

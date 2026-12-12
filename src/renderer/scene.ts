@@ -1,3 +1,4 @@
+import {buildLandscape,animateLandscape} from '../world/landscape';
 import {detailWorld} from '../world/detail';
 import {detailedBike,animateRoadUser,roadUserHeight} from '../world/road-users';
 import {makePlayerCar} from './player-car';
@@ -22,7 +23,7 @@ export class DrivingView{
  private mirrorBuffers:Partial<Record<'links'|'rechts'|'binnen',{pixels:Uint8Array;image:ImageData}>>={};
  private mirrors=makeMirrors();private targets:Record<'links'|'rechts'|'binnen',THREE.WebGLRenderTarget>;
  private actorPool=new Map<string,THREE.Group>();private scenarioRoad:THREE.Group|null=null;private scenarioId='';private red!:THREE.Mesh;private yellow!:THREE.Mesh;private green!:THREE.Mesh;
- private baseWorld=new THREE.Group();
+ private baseWorld=new THREE.Group();private landscape:THREE.Group|null=null;
  private playerCar:THREE.Group;
  private ball=new THREE.Group();
  private exteriorCamera=new THREE.PerspectiveCamera(56,1,.1,180);
@@ -55,7 +56,8 @@ export class DrivingView{
  this.renderer.setPixelRatio(Math.min(devicePixelRatio,config.pixelRatio));
  this.camera.position.set(v.x+.35*Math.sin(v.heading),1.55,v.z-.35*Math.cos(v.heading));this.camera.rotation.order='YXZ';this.camera.rotation.set(-.03,-v.heading,0);
  updateMirrorCameras(this.mirrors,v);
- const id=s.mission?'mission-'+s.mission.id+(s.course?.serviceRoute?'-service':''):s.scenario?.id??'';if(id!==this.scenarioId){if(this.scenarioRoad)disposeGroup(this.scenarioRoad);this.scenarioRoad=s.mission?buildMissionRoad(s.mission.id,Boolean(s.course?.serviceRoute)):id?buildScenarioRoad(s.scenario!.id):null;if(this.scenarioRoad){detailWorld(this.scenarioRoad);this.scene.add(this.scenarioRoad);}this.scenarioId=id;}
+ const id=s.mission?'mission-'+s.mission.id+(s.course?.serviceRoute?'-service':''):s.scenario?.id??'';if(id!==this.scenarioId){if(this.scenarioRoad)disposeGroup(this.scenarioRoad);this.scenarioRoad=s.mission?buildMissionRoad(s.mission.id,Boolean(s.course?.serviceRoute)):id?buildScenarioRoad(s.scenario!.id):null;if(this.scenarioRoad){detailWorld(this.scenarioRoad);this.scene.add(this.scenarioRoad);}if(this.landscape)disposeGroup(this.landscape);this.landscape=buildLandscape(s.mission?.id??1,Boolean(s.course?.serviceRoute));this.scene.add(this.landscape);this.scenarioId=id;}
+ if(!this.landscape){this.landscape=buildLandscape(s.mission?.id??1);this.scene.add(this.landscape);}animateLandscape(this.landscape,s.clock);
  updateSignalHeads(this.scene,s.clock);this.scene.traverse(o=>{if(o.name==='learning-guide')o.visible=s.course?.mode!=='examen';});
  const showLight=s.mission&&s.mission.id>=3?false:s.mission?Boolean(s.scenario&&SCENARIOS[s.scenario.id].signal):!s.scenario||SCENARIOS[s.scenario.id].signal;this.scene.traverse(o=>{if(o.name==='traffic-fixture')o.visible=showLight;if(o.name==='speed-sign')o.position.z=s.scenario?30:18;if(o.name.startsWith('cross-lamp-')&&o instanceof THREE.Mesh){const name=o.name.slice(11);(o.material as THREE.MeshBasicMaterial).color.set(name===s.scenario?.crossLight?(name==='rood'?'#fb2939':name==='oranje'?'#fcb02e':'#36e16b'):'#33383b');}});this.red.visible=showLight;this.yellow.visible=showLight;this.green.visible=showLight;
  const ball=s.scenario?.ball;this.ball.visible=!!ball;if(ball){this.ball.position.set(ball.x,.265,ball.z);this.ball.rotation.z=ball.distance/.18;}

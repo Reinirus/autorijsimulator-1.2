@@ -135,3 +135,5 @@ Voor constante snelheid en uitleg over de blauwe routehulp: [Cruisecontrol](docs
 Voor de nieuwe zijlijnen, fietssymbolen en gezichten: [Wegbeeld en personen](docs/WEGBEELD.md).
 
 Voor bochtadvies, cruisecontrol en de finish van missie 8: [Buitenwegen](docs/BUITENWEGEN.md).
+
+Voor dierenweides, tuinen en werkende hekken: [Omgeving](docs/OMGEVING.md).
