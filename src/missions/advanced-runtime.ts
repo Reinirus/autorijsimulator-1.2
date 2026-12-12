@@ -1,3 +1,4 @@
+import {onRoundaboutRoad} from './roundabout-route';
 import {ruralFindings} from '../rules/rural';
 import type {Actor,WorldState} from '../core/state';
 import {COURSES,poseAt,projection,lengths,type CourseState,type Difficulty,type CourseDefinition,type CourseGate} from './advanced-course';
@@ -46,7 +47,7 @@ export function advanceAdvanced(previous:WorldState,next:WorldState,dt:number):W
  const findings=ruralFindings({known:near.distance<3.2,speedKmh:Math.abs(next.vehicle.speed)*3.6,signedLimit:c.limit,headway:course.headway,visibleDistance:course.visibility-1.58,modelStoppingDistance:brake.stoppingDistance});
  for(const f of findings){course.risks.push(f.code);if(!old.risks.includes(f.code))emit(f.code+'_'+next.clock.toFixed(3),f.category,f.message,f.ruleIds,[`snelheid ${(Math.abs(next.vehicle.speed)*3.6).toFixed(1)} km/u`,`afstand ${course.leadGap?.toFixed(1)??'n.v.t.'} m; tijdafstand ${course.headway?.toFixed(2)??'n.v.t.'} s`,`zicht ${course.visibility} m; modelremweg ${brake.stoppingDistance.toFixed(1)} m`],f.advice);}
 
- if(near.distance>3.2)emit('ROUTE','advies','De auto wijkt af van de oefenrijlijn.',[],[`afstand tot route ${near.distance.toFixed(1)} m`],'Keer veilig terug naar je rijstrook of herstart; dit is geen algemene juridische rijstrookbeoordeling.');
+ if(near.distance>3.2&&!onRoundaboutRoad(next))emit('ROUTE','advies','De auto wijkt af van de oefenrijlijn.',[],[`afstand tot route ${near.distance.toFixed(1)} m`],'Keer veilig terug naar je rijstrook of herstart; dit is geen algemene juridische rijstrookbeoordeling.');
  for(const a of next.actors){if(a.mode==='noodrem'&&previous.actors.find(b=>b.id===a.id)?.mode!=='noodrem')emit('NPC_BRAKE_'+a.id,'advies','Een NPC remde voor een voorspeld fysiek conflict.',[],[`NPC ${a.id}`],'Houd ruimte en voorkom gevaar; dit is geen automatische schuldvaststelling.');if(overlapBodies(next.vehicle,a)){emit('CONTACT_'+a.id,'advies','De gemodelleerde voertuigcontouren raakten elkaar.',[],[`NPC ${a.id}`],'Stop en bespreek het conflict; geometrisch contact bewijst geen juridische schuld.');next.vehicle={...next.vehicle,speed:0};}}
  if(zone&&course.routeS>zone.end){m.encounters.find(e=>e.id===zone.id)!.finishedAt=next.clock;emit('COMPLETE','waarneming','Verkeersmoment afgerond.',[],[],zone.instruction);m.encounterIndex++;m.encounterId='';}
  return next;

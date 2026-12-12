@@ -143,3 +143,9 @@ Bekende CI-beperking op 31ab8856: de volledige native missie-6-rit faalde op Lin
 ## Snelweg met tankstop
 
 Een extra route bij missie 9: snelweg, afrit, verplichte tankstop bij pomp 1, terug naar de snelweg en parkeerfinish. [Starten, toetsen en geteste werking](SNELWEG-TANKSTOP.md). De nieuwe route gebruikt aparte volledige browserproeven voor Chromium en Windows Chrome/Edge. De bestaande volledige rijtestproblemen zijn daarmee niet als opgelost verklaard.
+
+### Rotonderoute: onterechte melding hersteld
+
+Een gemist blauw tussenpunt kon op de rotonderijbaan een afstand van enkele meters en ‘Route kwijt’ opleveren. De melding gebruikt nu de fysieke rijbaan en de volledige oefenroute. Nabije gemiste punten op de ring worden ingehaald als de auto in de juiste richting rijdt en de voertuigcontour op de weg blijft. Dit slaat geen stop over en geeft geen vrijbrief om rechtstreeks naar het eindvak te rijden. De controles voor voorrang en overstekend verkeer blijven actief.
+
+Gecontroleerd met 320 unit-tests, waaronder beide rotondes, ruime lijnen, tegenrichting, gras en de eindstop. Twee native browsertests bevestigen het oversteken van de voetganger en de herstelmelding bij werkelijk verkeerd rijden. Er is voor deze reparatie geen nieuwe volledige native rotonderit uitgevoerd.

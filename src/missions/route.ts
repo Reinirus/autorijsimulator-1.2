@@ -1,3 +1,4 @@
+import {advanceRoundaboutProgress} from './roundabout-route';
 import {advanceHighwayProgress} from './highway-road';
 import {SERVICE_TRIP,SERVICE,advanceServiceProgress} from './service-trip';
 import {onStreet} from './roads';
@@ -44,6 +45,7 @@ export function routeState(id:number,difficulty:Difficulty='rustig',service=fals
 export function advanceRoute(before:WorldState,next:WorldState,dt:number):WorldState {
  const old=before.mission!,m:RouteRuntime={...old,events:[...old.events],encounters:old.encounters.map(e=>({...e}))};next={...next,mission:m};const route=activeRoute(next);
  if(m.completed)return {...next,running:false,vehicle:{...next.vehicle,speed:0}};
+ if(m.id===7)advanceRoundaboutProgress(next);
  if(next.course?.serviceRoute)advanceServiceProgress(next);else if(m.id===9||m.id===10)advanceHighwayProgress(next);
  if(m.id===9||m.id===10)next=advanceJourney(before,next,dt);
  else if(m.id===7||m.id===8)next=advanceAdvanced(before,next,dt);
@@ -69,7 +71,7 @@ export function advanceRoute(before:WorldState,next:WorldState,dt:number):WorldS
  const at=(Math.hypot(v.x-goal.x,v.z-goal.z)<goal.radius||passed)&&aligned&&(!goal.reverse||(m.reversed>=2&&parkedInside(v)));
  m.dwell=at&&speed<.12?m.dwell+dt:0;
  const fuelReady=!next.course?.serviceRoute||m.index!==SERVICE.pumpIndex||next.course.fuel?.phase==='filled';
- if(fuelReady&&at&&(!goal.stop||m.dwell>=.6)&&(!goal.stop||m.braked||m.id===7||next.course?.serviceRoute)&&(!goal.stop||m.id!==1||(m.steered&&m.maxKmh>=1.8))&&(m.index<route.points.length-1||m.encounterIndex===encounterCount(m.id,Boolean(next.course?.serviceRoute)))){
+ if((m.id!==7||m.index===old.index)&&fuelReady&&at&&(!goal.stop||m.dwell>=.6)&&(!goal.stop||m.braked||m.id===7||next.course?.serviceRoute)&&(!goal.stop||m.id!==1||(m.steered&&m.maxKmh>=1.8))&&(m.index<route.points.length-1||m.encounterIndex===encounterCount(m.id,Boolean(next.course?.serviceRoute)))){
   if(m.id===2&&(m.index===1||m.index===4)&&next.indicator!=='rechts')m.events.push({time:next.clock,scenarioId:'wegrijden',code:`m2-turn-${m.index}`,category:'advies',ruleIds:['TURN_SIGNAL'],message:'Oefenfeedback: bij dit afslag-/parkeermeetpunt stond rechts richting niet aan.',facts:[`routepunt ${m.index+1}`,`richting ${next.indicator??'uit'}`],alternative:'Geef vóór een rechtse richtingsverandering tijdig rechts richting aan. De nieuwe routedetectie vraagt nog menselijke review.'});
   m.index++;m.dwell=0;if(m.index===route.points.length){m.completed=true;m.finishClock=next.clock;next={...next,running:false,vehicle:{...v,speed:0},input:{throttle:false,brake:false,left:false,right:false}};}
  }
