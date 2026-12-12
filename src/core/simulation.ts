@@ -14,7 +14,7 @@ export class Simulation{
  state:WorldState=initialState();private accumulator=0;
  selectParking(kind:ParkingKind):void{this.state=parkingState(kind);this.accumulator=0;}
  start():void {if(!this.state.course?.ended&&!this.state.parking?.completed)this.state.running=true;}
- setCruise(targetKmh:number):boolean {if(!this.state.running||this.state.gear==='R'||this.state.course?.fuel?.phase==='filling'||!Number.isFinite(targetKmh))return false;this.state.cruise={enabled:true,targetKmh:Math.max(5,Math.min(60,targetKmh))};return true;}
+ setCruise(targetKmh:number):boolean {if(!this.state.running||this.state.input.brake||this.state.input.emergency||this.state.gear==='R'||this.state.course?.fuel?.phase==='filling'||!Number.isFinite(targetKmh))return false;this.state.cruise={enabled:true,targetKmh:Math.max(5,Math.min(60,targetKmh))};return true;}
  cancelCruise():void {if(this.state.cruise)this.state.cruise={...this.state.cruise,enabled:false};}
  stop():void {this.cancelCruise();this.state.running=false;this.state.input={...DEFAULT_INPUT};this.accumulator=0;}
  reset():void {const mode=this.state.course?.mode;this.state=this.state.parking?parkingState(this.state.parking.kind):this.state.mission?routeState(this.state.mission.id,this.state.course?.difficulty,this.state.course?.serviceRoute):this.state.scenario?scenarioState(this.state.scenario.id):initialState();if(this.state.course)this.state.course.mode=mode;this.accumulator=0;}

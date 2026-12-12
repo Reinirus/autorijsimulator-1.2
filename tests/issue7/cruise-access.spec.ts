@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+test('Cruisecontrol: zichtbaar bij rijbeeld en K werkt in alle tien missies',async({page})=>{
+ test.setTimeout(150000);await page.goto('/');await expect(page.locator('#cruiseState')).toContainText('Start eerst');expect(await page.locator('.screen').evaluate(e=>e.nextElementSibling?.className)).toBe('lighting-controls'); // lighting and cruise both sit directly under the screen
+ for(let id=1;id<=10;id++){await page.selectOption('#missionSelect',String(id));await expect(page.locator('#cruiseToggle')).toBeDisabled();await page.click('#start');await page.keyboard.press('k');await expect(page.locator('#cruiseToggle')).toHaveAttribute('aria-pressed','true');await expect(page.locator('#cruiseDashboard')).toContainText('km/u');await page.keyboard.press('k');await expect(page.locator('#cruiseToggle')).toHaveAttribute('aria-pressed','false');await page.click('#cruiseToggle');await expect(page.locator('#cruiseToggle')).toHaveAttribute('aria-pressed','true');await page.keyboard.press('s');await expect(page.locator('#cruiseToggle')).toHaveAttribute('aria-pressed','false');await page.click('#stop');}
+});
