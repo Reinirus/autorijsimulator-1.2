@@ -17,3 +17,9 @@ De lokale herhaling van missie 6 op deze werkboom is nog mislukt (laatste punt 8
 Lokale browserhercontrole: de zebra-/lichtplaatsingscontrole voor alle missies en de M5B-proef met gepauzeerde/hervatte zijvensters slagen. De M4B-schermproef loopt op deze software-GPU tegen zijn totale tijdslimiet van 90 seconden bij het uitlezen van de spiegels; alleen het verruimen van de eerste verbindingsverwachting lost de CI-problemen dus niet volledig op. Acceptatie blijft open.
 
 De M4D-schermproef slaagt lokaal, inclusief variantwissel, herstel en drie verschillende spiegelbeelden. M4C bereikt de scherm-/klokmetingen maar overschrijdt de totale 120 seconden bij terugschakelen naar één scherm. M4B en M4C zijn dus nog niet geaccepteerd.
+
+De volledige native Chromium-tankhercontrole op 08b1211 slaagt in 8,7 minuten: afrit, tanken tot 100%, opnieuw invoegen, parkeerfinish en opgeslagen rapport met FUEL_DONE. De aangepaste testbestuurder gebruikt uitsluitend echte toetsen, cruisecontrol en de tankknop. Windows Chrome/Edge moeten nog in CI worden bevestigd.
+
+![Native tankrit bij de pomp](qa/extra-oefeningen/tankstation-bij-de-pomp.png)
+
+![Native tankrit met parkeerfinish](qa/extra-oefeningen/geparkeerd-na-tanken.png)

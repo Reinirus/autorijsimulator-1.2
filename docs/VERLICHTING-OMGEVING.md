@@ -15,3 +15,5 @@ Native Chromium, werkelijke camera en bediening:
 ![Voetganger, zebra en straatverlichting in de avond](qa/extra-oefeningen/avond-voetganger.png)
 
 Laatste validatie: alle 412 modeltests, lint en productiebuild slagen. De native avondproef en beide volledige achteruitparkeerritten slagen; de zebra-/verkeerslichtproef slaagt na langzaam naderen en wachten op de volgende rode fase. De eerdere volledige CI-matrix heeft nog open punten; zie het afzonderlijke CI-verslag.
+
+Buitenwegen krijgt ook lantaarns rond de zone met de onoverzichtelijke bocht en bij de daaropvolgende herstelzone, buiten het daadwerkelijke asfalt. De parkeerplaats van missie 2 heeft eveneens een eigen lantaarn.

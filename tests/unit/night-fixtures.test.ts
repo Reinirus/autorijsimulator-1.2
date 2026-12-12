@@ -1,3 +1,4 @@
+import {COURSES,poseAt,courseOnRoad} from '../../src/missions/advanced-course';
 import {describe,it,expect} from 'vitest';
 import * as THREE from 'three';
 import {buildStreetLamps,streetLampSites,setNightSurfaces} from '../../src/world/night-fixtures';
@@ -12,4 +13,8 @@ describe('verlichting in alle oefeningen',()=>{
  for(const actor of [detailedCar('#aaa'),detailedBike(),detailedBike(true),detailedPedestrian()]){expect(actor.getObjectByName('road-user-visibility')).toBeTruthy();let lights=0;actor.traverse(o=>{if(o instanceof THREE.Light)lights++;});expect(lights).toBe(0);}
  const bike=detailedBike();const front=new THREE.Box3().setFromObject(bike.getObjectByName('npc-headlamp')!),rear=new THREE.Box3().setFromObject(bike.getObjectByName('npc-tail-lamp')!);expect(front.max.z).toBeLessThan(0);expect(rear.min.z).toBeGreaterThan(0);expect(bike.getObjectByName('wheel-reflector')).toBeTruthy();expect(detailedPedestrian().getObjectByName('reflective-clothing')).toBeTruthy();
  });
+});
+
+it('verlicht ook de buitenwegbochten en zet de palen buiten het asfalt',()=>{
+ const c=COURSES[8],sites=streetLampSites(8);expect(sites.length).toBeGreaterThan(5);for(const site of sites)expect(courseOnRoad(c,site)).toBe(false);const bend=poseAt(c.path,175);expect(sites.some(s=>Math.hypot(s.x-bend.x,s.z-bend.z)<15)).toBe(true);
 });
