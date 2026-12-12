@@ -4,6 +4,8 @@
 
 ## Nieuwe oefeningen en zichtbaarheid
 
+[Woonwijk met G5/G6 en een aparte kruispuntenroute](docs/WOONWIJK-EN-KRUISPUNTEN.md): maximaal 15 km/u binnen het erf; Kruispunten heeft een eigen L-route.
+
 - [Achteruit fileparkeren en achteruit een parkeervak in](docs/EXTRA-PARKEREN.md): kies de extra oefening, klik Start missie en schakel met R naar achteruit.
 - [Zebraborden en verlaagde verkeerslichten](docs/ZEBRABORDEN-EN-VERKEERSLICHTEN.md).
 - [Verlichting van andere weggebruikers, huisramen en gevaarlijke punten](docs/VERLICHTING-OMGEVING.md): kies Avond; L bedient de eigen dimlichten.

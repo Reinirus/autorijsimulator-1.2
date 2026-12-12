@@ -1,0 +1,4 @@
+import {test,expect} from '@playwright/test';
+test('Woonwijk met G5/G6 en kruispunten gebruiken verschillende wegmodellen',async({page})=>{
+ await page.goto('/');const data=await page.evaluate(async()=>{const {buildMissionRoad}=await import('/src/world/missions.ts');return [3,4].map(id=>{const g=buildMissionRoad(id),signs:{name:string;x:number;z:number}[]=[];let erf=false,junction=false;g.traverse(o=>{if(o.name==='residential-erf-route')erf=true;if(o.name==='junctions-L-route')junction=true;if(o.name.startsWith('erf-sign-'))signs.push({name:o.name,x:o.position.x,z:o.position.z});});return {id,signs,erf,junction};});});expect(data[0]).toMatchObject({erf:true,junction:false});expect(data[0].signs.filter(s=>s.name==='erf-sign-G5')).toHaveLength(2);expect(data[0].signs.filter(s=>s.name==='erf-sign-G6')).toHaveLength(2);expect(data[0].signs.every(s=>Math.abs(s.x)>5.3)).toBe(true);expect(data[1]).toMatchObject({erf:false,junction:true,signs:[]});
+});

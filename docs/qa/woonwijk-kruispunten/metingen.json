@@ -1,0 +1,462 @@
+{
+  "complete": true,
+  "samples": [
+    {
+      "v": {
+        "x": 1.55,
+        "z": 21.8501851851852,
+        "heading": 0,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 0,
+        "completed": false,
+        "encounterId": "m4-b6-auto-01",
+        "encounterIndex": 0
+      },
+      "t": {
+        "scenarioId": "haaientanden",
+        "decision": {
+          "action": "doorgaan",
+          "ruleIds": [],
+          "reason": "Geen stop- of voorrangsplicht vastgesteld binnen deze afgebakende situatie; blijf controleren of de weg vrij is."
+        },
+        "actors": [
+          {
+            "id": "links-auto",
+            "kind": "auto",
+            "route": [
+              {
+                "x": -15,
+                "z": 1.55
+              },
+              {
+                "x": 22,
+                "z": 1.55
+              }
+            ],
+            "progress": 0,
+            "x": -15,
+            "z": 1.55,
+            "heading": 1.5707963267948966,
+            "speed": 0,
+            "desiredSpeed": 5,
+            "mode": "rijden"
+          }
+        ],
+        "light": "groen"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": 18.678888888888814,
+        "heading": 0,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 1,
+        "completed": false,
+        "encounterId": "m4-b6-auto-01",
+        "encounterIndex": 0
+      },
+      "t": {
+        "scenarioId": "haaientanden",
+        "decision": {
+          "action": "doorgaan",
+          "ruleIds": [],
+          "reason": "Geen stop- of voorrangsplicht vastgesteld binnen deze afgebakende situatie; blijf controleren of de weg vrij is."
+        },
+        "actors": [
+          {
+            "id": "links-auto",
+            "kind": "auto",
+            "route": [
+              {
+                "x": -15,
+                "z": 1.55
+              },
+              {
+                "x": 22,
+                "z": 1.55
+              }
+            ],
+            "progress": 0.05444444444444444,
+            "x": -14.945555555555556,
+            "z": 1.55,
+            "heading": 1.5707963267948966,
+            "speed": 0.4666666666666666,
+            "desiredSpeed": 5,
+            "mode": "rijden"
+          }
+        ],
+        "light": "groen"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": -13.382050925926393,
+        "heading": 0,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 2,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 1
+      },
+      "t": {
+        "actors": [],
+        "light": "oranje"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": -51.29871759259147,
+        "heading": 0,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 3,
+        "completed": false,
+        "encounterId": "m4-rechts-fiets-02",
+        "encounterIndex": 1
+      },
+      "t": {
+        "scenarioId": "rechts",
+        "decision": {
+          "action": "doorgaan",
+          "ruleIds": [],
+          "reason": "Geen stop- of voorrangsplicht vastgesteld binnen deze afgebakende situatie; blijf controleren of de weg vrij is."
+        },
+        "actors": [
+          {
+            "id": "rechts-auto",
+            "kind": "fietser",
+            "route": [
+              {
+                "x": 15,
+                "z": -71.55
+              },
+              {
+                "x": -22,
+                "z": -71.55
+              }
+            ],
+            "progress": 0.04694444444444444,
+            "x": 14.953055555555556,
+            "z": -71.55,
+            "heading": -1.5707963267948966,
+            "speed": 0.4333333333333333,
+            "desiredSpeed": 5,
+            "mode": "rijden"
+          }
+        ],
+        "light": "groen"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": -84.37817592592712,
+        "heading": 0,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 4,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 2
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": -98.08187962963332,
+        "heading": 0,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 5,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 2
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 2.2439013494705184,
+        "z": -104.70823506574327,
+        "heading": 0.33970419181427886,
+        "speed": 1.3888888888888888,
+        "steering": -0.35083333333333305
+      },
+      "m": {
+        "id": 4,
+        "index": 6,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 2
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 2.6264092773894503,
+        "z": -106.63468224984824,
+        "heading": 0.18795972050134396,
+        "speed": 1.3888888888888888,
+        "steering": 0.3699999999999997
+      },
+      "m": {
+        "id": 4,
+        "index": 7,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 2
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 8.199951820078017,
+        "z": -110.01837369927297,
+        "heading": 1.8654017921115311,
+        "speed": 1.3888888888888888,
+        "steering": 0.52
+      },
+      "m": {
+        "id": 4,
+        "index": 8,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 2
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 29.56679612910017,
+        "z": -108.7959345722226,
+        "heading": 1.628470896143923,
+        "speed": 1.3888888888888888,
+        "steering": 0.52
+      },
+      "m": {
+        "id": 4,
+        "index": 9,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 2
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 52.40627154775909,
+        "z": -108.44806450515684,
+        "heading": 1.965194023898772,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 10,
+        "completed": false,
+        "encounterId": "m4-b6-fiets-03",
+        "encounterIndex": 2
+      },
+      "t": {
+        "scenarioId": "haaientanden",
+        "decision": {
+          "action": "doorgaan",
+          "ruleIds": [],
+          "reason": "Geen stop- of voorrangsplicht vastgesteld binnen deze afgebakende situatie; blijf controleren of de weg vrij is."
+        },
+        "actors": [
+          {
+            "id": "links-auto",
+            "kind": "fietser",
+            "route": [
+              {
+                "x": 68.45,
+                "z": -125
+              },
+              {
+                "x": 68.45,
+                "z": -88
+              }
+            ],
+            "progress": 1.1736111111111118,
+            "x": 68.45,
+            "z": -123.82638888888889,
+            "heading": 3.141592653589793,
+            "speed": 2.1666666666666687,
+            "desiredSpeed": 5,
+            "mode": "rijden"
+          }
+        ],
+        "light": "groen"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 84.36736447944341,
+        "z": -108.67636241642872,
+        "heading": 1.6733014032600304,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 11,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 3
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 122.52522530732301,
+        "z": -108.82157350086395,
+        "heading": 1.9149353063119396,
+        "speed": 1.3888888888888888,
+        "steering": 0.52
+      },
+      "m": {
+        "id": 4,
+        "index": 12,
+        "completed": false,
+        "encounterId": "m4-rechts-auto-04",
+        "encounterIndex": 3
+      },
+      "t": {
+        "scenarioId": "rechts",
+        "decision": {
+          "action": "doorgaan",
+          "ruleIds": [],
+          "reason": "Geen stop- of voorrangsplicht vastgesteld binnen deze afgebakende situatie; blijf controleren of de weg vrij is."
+        },
+        "actors": [
+          {
+            "id": "rechts-auto",
+            "kind": "auto",
+            "route": [
+              {
+                "x": 141.55,
+                "z": -95
+              },
+              {
+                "x": 141.55,
+                "z": -132
+              }
+            ],
+            "progress": 1.2844444444444454,
+            "x": 141.55,
+            "z": -96.28444444444445,
+            "heading": 0,
+            "speed": 2.2666666666666684,
+            "desiredSpeed": 5,
+            "mode": "rijden"
+          }
+        ],
+        "light": "groen"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 153.65908807739575,
+        "z": -108.84870336145809,
+        "heading": 1.6868823902018355,
+        "speed": 1.3888888888888888,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 13,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 4
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": true
+    },
+    {
+      "v": {
+        "x": 171.27643735305531,
+        "z": -107.82586513892758,
+        "heading": 1.3810320146668962,
+        "speed": 0,
+        "steering": 0
+      },
+      "m": {
+        "id": 4,
+        "index": 14,
+        "completed": true,
+        "encounterId": "",
+        "encounterIndex": 4
+      },
+      "t": {
+        "actors": [],
+        "light": "rood"
+      },
+      "cruise": false
+    }
+  ],
+  "final": "{\"x\":171.27643735305531,\"z\":-107.82586513892758,\"heading\":1.3810320146668962,\"speed\":0,\"steering\":0}",
+  "mission": "{\"id\":4,\"index\":14,\"completed\":true,\"encounterId\":\"\",\"encounterIndex\":4}"
+}

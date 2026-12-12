@@ -8,6 +8,7 @@ export function neighborhoodHomes():Home[]{const sites:Home[]=[];for(let z=30;z>
 export function homes(id:number):Home[]{
  const sites:Home[]=[];const add=(x:number,z:number,heading=0)=>sites.push({x,z,heading});
  if(id<3){for(let z=-65;z<50;z+=13)if(Math.abs(z)>=8)for(const x of [-11,11])add(x,z);}
+ else if(id===4){for(let z=32;z> -125;z-=12)if(![0,-70,-110].some(at=>Math.abs(z-at)<12))for(const x of [-10,10])add(x,z);for(let x=22;x<193;x+=12)if(![70,140].some(at=>Math.abs(x-at)<12))for(const z of [-121,-99])add(x,z,Math.PI/2);}
  else if(id<6){for(let z=32;z>ROUTES[id].points.at(-1)!.z-25;z-=12)if(!ROUTES[id].encounters.some(e=>Math.abs(z-e.z)<9))for(const x of [-10,10])add(x,z);}
  else if(id===6){for(let z=32;z>-105;z-=12)if(Math.abs(z)>10&&Math.abs(z+70)>10)for(const x of [-10,10])add(x,z);for(let x=22;x<193;x+=12)for(const z of [-81,-59])add(x,z,Math.PI/2);}
  else if(id===7||id===8){const c=COURSES[id],total=c.lengths.at(-1)!;for(let i=0;i<24&&sites.length<4;i++){const at=poseAt(c.path,total*(.08+(i%12)*.075)),side=i%2?1:-1,q={x:at.x+side*24*Math.cos(at.heading),z:at.z+side*24*Math.sin(at.heading)};const clear=id===8?projection(c.road,q).distance>16:!c.rings.some(r=>Math.hypot(q.x-r.x,q.z-r.z)<30||Math.abs(q.x-r.x)<13&&Math.abs(q.z-r.z)<155||Math.abs(q.z-r.z)<13&&Math.abs(q.x-r.x)<80);if(clear&&!sites.some(h=>Math.hypot(h.x-q.x,h.z-q.z)<32))add(q.x,q.z,Math.PI/2-at.heading+(side<0?Math.PI:0));}return sites;}
