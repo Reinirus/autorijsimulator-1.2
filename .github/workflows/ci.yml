@@ -95,7 +95,7 @@ jobs:
       - run: npx playwright install ${{ matrix.browser }} ffmpeg
       - run: npm run test:home -- tests/e2e/progress.spec.ts tests/e2e/displays.spec.ts tests/home/preview.spec.ts
       - run: >-
-          npm run test:issue7 -- --grep "Versie zichtbaar|Noodstop:|roodlichtconflict|stuurcorrectie|Versiecontract|Ingedrukte|Overstekende|Routehulp|Bal en kinderen|Losse oefening|Hekken:|Buitenweg:|Cruisecontrol|Richtingaanwijzers|Missie 6: complete native|Alle tien missies: dag|Verkeerslichten: na afremmen|Zebrabord en verlaagd|Achteruit parkeren: volledige native|Avond: overige weggebruikers|Woonwijk en kruispunten: eigen native route 3|Cruisecontrol: zichtbaar bij rijbeeld"
+          npm run test:issue7 -- --grep "Versie zichtbaar|Noodstop:|roodlichtconflict|stuurcorrectie|Versiecontract|Ingedrukte|Overstekende|Routehulp|Bal en kinderen|Losse oefening|Hekken:|Buitenweg:|Cruisecontrol|Richtingaanwijzers|Missie 6: complete native|Alle tien missies: dag|Verkeerslichten: na afremmen|Zebrabord en verlaagd|Achteruit parkeren: volledige native|Avond: overige weggebruikers|Woonwijk en kruispunten: eigen native route 3|Cruisecontrol: zichtbaar bij rijbeeld|Woonwijk: complete native rit"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

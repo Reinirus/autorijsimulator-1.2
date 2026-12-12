@@ -4,6 +4,8 @@
 
 ## Nieuwe oefeningen en zichtbaarheid
 
+[Herstel van de woonwijkweg en eindstop](docs/WOONWIJK-WEGHERSTEL.md).
+
 [Woonwijk met G5/G6 en een aparte kruispuntenroute](docs/WOONWIJK-EN-KRUISPUNTEN.md): maximaal 15 km/u binnen het erf; Kruispunten heeft een eigen L-route.
 
 - [Achteruit fileparkeren en achteruit een parkeervak in](docs/EXTRA-PARKEREN.md): kies de extra oefening, klik Start missie en schakel met R naar achteruit.

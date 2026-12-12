@@ -13,7 +13,7 @@ import {streetSegments} from '../missions/roads';
 export function buildStreet(route:MissionRoute):THREE.Group {
  if(route.id===4)return buildJunctionStreet(route);
  if(route.id===6)return buildBentStreet(route);
- const group=new THREE.Group();if(route.id===3){group.name='residential-erf-route';addErfSigns(group);}const start=45,end=route.id===6?-110:route.points.at(-1)!.z-25,length=start-end;
+ const group=new THREE.Group();if(route.id===3){group.name='residential-erf-route';addErfSigns(group);const z=route.points.at(-1)!.z-14,barrier=new THREE.Group();barrier.name='residential-road-end';barrier.position.z=z;group.add(barrier);for(const x of [-3.2,3.2]){const post=new THREE.Mesh(new THREE.BoxGeometry(.12,1.1,.12),new THREE.MeshLambertMaterial({color:'#777c80'}));post.position.set(x,.55,0);barrier.add(post);}for(let i=0;i<16;i++){const panel=new THREE.Mesh(new THREE.BoxGeometry(.4,.42,.12),new THREE.MeshBasicMaterial({color:i%2?'#e43538':'#fff'}));panel.position.set(-3+i*.4,.85,0);barrier.add(panel);}}const start=45,end=route.id===6?-110:route.points.at(-1)!.z-25,length=start-end;
  const box=(x:number,z:number,w:number,d:number,color:string,y=.06)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,.035,d),new THREE.MeshLambertMaterial({color}));mesh.position.set(x,y,z);group.add(mesh);};
  box(0,(start+end)/2,100,length+100,'#80a46e',-.04);for(const r of streetSegments(route))box((r.minX+r.maxX)/2,(r.minZ+r.maxZ)/2,r.maxX-r.minX,r.maxZ-r.minZ,'#48515a');
  group.add(streetEdges(streetSegments(route)));

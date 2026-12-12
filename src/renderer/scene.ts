@@ -37,6 +37,8 @@ export class DrivingView{
  this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  this.scene=new THREE.Scene();buildWorld(this.scene);detailWorld(this.scene);for(const object of [...this.scene.children])this.baseWorld.add(object);this.scene.add(this.baseWorld);
+ // A continuous ground plane remains below every finite mission world.
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(20000,20000),new THREE.MeshLambertMaterial({color:'#80a46e'}));ground.name='continuous-ground';ground.rotation.x=-Math.PI/2;ground.position.y=-.2;this.scene.add(ground);
  this.scene.add(this.atmosphere.group);
  this.camera=new THREE.PerspectiveCamera(72,1,.08,180);
  this.playerCar=makePlayerCar(this.reverseMaterial,this.brakeMaterial);
