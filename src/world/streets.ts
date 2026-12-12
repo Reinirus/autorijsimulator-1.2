@@ -1,3 +1,4 @@
+import {homes} from '../environment/housing';
 import {streetEdges} from './road-markings';
 import * as THREE from 'three';
 import type {MissionRoute} from '../missions/route';
@@ -19,7 +20,7 @@ export function buildStreet(route:MissionRoute):THREE.Group {
  for(let z=start-2;z>end;z-=6){if(!route.encounters.some(e=>Math.abs(z-e.z-(e.scenario==='zebra'?10:0))<(e.scenario==='zebra'?3:5)))box(0,z,.1,2.5,'#ece8da',.09);}
  for(const encounter of junctions)for(let x=-24;x<25;x+=6)if(Math.abs(x)>5)box(x,encounter.z,2.5,.1,'#ece8da',.09);
  // Instanced houses and roofs keep long residential routes inexpensive to draw.
- const sites:{x:number;z:number}[]=[];for(let z=32;z>end;z-=12)if(!route.encounters.some(e=>Math.abs(z-e.z)<9))for(const x of [-10,10])sites.push({x,z});
+ const sites=homes(route.id);
  const walls=new THREE.InstancedMesh(new THREE.BoxGeometry(5,3.6,6),new THREE.MeshLambertMaterial({color:'white'}),sites.length);
  const roofs=new THREE.InstancedMesh(new THREE.ConeGeometry(4.3,1.8,4),new THREE.MeshLambertMaterial({color:'#9b4938'}),sites.length);
  const windows=new THREE.InstancedMesh(new THREE.BoxGeometry(.08,1.2,2.8),new THREE.MeshLambertMaterial({color:'#356780'}),sites.length);
@@ -42,7 +43,7 @@ function buildBentStreet(route:MissionRoute):THREE.Group {
  for(const e of route.encounters){const fixtures=buildScenarioRoad(e.scenario,definitionFor(e));fixtures.position.set(e.x??0,0,e.z);fixtures.rotation.y=-(e.heading??0);fixtures.name='encounter-road-'+e.id;group.add(fixtures);
   if(e.hazardSeed!==undefined){const at=worldPoint(e,{x:4.8,z:14}),van=box(at.x,at.z,5,2,'#e9e7d9',1.35,2.6);van.name='hazard-van';const bay=worldPoint(e,{x:5,z:14});box(bay.x,bay.z,7,3,'#48515a',.07);}
  }
- const houses:{x:number;z:number;h:number}[]=[];for(let z=32;z>-105;z-=12)if(Math.abs(z)>10&&Math.abs(z+70)>10)for(const x of [-10,10])houses.push({x,z,h:0});for(let x=22;x<193;x+=12)for(const z of [-81,-59])houses.push({x,z,h:Math.PI/2});
+ const houses=homes(6).map(p=>({...p,h:p.heading}));
  for(const site of houses){const house=box(site.x,site.z,5,6,'#d3b68c',1.8,3.6);house.rotation.y=site.h;const roof=new THREE.Mesh(new THREE.ConeGeometry(4.3,1.8,4),new THREE.MeshLambertMaterial({color:'#9b4938'}));roof.position.set(site.x,4.5,site.z);roof.rotation.y=Math.PI/4+site.h;group.add(roof);}
  // A1: local painted texture, facing the approach on each leg.
  const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const ctx=canvas.getContext('2d')!;ctx.fillStyle='white';ctx.fillRect(0,0,128,128);ctx.strokeStyle='#d22232';ctx.lineWidth=11;ctx.beginPath();ctx.arc(64,64,49,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#161616';ctx.font='bold 53px Arial';ctx.textAlign='center';ctx.fillText('30',64,83);

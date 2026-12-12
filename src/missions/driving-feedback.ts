@@ -21,10 +21,10 @@ export function monitorDriving(before:WorldState,s:WorldState,r:MissionRoute){co
 }
 export function important(e:TrafficEvidence){return /CONTACT/.test(e.code)||e.category==='regel'||e.category==='advies'&&!/BEGIN|COMPLETE|END|LIGHT_|YELLOW_MODEL/.test(e.code);}
 function isRedViolation(e:TrafficEvidence){return e.category==='regel'&&e.ruleIds.includes('RED')&&e.facts.some(f=>f==='licht rood'||f.startsWith('licht rood;'));}
-export function shortFeedback(e:TrafficEvidence){if(/CONTACT/.test(e.code))return 'Aanrijding: je auto raakte een verkeersdeelnemer. Stop veilig.';if(isRedViolation(e))return 'Rood licht: je reed door waar je moest stoppen. Stop veilig.';if(e.code.includes('GIVE_WAY'))return e.ruleIds.includes('RED')?'Je reed door waar je voor het verkeerslicht moest stoppen.':'Je reed door terwijl je voorrang moest geven.';return e.message;}
+export function shortFeedback(e:TrafficEvidence,limit?:number){if(limit!==undefined&&e.ruleIds.includes('SPEED'))return 'Te hard: hier staat maximaal '+limit+' km/u aangegeven.';if(/CONTACT/.test(e.code))return 'Aanrijding: je auto raakte een verkeersdeelnemer. Stop veilig.';if(isRedViolation(e))return 'Rood licht: je reed door waar je moest stoppen. Stop veilig.';if(e.code.includes('GIVE_WAY'))return e.ruleIds.includes('RED')?'Je reed door waar je voor het verkeerslicht moest stoppen.':'Je reed door terwijl je voorrang moest geven.';return e.message;}
 
-export function liveFeedback(events:TrafficEvidence[],clock:number):TrafficEvidence[]{
- const recent=[...events].reverse().filter(e=>important(e)&&clock-e.time<8),contact=recent.find(e=>e.code.includes('CONTACT')),red=recent.find(isRedViolation),priority=recent.find(e=>e.category==='regel'&&e.code.includes('GIVE_WAY')),rule=recent.find(e=>e.category==='regel');
+export function liveFeedback(events:TrafficEvidence[],clock:number,current?:{speedKmh:number;limit:number}):TrafficEvidence[]{
+ const recent=[...events].reverse().filter(e=>important(e)&&(e.ruleIds.includes('SPEED')&&current?current.speedKmh>current.limit+.05:clock-e.time<8)),contact=recent.find(e=>e.code.includes('CONTACT')),red=recent.find(isRedViolation),priority=recent.find(e=>e.category==='regel'&&e.code.includes('GIVE_WAY')),rule=recent.find(e=>e.category==='regel');
  const selected=[...new Set([contact,red,priority,rule].filter((e):e is TrafficEvidence=>Boolean(e)))];
  return selected.length?selected:recent.slice(0,1);
 }

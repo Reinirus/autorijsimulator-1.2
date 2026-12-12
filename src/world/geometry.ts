@@ -1,3 +1,4 @@
+import {homes} from '../environment/housing';
 import {streetEdges,cycleLane,bicycleSymbol} from './road-markings';
 import {detailedCar,detailedBike,detailedPedestrian} from './road-users';
 import * as THREE from 'three';
@@ -9,7 +10,7 @@ export function buildWorld(scene:THREE.Scene):void{
  box(0,.02,-15,8,.05,120,'#464e56');box(0,.02,0,70,.05,8,'#464e56');scene.add(streetEdges([{minX:-4,maxX:4,minZ:-75,maxZ:45},{minX:-35,maxX:35,minZ:-4,maxZ:4}]));
  for(let z=-70;z<45;z+=6){if(Math.abs(z)<6)continue;box(0,.055,z,.10,.01,2.5,'#e6ded1');}
  for(let x=-30;x<30;x+=6){if(Math.abs(x)<6)continue;box(x,.055,0,2.5,.01,.10,'#e6ded1');}
- for(let z=-65;z<50;z+=13){for(const x of [-11,11]){if(Math.abs(z)<8)continue;box(x,2,z,6,4,6,['#cc977a','#e7ba84','#b1b8a4'][Math.abs(z)%3]);const roof=box(x,4.4,z,7,0.9,7,'#ad5044');roof.rotation.z=x<0?-.16:.16;box(x,1.7,z+(x<0?0:0),.15,1.8,1.8,'#3a6583');}}
+ for(const {x,z} of homes(1)){box(x,2,z,6,4,6,['#cc977a','#e7ba84','#b1b8a4'][Math.abs(z)%3]);const roof=box(x,4.4,z,7,0.9,7,'#ad5044');roof.rotation.z=x<0?-.16:.16;box(x,1.7,z+(x<0?0:0),.15,1.8,1.8,'#3a6583');}
  const paving:{x:number;y:number;z:number;w:number;h:number;d:number;color:string}[]=[];const pave=(x:number,y:number,z:number,w:number,h:number,d:number,color:string)=>paving.push({x,y,z,w,h,d,color});
  // Raised paving follows the road, with gaps at junctions and the mission-2 parking bays.
  for(const x of [-5,5])for(let z=-73;z<44;z+=2){if(Math.abs(z)<5||x>0&&z>=15&&z<=25)continue;pave(x,.11,z,2,.18,2,'#abb0ac');pave(Math.sign(x)*4.04,.13,z,.12,.22,2,'#bcc0bd');}
