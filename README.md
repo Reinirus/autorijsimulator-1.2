@@ -129,3 +129,5 @@ Voor controle van de actieve preview en vijf korte bedieningsproeven: [Issue 7 â
 ### Extra snelwegroute met tankstop
 
 Kies **Snelweg met tankstop** bij de missiekeuze. Rijd naar pomp 1, tank, voeg opnieuw in en eindig op de parkeerplaats. [Handleiding met browserbeelden](docs/SNELWEG-TANKSTOP.md).
+
+Voor constante snelheid en uitleg over de blauwe routehulp: [Cruisecontrol](docs/CRUISECONTROL.md).

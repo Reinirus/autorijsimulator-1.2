@@ -1,3 +1,4 @@
+import {advanceHighwayProgress} from './highway-road';
 import {SERVICE_TRIP,SERVICE,advanceServiceProgress} from './service-trip';
 import {onStreet} from './roads';
 import {monitorDriving,type DriveMonitor} from './driving-feedback';
@@ -43,7 +44,7 @@ export function routeState(id:number,difficulty:Difficulty='rustig',service=fals
 export function advanceRoute(before:WorldState,next:WorldState,dt:number):WorldState {
  const old=before.mission!,m:RouteRuntime={...old,events:[...old.events],encounters:old.encounters.map(e=>({...e}))};next={...next,mission:m};const route=activeRoute(next);
  if(m.completed)return {...next,running:false,vehicle:{...next.vehicle,speed:0}};
- if(next.course?.serviceRoute)advanceServiceProgress(next);
+ if(next.course?.serviceRoute)advanceServiceProgress(next);else if(m.id===9||m.id===10)advanceHighwayProgress(next);
  if(m.id===9||m.id===10)next=advanceJourney(before,next,dt);
  else if(m.id===7||m.id===8)next=advanceAdvanced(before,next,dt);
  else {const encounter=route.encounters[m.encounterIndex];

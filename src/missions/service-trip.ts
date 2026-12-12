@@ -14,7 +14,8 @@ export const journeyFor=(s:WorldState)=>s.course?.serviceRoute?SERVICE_TRIP:JOUR
 const corners=(s:WorldState)=>[-.8,.8].flatMap(x=>[-1.58,1.58].map(z=>({x:s.vehicle.x+x*Math.cos(s.vehicle.heading)+z*Math.sin(s.vehicle.heading),z:s.vehicle.z+x*Math.sin(s.vehicle.heading)-z*Math.cos(s.vehicle.heading)})));
 export function serviceOnRoad(p:{x:number;z:number}):boolean {return p.x>=-11.05&&p.x<=-3.85&&p.z>=-1080&&p.z<=23||p.x>=12&&p.x<=38&&p.z>=-717&&p.z<=-657||p.x>=12&&p.x<=40&&p.z>=-1048&&p.z<=-1012||projection(path,p).distance<=1.8;}
 export function advanceServiceProgress(s:WorldState):void {
- const m=s.mission!;if(path[m.index].stop)return;const nextStop=path.findIndex((p,i)=>i>=m.index&&p.stop),near=projection(path,s.vehicle,Math.max(0,m.index-1),Math.min(m.index+5,nextStop)),h=poseAt(path,near.s).heading,aligned=Math.abs(Math.atan2(Math.sin(s.vehicle.heading-h),Math.cos(s.vehicle.heading-h)))<.6;
- if(near.s>ls[m.index]&&near.distance<2.5&&aligned&&corners(s).every(serviceOnRoad)){m.index++;m.dwell=0;}
+ const m=s.mission!;if(path[m.index].stop)return;const nextStop=path.findIndex((p,i)=>i>=m.index&&p.stop),near=projection(path,s.vehicle,Math.max(0,m.index-3),nextStop),h=poseAt(path,near.s).heading,aligned=Math.abs(Math.atan2(Math.sin(s.vehicle.heading-h),Math.cos(s.vehicle.heading-h)))<.9;
+ if(aligned&&corners(s).every(serviceOnRoad)){while(m.index<nextStop&&near.s>ls[m.index]){m.index++;m.dwell=0;}}
+
 }
 export function canRefuel(s:WorldState):boolean {const v=s.vehicle;return Boolean(s.running&&s.course?.serviceRoute&&s.course.fuel?.phase==='approach'&&s.mission?.index===pumpIndex&&Math.hypot(v.x-SERVICE.pump.x,v.z-SERVICE.pump.z)<1.2&&Math.abs(v.speed)<.01&&Math.abs(Math.atan2(Math.sin(v.heading),Math.cos(v.heading)))<.35&&corners(s).every(p=>p.x>=18&&p.x<=22&&p.z>=-688&&p.z<=-682));}
