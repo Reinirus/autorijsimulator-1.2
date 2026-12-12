@@ -1,3 +1,4 @@
+import {streetEdges} from './road-markings';
 import * as THREE from 'three';
 import type {MissionRoute} from '../missions/route';
 import {buildScenarioRoad} from './scenarios';
@@ -10,6 +11,7 @@ export function buildStreet(route:MissionRoute):THREE.Group {
  const group=new THREE.Group(),start=45,end=route.id===6?-110:route.points.at(-1)!.z-25,length=start-end;
  const box=(x:number,z:number,w:number,d:number,color:string,y=.06)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,.035,d),new THREE.MeshLambertMaterial({color}));mesh.position.set(x,y,z);group.add(mesh);};
  box(0,(start+end)/2,100,length+100,'#80a46e',-.04);for(const r of streetSegments(route))box((r.minX+r.maxX)/2,(r.minZ+r.maxZ)/2,r.maxX-r.minX,r.maxZ-r.minZ,'#48515a');
+ group.add(streetEdges(streetSegments(route)));
  // Sidewalks have real gaps at intersections; no grass seam across the road.
  const junctions=route.encounters.filter(e=>!definitionFor(e).zebra&&e.hazardSeed===undefined);let top=start;for(const encounter of junctions){const z=encounter.z;for(const x of [-4.5,4.5])box(x,(top+z+3.6)/2,1.6,top-z-3.6,'#abb0ac');for(const side of [-1,1])for(const edge of [-4.5,4.5])box(side*16,z+edge,20,1.6,'#abb0ac');top=z-3.6;}
  for(const encounter of route.encounters){const def=definitionFor(encounter),fixtures=buildScenarioRoad(encounter.scenario,def,!!encounter.signals);if(encounter.signals){fixtures.traverse(o=>{if(o.name.startsWith('cross-lamp-'))o.visible=false;});addSignalHeads(fixtures,encounter.signals,def.gateZ,!!encounter.signalPedestrian);}fixtures.position.set(encounter.x??0,0,encounter.z);fixtures.rotation.y=-(encounter.heading??0);fixtures.name='encounter-road-'+encounter.id;group.add(fixtures);}
@@ -31,6 +33,7 @@ function buildBentStreet(route:MissionRoute):THREE.Group {
  const group=new THREE.Group();
  const box=(x:number,z:number,w:number,d:number,color:string,y=.06,height=.03)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,height,d),new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);group.add(m);return m;};
  box(70,-35,280,200,'#80a46e',-.04);for(const r of streetSegments(route))box((r.minX+r.maxX)/2,(r.minZ+r.maxZ)/2,r.maxX-r.minX,r.maxZ-r.minZ,'#48515a');
+ group.add(streetEdges(streetSegments(route)));
  // Pavements stop at both crossings; the east leg and north leg share asphalt.
  for(const x of [-4.5,4.5])for(const [a,b] of [[45,3.6],[-3.6,-66.4],[-73.6,-110]])box(x,(a+b)/2,1.6,a-b,'#abb0ac');
  for(const z of [-74.5,-65.5])for(const [a,b] of [[-26,-3.6],[3.6,197]])box((a+b)/2,z,b-a,1.6,'#abb0ac');

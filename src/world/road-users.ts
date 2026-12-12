@@ -1,3 +1,4 @@
+import type {WorldState,Actor} from '../core/state';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {makePlayerCar} from '../renderer/player-car';
@@ -5,10 +6,17 @@ function mergeStatic(group:THREE.Group){group.updateMatrixWorld(true);const sets
 export function detailedCar(color:string){const g=makePlayerCar(new THREE.MeshBasicMaterial({color:'#ddd'}),new THREE.MeshBasicMaterial({color:'#ad2433'}),color);mergeStatic(g);return g;}
 function tube(g:THREE.Group,a:number[],b:number[],radius:number,material:THREE.Material){const v=new THREE.Vector3(...a),w=new THREE.Vector3(...b),delta=w.clone().sub(v),mesh=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,delta.length(),7),material);mesh.position.copy(v.add(w).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());g.add(mesh);}
 const paint=(color:string)=>new THREE.MeshLambertMaterial({color});
+function face(x:number,y:number,z:number):THREE.Group {
+ const g=new THREE.Group();g.name='human-face';g.position.set(x,y,z);
+ const feature=(name:string,px:number,py:number,pz:number,r:number,color:string,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),paint(color));m.name=name;m.position.set(px,py,pz);m.scale.set(sx,sy,sz);g.add(m);};
+ for(const side of [-1,1]){feature('eye-white',side*.059,.028,-.138,.032,'#fff5e8',1,.8,.45);feature('eye-pupil',side*.059,.027,-.152,.015,'#26343b',.8,1,.45);feature('ear',side*.153,0,0,.038,'#dca985',.5,1,.65);feature('eyebrow',side*.059,.067,-.133,.033,'#503c30',1,.2,.4);}
+ feature('nose',0,-.015,-.163,.035,'#c98e6b',.7,1,1);feature('mouth',0,-.065,-.14,.043,'#854b45',1,.2,.3);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.162,12,8,0,Math.PI*2,0,Math.PI*.35),paint('#503c30'));hair.name='hair';g.add(hair);return g;
+}
 export function detailedPedestrian(){
  const g=new THREE.Group(),clothes=paint('#bd5269'),jeans=paint('#314a69'),skin=paint('#dca985'),shoe=paint('#30363c');
  const chest=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.48,4,10),clothes);chest.position.y=1.12;g.add(chest);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.16,12,10),skin);head.position.set(0,1.62,-.015);g.add(head);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.16,12,10),skin);head.position.set(0,1.62,-.015);g.add(head,face(0,1.62,-.015));
  for(const side of [-1,1]){
   const name=side<0?'left':'right',arm=new THREE.Group();arm.name='walking-arm-'+name;arm.userData.walkPhase=side<0?0:.5;arm.position.set(side*.18,1.33,0);tube(arm,[0,0,0],[side*.09,-.41,-.05],.065,clothes);g.add(arm);
   const leg=new THREE.Group();leg.name='walking-leg-'+name;leg.userData.walkPhase=side<0?0:.5;leg.position.set(side*.105,.995,0);tube(leg,[0,0,0],[0,-.4,0],.075,jeans);
@@ -19,13 +27,13 @@ export function detailedPedestrian(){
  mergeStatic(g);return g;
 }
 export function detailedBike(scooter=false){const g=new THREE.Group(),metal=paint('#98a7af'),dark=paint('#232d33'),blue=paint('#2a678b'),skin=paint('#d9ab86');
- for(const z of [-.67,.67]){const wheel=new THREE.Group();wheel.name='rolling-wheel';wheel.position.set(0,scooter?.29:.38,z);const tyre=new THREE.Mesh(new THREE.TorusGeometry(scooter?.25:.34,scooter?.075:.038,8,20),dark);tyre.rotation.y=Math.PI/2;wheel.add(tyre);for(let i=0;i<6;i++){const a=i*Math.PI/3;tube(wheel,[0,0,0],[0,Math.sin(a)*.3,Math.cos(a)*.3],.009,metal);}mergeStatic(wheel);g.add(wheel);}
+ for(const z of [-.67,.67]){const wheel=new THREE.Group();wheel.name='rolling-wheel';wheel.position.set(0,scooter?.33:.38,z);const tyre=new THREE.Mesh(new THREE.TorusGeometry(scooter?.25:.34,scooter?.075:.038,8,20),dark);tyre.rotation.y=Math.PI/2;wheel.add(tyre);for(let i=0;i<6;i++){const a=i*Math.PI/3;tube(wheel,[0,0,0],[0,Math.sin(a)*.3,Math.cos(a)*.3],.009,metal);}mergeStatic(wheel);g.add(wheel);}
  for(const [a,b] of [[[0,.4,.67],[0,.85,.13]],[[0,.85,.13],[0,.48,0]],[[0,.48,0],[0,.4,.67]],[[0,.48,0],[0,.94,-.5]],[[0,.85,.13],[0,.94,-.5]],[[0,.94,-.5],[0,.38,-.67]],[[0,.94,-.5],[0,1.1,-.58]],[[0,1.1,-.58],[-.25,1.1,-.58]],[[0,1.1,-.58],[.25,1.1,-.58]]] as number[][][])tube(g,a,b,.032,blue);
  const seat=new THREE.Mesh(new THREE.BoxGeometry(.25,.07,.38),dark);seat.position.set(0,.94,.18);g.add(seat);
  if(scooter){const body=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.65,4,10),blue);body.rotation.x=Math.PI/2;body.position.set(0,.5,.15);g.add(body);const shield=new THREE.Mesh(new THREE.SphereGeometry(.31,10,8),blue);shield.scale.set(1,1.6,.3);shield.position.set(0,.7,-.45);g.add(shield);const plate=new THREE.Mesh(new THREE.BoxGeometry(.18,.13,.025),paint('#f2c334'));plate.position.set(0,.5,.98);g.add(plate);}
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.4,4,10),paint(scooter?'#6a7382':'#d6a53c'));torso.position.set(0,1.27,.1);torso.rotation.x=-.25;g.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),skin);head.position.set(0,1.67,-.1);g.add(head);if(scooter){const helmet=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10,0,Math.PI*2,0,Math.PI*.65),paint('#edf0ee'));helmet.position.copy(head.position);g.add(helmet);}
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.4,4,10),paint(scooter?'#6a7382':'#d6a53c'));torso.position.set(0,1.27,.1);torso.rotation.x=-.25;g.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),skin);head.position.set(0,1.67,-.1);g.add(head,face(0,1.67,-.1));if(scooter){const helmet=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10,0,Math.PI*2,0,Math.PI*.65),paint('#edf0ee'));helmet.position.copy(head.position);g.add(helmet);}
  for(const s of [-1,1]){tube(g,[s*.14,1.4,-.01],[s*.23,1.1,-.58],.05,skin);tube(g,[s*.1,1,.18],[s*.16,.67,-.12],.075,paint('#34506c'));tube(g,[s*.16,.67,-.12],[s*.16,.34,.1],.06,paint('#34506c'));}
- mergeStatic(g);g.scale.z=scooter?.85:.8;return g;
+ mergeStatic(g);g.userData.groundOffset=.095;g.scale.z=scooter?.85:.8;return g;
 }
 export function animateRoadUser(g:THREE.Group,clock:number,speed:number,travelled?:number){
  const previous=g.userData.walkClock as number|undefined;
@@ -44,4 +52,10 @@ export function animateRoadUser(g:THREE.Group,clock:number,speed:number,travelle
   if(o.name.startsWith('walking-arm-'))o.rotation.x=-Math.sin(t*Math.PI*2)*.3*amplitude;
   if(o.name==='rolling-wheel')o.rotation.x=clock*speed/.34;
  });
+}
+
+export function roadUserHeight(s:WorldState,a:Actor):number {
+ const base=!s.mission||s.mission.id<3,bike=a.kind==='fietser'||a.kind==='brommer';
+ if(base&&Math.abs(a.z)>5&&a.x>4.1&&a.x<5.3)return bike?.21:.12;
+ return bike?.095:0;
 }

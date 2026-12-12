@@ -1,3 +1,4 @@
+import {roadEdges,roundaboutEdges,bicycleSymbol} from './road-markings';
 import * as THREE from 'three';
 import {COURSES,poseAt,lengths,trip,type Point,type CourseDefinition} from '../missions/advanced-course';
 import {yieldApproach} from './yield-approach';
@@ -10,11 +11,11 @@ export function buildAdvancedRoad(id:7|8):THREE.Group {const c=COURSES[id],group
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(800,1000),new THREE.MeshLambertMaterial({color:id===8?'#81975e':'#80a46e'}));ground.rotation.x=-Math.PI/2;ground.position.set(30,-.02,-150);group.add(ground);
  if(id===7){for(const r of c.rings){const ring=new THREE.Mesh(new THREE.RingGeometry(10.3,17.7,96),new THREE.MeshLambertMaterial({color:'#48515a',side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(r.x,.07,r.z);ring.name='roundabout-annulus';group.add(ring);
   const island=new THREE.Mesh(new THREE.CylinderGeometry(10.3,10.3,.25,64),new THREE.MeshLambertMaterial({color:'#6b9252'}));island.position.set(r.x,.12,r.z);island.name='roundabout-island';group.add(island);
-  for(let arm=0;arm<4;arm++){const h=arm*Math.PI/2,rotate=(x:number,z:number)=>({x:r.x+Math.cos(h)*x-Math.sin(h)*z,z:r.z+Math.sin(h)*x+Math.cos(h)*z}),path=[rotate(0,14),rotate(0,r.x===100&&arm===2?140:66)];group.add(ribbon(path,7.2,'#48515a',.05));const t=trip(r,h,1);yieldFixture(group,t.path,t.entry-8);}
-  for(const radius of [10.6,17.4]){const line=new THREE.Mesh(new THREE.RingGeometry(radius-.05,radius+.05,96),new THREE.MeshBasicMaterial({color:'#ece8da',side:THREE.DoubleSide}));line.rotation.x=-Math.PI/2;line.position.set(r.x,.1,r.z);group.add(line);}
+  for(let arm=0;arm<4;arm++){const h=arm*Math.PI/2,rotate=(x:number,z:number)=>({x:r.x+Math.cos(h)*x-Math.sin(h)*z,z:r.z+Math.sin(h)*x+Math.cos(h)*z}),path=[rotate(0,14),rotate(0,r.x===100&&arm===2?140:66)];group.add(ribbon(path,7.2,'#48515a',.05),roadEdges([rotate(0,18.1),path[1]],7.2));const t=trip(r,h,1);yieldFixture(group,t.path,t.entry-8);}
+  group.add(roundaboutEdges(r));
  }
- group.add(ribbon(c.path,6.8,'#48515a',.055,-1.55));for(const g of c.gates.filter(g=>g.kind==='crossing')){zebra(group,c.path,g.s);yieldFixture(group,c.path,g.s-3,false);const q=poseAt(c.path,g.s);for(const side of [-1,1]){const a={x:q.x+side*4.5,z:q.z},b={x:q.x+side*12,z:q.z};group.add(ribbon([a,b],1.8,'#b2b5af',.075));}const bikeZ=g.id==='m7-zebra-in'?-7:-75;const x=g.id==='m7-zebra-in'?0:100;group.add(ribbon([{x:x-8,z:bikeZ},{x:x+8,z:bikeZ}],1.4,'#a6574e',.082));}
- }else {group.add(ribbon(c.road,7.2,'#48515a',.055,-1.55));for(const off of [-5,1.9])group.add(ribbon(c.road,.1,'#ece8da',.08,off));for(let s=4;s<lengths(c.road).at(-1)!;s+=8){const a=poseAt(c.road,s),b=poseAt(c.road,s+3);group.add(ribbon([a,b],.1,'#ece8da',.085,-1.55));}
+ group.add(ribbon(c.path,6.8,'#48515a',.055,-1.55));for(const g of c.gates.filter(g=>g.kind==='crossing')){zebra(group,c.path,g.s);yieldFixture(group,c.path,g.s-3,false);const q=poseAt(c.path,g.s);for(const side of [-1,1]){const a={x:q.x+side*4.5,z:q.z},b={x:q.x+side*12,z:q.z};group.add(ribbon([a,b],1.8,'#b2b5af',.075));}const bikeZ=g.id==='m7-zebra-in'?-7:-75;const x=g.id==='m7-zebra-in'?0:100;const bikePath=[{x:x-8,z:bikeZ},{x:x+8,z:bikeZ}];group.add(ribbon(bikePath,1.4,'#a6574e',.082),roadEdges(bikePath,1.4,0,.112),bicycleSymbol(x-5.8,bikeZ,Math.PI/2,.7),bicycleSymbol(x+5.8,bikeZ,Math.PI/2,.7));}
+ }else {group.add(ribbon(c.road,7.2,'#48515a',.055,-1.55),roadEdges(c.road,7.2,-1.55));for(const off of [-5,1.9])group.add(ribbon(c.road,.1,'#ece8da',.08,off));for(let s=4;s<lengths(c.road).at(-1)!;s+=8){const a=poseAt(c.road,s),b=poseAt(c.road,s+3);group.add(ribbon([a,b],.1,'#ece8da',.085,-1.55));}
  }
  if(id===7)for(const g of c.gates.filter(g=>g.kind==='yield'||g.kind==='exit')){const p=poseAt(c.path,g.s+(g.kind==='yield'?-8:12));sign(group,p.x+4.2*Math.cos(p.heading),p.z+4.2*Math.sin(p.heading),p.heading,'30');}
  const first=poseAt(c.path,1);sign(group,first.x+4.2*Math.cos(first.heading),first.z+4.2*Math.sin(first.heading),first.heading,id===8?'60':'30');

@@ -1,5 +1,5 @@
 import {detailWorld} from '../world/detail';
-import {detailedBike,animateRoadUser} from '../world/road-users';
+import {detailedBike,animateRoadUser,roadUserHeight} from '../world/road-users';
 import {makePlayerCar} from './player-car';
 import {COURSES} from '../missions/advanced-course';
 import {configureCourseVisibility} from '../world/advanced';
@@ -60,7 +60,7 @@ export class DrivingView{
  const showLight=s.mission&&s.mission.id>=3?false:s.mission?Boolean(s.scenario&&SCENARIOS[s.scenario.id].signal):!s.scenario||SCENARIOS[s.scenario.id].signal;this.scene.traverse(o=>{if(o.name==='traffic-fixture')o.visible=showLight;if(o.name==='speed-sign')o.position.z=s.scenario?30:18;if(o.name.startsWith('cross-lamp-')&&o instanceof THREE.Mesh){const name=o.name.slice(11);(o.material as THREE.MeshBasicMaterial).color.set(name===s.scenario?.crossLight?(name==='rood'?'#fb2939':name==='oranje'?'#fcb02e':'#36e16b'):'#33383b');}});this.red.visible=showLight;this.yellow.visible=showLight;this.green.visible=showLight;
  const ball=s.scenario?.ball;this.ball.visible=!!ball;if(ball){this.ball.position.set(ball.x,.265,ball.z);this.ball.rotation.z=ball.distance/.18;}
  for(const mesh of this.actorPool.values())mesh.visible=false;
- s.actors.forEach((a,i)=>{const key=a.kind+':'+(a.id??i);let mesh=this.actorPool.get(key);if(!mesh){mesh=a.kind==='auto'?makeCar('#cf6143'):a.kind==='fietser'?makeBike():a.kind==='brommer'?detailedBike(true):makePedestrian();this.actorPool.set(key,mesh);this.scene.add(mesh);}mesh.visible=true;mesh.scale.setScalar(a.child ? .68 : 1);mesh.position.set(a.x,0,a.z);mesh.rotation.y=-a.heading;animateRoadUser(mesh,s.clock,a.speed,a.progress);if(a.child){const leg=mesh.getObjectByName('walking-leg-right');const kick=s.scenario?.ball?.triggeredAt;if(leg)leg.rotation.x=kick!=null&&s.clock-kick<.5?-Math.sin((s.clock-kick)*Math.PI*2)*.7:Math.sin(s.clock*2)*.05;}});
+ s.actors.forEach((a,i)=>{const key=a.kind+':'+(a.id??i);let mesh=this.actorPool.get(key);if(!mesh){mesh=a.kind==='auto'?makeCar('#cf6143'):a.kind==='fietser'?makeBike():a.kind==='brommer'?detailedBike(true):makePedestrian();this.actorPool.set(key,mesh);this.scene.add(mesh);}mesh.visible=true;mesh.scale.setScalar(a.child ? .68 : 1);mesh.position.set(a.x,roadUserHeight(s,a),a.z);mesh.rotation.y=-a.heading;animateRoadUser(mesh,s.clock,a.speed,a.progress);if(a.child){const leg=mesh.getObjectByName('walking-leg-right');const kick=s.scenario?.ball?.triggeredAt;if(leg)leg.rotation.x=kick!=null&&s.clock-kick<.5?-Math.sin((s.clock-kick)*Math.PI*2)*.7:Math.sin(s.clock*2)*.05;}});
  for(const [name,mesh] of [['rood',this.red],['oranje',this.yellow],['groen',this.green]] as const){(mesh.material as THREE.MeshBasicMaterial).color.set(name===s.light?(name==='rood'?'#fb2939':name==='oranje'?'#fcb02e':'#36e16b'):'#33383b');}
  const probe=import.meta.env.DEV?new URLSearchParams(location.search).get('mirrorProbe'):null;
  if(mirrorElements&&probe!=='off')for(const name of ['links','rechts','binnen'] as const){const stage=performance.now(),target=this.targets[name];this.renderer.setRenderTarget(target);this.renderer.render(this.scene,this.mirrors[name]);
