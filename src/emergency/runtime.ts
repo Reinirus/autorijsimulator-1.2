@@ -54,7 +54,8 @@ export function advanceResponseTrip(before:WorldState,s:WorldState,dt:number):Wo
  const goal=r.route.points[m.index],near=projection(r.path,v),gs=projection(r.path,goal).s,inside=Math.abs((v.x-goal.x)*Math.cos(r.start.heading)+(v.z-goal.z)*Math.sin(r.start.heading))<2.8;
  const at=inside&&(!goal.stop||Math.cos(v.heading-r.start.heading)>.97)&&(((m.id===9||m.id===10)&&goal.stop?finishBayPosition(v,goal).inside:Math.hypot(v.x-goal.x,v.z-goal.z)<goal.radius)||!goal.stop&&near.s>gs);m.dwell=at&&Math.abs(v.speed)<.08?m.dwell+dt:0;
  if(at&&(!goal.stop||m.dwell>.8&&r.events.every(e=>e.stage==='klaar'))){if(m.index<r.route.points.length-1){m.index++;m.dwell=0;}else{m.completed=true;m.finishClock=s.clock;r.phase='klaar';r.notice='Verlengde rit afgerond. Bekijk de hulpdienstobservaties in je rapport.';s.running=false;s.vehicle={...v,speed:0};s.cruise=undefined;}}
- if(goal.stop&&m.dwell>.8&&!r.events.every(e=>e.stage==='klaar'))r.notice='Eindvak bereikt, maar een hulpdienstsituatie is nog niet afgerond. Maak veilig rechts ruimte voor de wachtende hulpdienst.';
  if(Math.abs((v.x-r.start.x)*Math.cos(r.start.heading)+(v.z-r.start.z)*Math.sin(r.start.heading))>6||near.s>lengths(r.path).at(-1)!-5){s.vehicle={...before.vehicle,speed:0};s.cruise=undefined;r.notice='Je bent aan de rand van de verlengde route. Rijd voorzichtig terug of kies Opnieuw.';}
- return updateResponse(before,s,dt);
+ const result=updateResponse(before,s,dt);
+ if(goal.stop&&at&&!m.completed){const waiting=r.events.find(e=>e.stage!=='klaar'&&e.approach==='achter'&&!e.yielded),pending=r.events.find(e=>e.stage!=='klaar');r.notice=waiting?'Eindvak bereikt. De '+waiting.kind+' wacht achter je op ruimte. Maak stapvoets iets rechts ruimte binnen het gele vak en op het asfalt. Kies D om vooruit te corrigeren; blijf daarna recht en stil staan.':pending?'Eindvak bereikt. Wacht tot de '+pending.kind+' voorbij is en de hulpdienstsituatie is afgerond. Houd de auto recht en stil binnen het gele vak.':'Eindvak bereikt. Alle hulpdienstsituaties zijn afgerond. Houd de auto even recht en stil voor de afronding.';}
+ return result;
 }

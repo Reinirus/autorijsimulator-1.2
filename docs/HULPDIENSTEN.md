@@ -6,6 +6,8 @@ De verlenging bevat afhankelijk van de missie politie, ambulance of brandweer al
 
 Bij een hulpdienst achter je: verminder snelheid en maak veilig rechts ruimte binnen de rijbaan. Rijd niet het fietspad of het gras op. De achteropkomende hulpdienst wacht op ruimte en passeert links zodra rustig rechts ruimte maken is gemeten. Bij een tegenligger blijf je rustig rechts. De observaties beoordelen alleen gemeten positie en snelheid, geen onbewezen kijkgedrag of juridische schuld.
 
+**Eindvak bereikt, maar nog geen afronding?** Een hulpdienstsituatie kan nog openstaan. Bij een wachtende ambulance achter je maak je stapvoets iets rechts ruimte binnen het gele vak en op het asfalt. Kies D om vooruit te corrigeren. Laat de missie lopen en wacht recht en stil tot de ambulance voorbij is; daarna volgt de afronding automatisch. De melding benoemt nu eerst dat het eindvak bereikt is en welke hulpdienst nog wacht. De misleidende combinatie met opnieuw parkeren op “Afstand 0 m” vervalt.
+
 In missie 3 staat langs het verlengde woonwijkdeel een huis in brand. De brandweer nadert van achteren, rijdt na ruimte maken door naar het huis, parkeert op de toegang en blust. Vlammen, rook en bluswater zijn procedurele effecten. Houd de toegang vrij. De brand moet onder controle zijn voordat de verlengde rit kan worden afgerond.
 
 In de verlengde snelwegmissie volgt politie wanneer de simulator gedurende twee seconden een snelheid boven de limiet plus 1 km/u meet. Dit is een oefendrempel, geen wettelijke meetcorrectie. Het stopteken verwijst naar de bestaande afrit en parkeer-/controleplaats. Stop niet op de snelwegrijbaan. De controleplaats heeft een breder verhard vak; veilig stilstaan naast het kleine navigatiepunt wordt ook herkend. Na stoppen verschijnt de knop **Betaal fictieve oefenboete (€ 75)**. Dit is uitsluitend een lokale oefenhandeling: geen echte betaling, geen betaalgegevens en geen officieel boetebedrag. Daarna kun je met Start missie door naar het extra traject.
@@ -54,3 +56,5 @@ De lange brandweer- en politieproeven hebben eigen CI-jobs. De korte keuze-/sire
 ![Stilstand op de politiecontroleplaats, politie zichtbaar in de spiegels](qa/hulpdiensten/politiecontrole-geparkeerd.png)
 
 ![Na fictief betalen verder gereden naar het nieuwe eindvak](qa/hulpdiensten/politie-na-betalen-eindvak.png)
+
+Hercontrole van wachten bij het eindvak: alle 15 gerichte hulpdienstenmodeltests, lint en build slagen. De twee nieuwe gevallen controleren expliciet wachten zonder ruimte en automatisch afronden na passeren bij een veilig rechts geparkeerde auto.
