@@ -33,7 +33,7 @@ export const ROUTES:Record<number,MissionRoute>={
 };
 for(const id of [7,8] as const)ROUTES[id]={id,encounters:[],points:COURSES[id].path};
 for(const id of [9,10] as const)ROUTES[id]={id,encounters:[],points:JOURNEYS[id].path};
-export function activeRoute(s:WorldState):MissionRoute{return s.course?.serviceRoute?{...ROUTES[9],points:SERVICE_TRIP.path}:ROUTES[s.mission!.id];}
+export function activeRoute(s:WorldState):MissionRoute{if(s.response&&s.response.phase!=='basis')return s.response.route;return s.course?.serviceRoute?{...ROUTES[9],points:SERVICE_TRIP.path}:ROUTES[s.mission!.id];}
 export function encounterCount(id:number,service=false):number{if(service)return SERVICE_TRIP.gates.length;return id===9||id===10?JOURNEYS[id].gates.length:id===7||id===8?COURSES[id].zones.length:ROUTES[id].encounters.length;}
 export function encounterInstruction(e:Encounter):string {return definitionFor(e).instruction;}
 function streetRoute(id:number,encounters:Encounter[]):MissionRoute{const route={id,encounters,points:[...encounters.flatMap((e,i)=>[p(1.55,e.z+17,`Nader verkeersmoment ${i+1}. ${encounterInstruction(e)}`,false,0),p(1.55,e.z-15,'Rijd rechtdoor zodra je veilig kunt passeren.',false,0)]),p(1.55,encounters.at(-1)!.z-32,'Rem en stop volledig in het gemarkeerde eindvak.',true,0)]};if(id===3){route.points.splice(2,0,p(1.55,-20,'Nader G5: rem vóór het woonerf af tot maximaal 15 km/u.'),p(1.55,-30,'G5 woonerf: maximaal 15 km/u. Houd ruimte voor voetgangers.'));const exit=route.points.findIndex(p=>p.z< -110);route.points.splice(exit,0,p(1.55,-112,'Je rijdt nog op het erf: maximaal 15 km/u tot bord G6.'),p(1.55,-120,'G6: einde erf. Hierna geldt weer de beborde 30 km/u.'));}return route;}

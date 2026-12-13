@@ -4,6 +4,8 @@
 
 ## Nieuwe oefeningen en zichtbaarheid
 
+[Langere ritten met hulpdiensten](docs/HULPDIENSTEN.md): kies een missie en vink **Verlengde rit met hulpdiensten (+400 m)** aan. Eerst de bestaande oefening, daarna extra situaties met politie, ambulance of brandweer. Woonwijk krijgt een woningbrand; Snelweg een fictieve politiecontrole na te hard rijden.
+
 [Herstel van de woonwijkweg en eindstop](docs/WOONWIJK-WEGHERSTEL.md).
 
 [Woonwijk met G5/G6 en een aparte kruispuntenroute](docs/WOONWIJK-EN-KRUISPUNTEN.md): maximaal 15 km/u binnen het erf; Kruispunten heeft een eigen L-route.

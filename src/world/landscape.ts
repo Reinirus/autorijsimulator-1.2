@@ -1,3 +1,4 @@
+import {projection,type Point} from '../missions/advanced-course';
 import {sidewalkWalk} from '../environment/housing';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -27,9 +28,9 @@ function animal(kind:Plot['animal'],index:number):THREE.Group {
  for(const side of [-1,1])for(const end of [-1,1]){const limb=new THREE.Group();limb.name='animal-leg';limb.userData.phase=side===end?0:Math.PI;limb.position.set(side*(dog?.16:goat?.2:.3),leg+.03,end*length*.33);box(limb,0,-leg/2,0,dog?.09:.13,leg,.13,color);box(limb,0,-leg+.02,-.015,dog?.11:.16,dog?.06:.1,dog?.14:.19,dog?'#6f4a2d':'#3e3933');merge(limb);g.add(limb);}return g;
 }
 function fence(g:THREE.Object3D,a:{x:number;z:number},b:{x:number;z:number}){const length=Math.hypot(b.x-a.x,b.z-a.z),h=Math.atan2(b.x-a.x,-(b.z-a.z)),segment=new THREE.Group();segment.position.set(a.x,0,a.z);segment.rotation.y=-h;for(let i=0;i<=Math.ceil(length/2);i++)box(segment,0,.75,-length*i/Math.ceil(length/2),.12,1.5,.12,'#92704d');for(const y of [.48,.93,1.32])box(segment,0,y,-length/2,.08,.09,length,'#b08c60');g.add(segment);}
-export function buildLandscape(id=1,service=false,parking=false):THREE.Group {
+export function buildLandscape(id=1,service=false,parking=false,clearPath?:Point[]):THREE.Group {
  // Materials are owned by this landscape; disposal must not invalidate another view.
- materialCache.clear();const base=landscapeLayout(id,service),blocked=parking?base.plots.filter(p=>p.x+p.w/2> -10&&p.x-p.w/2<16&&p.z+p.d/2> -28&&p.z-p.d/2<38):[],layout=parking?{...base,plots:base.plots.filter(p=>!blocked.includes(p)),gardens:[],furniture:base.furniture.filter(p=>p.x< -10||p.x>16||p.z< -28||p.z>38),fences:base.fences.filter(f=>!blocked.some(p=>[f.a,f.b].every(q=>{const v=plotLocal(p,q);return Math.abs(v.x)<=p.w/2+.01&&Math.abs(v.z)<=p.d/2+.01;})))}:base,root=new THREE.Group(),fixed=new THREE.Group();root.name='landscape';root.userData.layout=layout;root.add(fixed);
+ materialCache.clear();const original=landscapeLayout(id,service),cleared=clearPath?original.plots.filter(p=>projection(clearPath,p).distance<Math.hypot(p.w,p.d)/2+7):[],base=clearPath?{...original,plots:original.plots.filter(p=>!cleared.includes(p)),furniture:original.furniture.filter(p=>projection(clearPath,p).distance>7),fences:original.fences.filter(f=>!cleared.some(p=>[f.a,f.b].every(q=>{const v=plotLocal(p,q);return Math.abs(v.x)<=p.w/2+.01&&Math.abs(v.z)<=p.d/2+.01;}))&&[f.a,f.b,{x:(f.a.x+f.b.x)/2,z:(f.a.z+f.b.z)/2}].every(q=>projection(clearPath,q).distance>7))}:original,blocked=parking?base.plots.filter(p=>p.x+p.w/2> -10&&p.x-p.w/2<16&&p.z+p.d/2> -28&&p.z-p.d/2<38):[],layout=parking?{...base,plots:base.plots.filter(p=>!blocked.includes(p)),gardens:[],furniture:base.furniture.filter(p=>p.x< -10||p.x>16||p.z< -28||p.z>38),fences:base.fences.filter(f=>!blocked.some(p=>[f.a,f.b].every(q=>{const v=plotLocal(p,q);return Math.abs(v.x)<=p.w/2+.01&&Math.abs(v.z)<=p.d/2+.01;})))}:base,root=new THREE.Group(),fixed=new THREE.Group();root.name='landscape';root.userData.layout=layout;root.add(fixed);
  for(const garden of layout.gardens){const g=new THREE.Group(),h=garden.home;g.position.set(h.x,0,h.z);g.rotation.y=h.heading;fixed.add(g);
   // The door is at local x=1.45. Leave a broad paved approach clear of planting.
   box(g,1.45,.035,-4.8,1.35,.055,3.2,'#b4afa1');

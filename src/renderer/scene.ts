@@ -1,3 +1,4 @@
+import {ResponseView} from '../emergency/view';
 import {buildStreetLamps} from '../world/night-fixtures';
 import {buildParkingRoad} from '../world/parking';
 import {Atmosphere} from '../world/atmosphere';
@@ -19,6 +20,7 @@ import {DEFAULT_CALIBRATION,panels,type Calibration,type Side} from '../displays
 import {configureCamera} from '../displays/cameras';
 import type {WorldState} from '../core/state';
 export class DrivingView{
+ private responseView:ResponseView|null=null;private responseKey='';
  private atmosphere=new Atmosphere();
  private lastFrameKey='';
  readonly profile={frames:0,mirrorRenderMs:0,readbackMs:0,copyMs:0,paintMs:0};
@@ -52,7 +54,7 @@ export class DrivingView{
  render(s:WorldState,mirrorElements:Record<'links'|'rechts'|'binnen',HTMLCanvasElement>|null,options:{mode?:'single'|'span';side?:Side;calibration?:Calibration;exterior?:boolean}={}):void {
  const {vehicle:v}=s;const config=options.calibration??DEFAULT_CALIBRATION;
  // Keep the last real image when nothing changed: pause/dialogs must not keep the GPU busy.
- const frameKey=JSON.stringify([s.parking?.kind,s.environment,s.clock,s.vehicle,s.gear,s.indicator,s.input.brake,s.light,s.scenario?.id,s.mission?.id,s.course?.serviceRoute,s.course?.seed,options,this.renderer.domElement.clientWidth,this.renderer.domElement.clientHeight]);if(frameKey===this.lastFrameKey)return;this.lastFrameKey=frameKey;
+ const frameKey=JSON.stringify([s.response?.phase,s.response?.ticket,s.response?.units,s.parking?.kind,s.environment,s.clock,s.vehicle,s.gear,s.indicator,s.input.brake,s.light,s.scenario?.id,s.mission?.id,s.course?.serviceRoute,s.course?.seed,options,this.renderer.domElement.clientWidth,this.renderer.domElement.clientHeight]);if(frameKey===this.lastFrameKey)return;this.lastFrameKey=frameKey;
  this.playerCar.position.set(v.x,0,v.z);
  this.playerCar.rotation.y=-v.heading;
  this.reverseMaterial.color.set(s.gear==='R'?'#ffffff':'#696e73');
@@ -63,8 +65,9 @@ export class DrivingView{
  this.renderer.setPixelRatio(Math.min(devicePixelRatio,config.pixelRatio));
  this.camera.position.set(v.x+.35*Math.sin(v.heading),1.55,v.z-.35*Math.cos(v.heading));this.camera.rotation.order='YXZ';this.camera.rotation.set(-.03,-v.heading,0);
  updateMirrorCameras(this.mirrors,v);
- const id=s.parking?'parking-'+s.parking.kind:s.mission?'mission-'+s.mission.id+(s.course?.serviceRoute?'-service':''):s.scenario?.id??'';if(id!==this.scenarioId){if(this.scenarioRoad)disposeGroup(this.scenarioRoad);this.scenarioRoad=s.parking?buildParkingRoad(s.parking.kind):s.mission?buildMissionRoad(s.mission.id,Boolean(s.course?.serviceRoute)):id?buildScenarioRoad(s.scenario!.id):null;if(this.scenarioRoad){detailWorld(this.scenarioRoad);this.scene.add(this.scenarioRoad);}if(this.landscape)disposeGroup(this.landscape);this.landscape=buildLandscape(s.mission?.id??1,Boolean(s.course?.serviceRoute),Boolean(s.parking));this.landscape.add(buildStreetLamps(s.mission?.id??1,Boolean(s.course?.serviceRoute),Boolean(s.parking)));this.scene.add(this.landscape);this.scenarioId=id;}
+ const id=s.parking?'parking-'+s.parking.kind:s.mission?'mission-'+s.mission.id+(s.course?.serviceRoute?'-service':'')+(s.response?'-response':''):s.scenario?.id??'';if(id!==this.scenarioId){if(this.scenarioRoad)disposeGroup(this.scenarioRoad);this.scenarioRoad=s.parking?buildParkingRoad(s.parking.kind):s.mission?buildMissionRoad(s.mission.id,Boolean(s.course?.serviceRoute)):id?buildScenarioRoad(s.scenario!.id):null;if(this.scenarioRoad){detailWorld(this.scenarioRoad);this.scene.add(this.scenarioRoad);}if(this.landscape)disposeGroup(this.landscape);this.landscape=buildLandscape(s.mission?.id??1,Boolean(s.course?.serviceRoute),Boolean(s.parking),s.response?.path);this.landscape.add(buildStreetLamps(s.mission?.id??1,Boolean(s.course?.serviceRoute),Boolean(s.parking)));this.scene.add(this.landscape);this.scenarioId=id;}
  if(!this.landscape){this.landscape=buildLandscape(s.mission?.id??1);this.landscape.add(buildStreetLamps(s.mission?.id??1));this.scene.add(this.landscape);}animateLandscape(this.landscape,s.clock);
+ const responseKey=s.response?s.mission!.id+':'+s.response.start.x+':'+s.response.start.z:'';if(responseKey!==this.responseKey){if(this.responseView)disposeGroup(this.responseView.group);this.responseView=s.response?new ResponseView(s.response):null;if(this.responseView)this.scene.add(this.responseView.group);this.responseKey=responseKey;}if(this.responseView&&s.response)this.responseView.update(s);this.scene.traverse(o=>{if(o.name==='residential-road-end')o.visible=!s.response;});
  this.atmosphere.update(this.scene,s);
  updateSignalHeads(this.scene,s.clock);this.scene.traverse(o=>{if(o.name==='learning-guide')o.visible=s.course?.mode!=='examen';});
  const showLight=!s.parking&&(s.mission&&s.mission.id>=3?false:s.mission?Boolean(s.scenario&&SCENARIOS[s.scenario.id].signal):!s.scenario||SCENARIOS[s.scenario.id].signal);this.scene.traverse(o=>{if(o.name==='traffic-fixture')o.visible=showLight;if(o.name==='speed-sign')o.position.z=s.scenario?30:18;if(o.name.startsWith('cross-lamp-')&&o instanceof THREE.Mesh){const name=o.name.slice(11);(o.material as THREE.MeshBasicMaterial).color.set(name===s.scenario?.crossLight?(name==='rood'?'#fb2939':name==='oranje'?'#fcb02e':'#36e16b'):'#33383b');}});this.red.visible=showLight;this.yellow.visible=showLight;this.green.visible=showLight;

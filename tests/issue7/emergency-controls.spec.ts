@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+import {openCurrentPreview} from '../helpers/current-preview';
+test('Hulpdiensten: keuzeroute, sireneknop en terug naar de basisrit',async({page})=>{
+ test.setTimeout(90000);await openCurrentPreview(page);for(const id of ['3','9']){await page.selectOption('#missionSelect',id);await page.check('#responseRoute');await expect(page.locator('#responseNotice')).toContainText('400');await expect(page.locator('#payTicket')).toBeHidden();await page.click('#start');await expect(page.locator('#sirenToggle')).toHaveAttribute('data-audio-state','running');await page.click('#sirenToggle');await expect(page.locator('#sirenToggle')).toHaveAttribute('aria-pressed','false');await page.click('#sirenToggle');await expect(page.locator('#sirenToggle')).toHaveAttribute('aria-pressed','true');await page.click('#stop');await page.uncheck('#responseRoute');await expect(page.locator('.response-controls')).toBeHidden();await expect(page.locator('.screen')).not.toHaveAttribute('data-response',/.+/);}
+});
