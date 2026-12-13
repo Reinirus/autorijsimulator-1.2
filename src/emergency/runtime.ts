@@ -1,3 +1,4 @@
+import {finishBayPosition} from '../missions/finish-bay';
 import type {WorldState,Actor} from '../core/state';
 import type {MissionRoute,RoutePoint} from '../missions/route';
 import {lengths,line,poseAt,projection,type Point} from '../missions/advanced-course';
@@ -51,7 +52,7 @@ export function updateResponse(before:WorldState,s:WorldState,dt:number):WorldSt
 export function advanceResponseTrip(before:WorldState,s:WorldState,dt:number):WorldState{
  const r=s.response!,m=s.mission!,v=s.vehicle;if(s.course){s.course.limit=30;s.course.stopReason='Verlengde hulpdienstenrit';s.course.bend=undefined;}m.distance+=Math.hypot(v.x-before.vehicle.x,v.z-before.vehicle.z);m.maxKmh=Math.max(m.maxKmh,Math.abs(v.speed)*3.6);if(s.input.brake&&Math.abs(before.vehicle.speed)>.1)m.braked=true;
  const goal=r.route.points[m.index],near=projection(r.path,v),gs=projection(r.path,goal).s,inside=Math.abs((v.x-goal.x)*Math.cos(r.start.heading)+(v.z-goal.z)*Math.sin(r.start.heading))<2.8;
- const at=inside&&(!goal.stop||Math.cos(v.heading-r.start.heading)>.97)&&(Math.hypot(v.x-goal.x,v.z-goal.z)<goal.radius||!goal.stop&&near.s>gs);m.dwell=at&&Math.abs(v.speed)<.08?m.dwell+dt:0;
+ const at=inside&&(!goal.stop||Math.cos(v.heading-r.start.heading)>.97)&&(((m.id===9||m.id===10)&&goal.stop?finishBayPosition(v,goal).inside:Math.hypot(v.x-goal.x,v.z-goal.z)<goal.radius)||!goal.stop&&near.s>gs);m.dwell=at&&Math.abs(v.speed)<.08?m.dwell+dt:0;
  if(at&&(!goal.stop||m.dwell>.8&&r.events.every(e=>e.stage==='klaar'))){if(m.index<r.route.points.length-1){m.index++;m.dwell=0;}else{m.completed=true;m.finishClock=s.clock;r.phase='klaar';r.notice='Verlengde rit afgerond. Bekijk de hulpdienstobservaties in je rapport.';s.running=false;s.vehicle={...v,speed:0};s.cruise=undefined;}}
  if(goal.stop&&m.dwell>.8&&!r.events.every(e=>e.stage==='klaar'))r.notice='Eindvak bereikt, maar een hulpdienstsituatie is nog niet afgerond. Maak veilig rechts ruimte voor de wachtende hulpdienst.';
  if(Math.abs((v.x-r.start.x)*Math.cos(r.start.heading)+(v.z-r.start.z)*Math.sin(r.start.heading))>6||near.s>lengths(r.path).at(-1)!-5){s.vehicle={...before.vehicle,speed:0};s.cruise=undefined;r.notice='Je bent aan de rand van de verlengde route. Rijd voorzichtig terug of kies Opnieuw.';}

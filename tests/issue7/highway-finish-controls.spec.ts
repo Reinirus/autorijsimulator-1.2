@@ -1,0 +1,5 @@
+import {test,expect} from '@playwright/test';
+import {openCurrentPreview} from '../helpers/current-preview';
+test('Snelweg eindvak: R toont de knop Vooruit D en laat echt weer vooruit rijden',async({page})=>{
+ await openCurrentPreview(page);await page.selectOption('#missionSelect','9');await page.click('#start');await page.click('#reverseGear');await expect(page.locator('#driveGear')).toHaveText('R');await expect(page.locator('#reverseGear')).toHaveText('Vooruit (D) · druk R');await page.click('#reverseGear');await expect(page.locator('#driveGear')).toHaveText('D');await expect(page.locator('#reverseGear')).toHaveText('Achteruit (R)');await page.keyboard.down('w');await expect.poll(async()=>JSON.parse((await page.locator('.screen').getAttribute('data-vehicle'))!).speed).toBeGreaterThan(.2);await page.keyboard.up('w');await page.keyboard.down('s');await expect(page.locator('#speed')).toHaveText('0');await page.keyboard.up('s');await expect(page.locator('#driveGear')).toHaveText('D');await page.click('#stop');
+});

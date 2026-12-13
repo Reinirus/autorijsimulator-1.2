@@ -1,3 +1,4 @@
+import {finishBayPosition} from './finish-bay';
 import {advanceResidentialProgress} from './residential-progress';
 import {roadSpeedLimit} from './urban';
 import {advanceRuralProgress} from './rural-route';
@@ -72,7 +73,8 @@ export function advanceRoute(before:WorldState,next:WorldState,dt:number):WorldS
  const streetCorridor=m.id>=3&&m.id<=6&&Math.abs(side)<2.5&&[-.8,.8].every(x=>[-1.58,1.58].every(z=>onStreet(route,v.x+x*Math.cos(v.heading)+z*Math.sin(v.heading),v.z+x*Math.sin(v.heading)-z*Math.cos(v.heading))));
  const insideCorridor=Math.abs(side)<goal.radius||streetCorridor||(m.id===7&&Math.abs(side)<2.5&&COURSES[7].rings.some(r=>Math.abs(Math.hypot(goal.x-r.x,goal.z-r.z)-14)<.1&&following&&Math.abs(Math.hypot(following.x-r.x,following.z-r.z)-14)<.1)&&[-.8,.8].every(x=>[-1.58,1.58].every(z=>courseOnRoad(COURSES[7],{x:v.x+x*Math.cos(v.heading)+z*Math.sin(v.heading),z:v.z+x*Math.sin(v.heading)-z*Math.cos(v.heading)}))));
  const passed=m.id>=3&&!goal.stop&&!goal.reverse&&along>0&&along<length+goal.radius&&insideCorridor&&forward>.8;
- const at=(Math.hypot(v.x-goal.x,v.z-goal.z)<goal.radius||passed)&&aligned&&(!goal.reverse||(m.reversed>=2&&parkedInside(v)));
+ const finalBay=(m.id===9||m.id===10)&&goal.stop&&m.index===route.points.length-1;
+ const at=(finalBay?finishBayPosition(v,goal).inside:Math.hypot(v.x-goal.x,v.z-goal.z)<goal.radius||passed)&&aligned&&(!goal.reverse||(m.reversed>=2&&parkedInside(v)));
  m.dwell=at&&speed<.12?m.dwell+dt:0;
  const fuelReady=!next.course?.serviceRoute||m.index!==SERVICE.pumpIndex||next.course.fuel?.phase==='filled';
  if((!(m.id===7||m.id===8)||m.index===old.index)&&fuelReady&&at&&(!goal.stop||m.dwell>=.6)&&(!goal.stop||m.braked||m.id===3||m.id===7||m.id===8||m.id===9||m.id===10||next.course?.serviceRoute)&&(!goal.stop||m.id!==1||(m.steered&&m.maxKmh>=1.8))&&(m.index<route.points.length-1||m.encounterIndex===encounterCount(m.id,Boolean(next.course?.serviceRoute)))){
