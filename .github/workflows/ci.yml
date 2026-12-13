@@ -65,7 +65,7 @@ jobs:
           BASE_PATH: /
       - run: npx playwright install --with-deps chromium
       - run: >-
-          npm run test:issue7 -- --grep-invert "Hulpdiensten: volledige native|Politie: native snelwegrit"
+          npm run test:issue7 -- --grep-invert "Hulpdiensten: volledige native|Politie: native snelwegrit|Zelfstandige rit: volledige native"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -150,7 +150,7 @@ jobs:
           retention-days: 7
 
   hulpdiensten-native:
-    name: Hulpdiensten (${{ matrix.scenario }})
+    name: ${{ matrix.label }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -158,9 +158,14 @@ jobs:
       matrix:
         include:
           - scenario: brandweer
+            label: Hulpdiensten (brandweer)
             spec: emergency-drive
           - scenario: politie
+            label: Hulpdiensten (politie)
             spec: police-stop
+          - scenario: zelfstandige-rit
+            label: Zelfstandige oefenrit
+            spec: independent-drive
     steps:
       - uses: actions/checkout@v4
         with:

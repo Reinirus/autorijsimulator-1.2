@@ -9,7 +9,7 @@ function onHighwayPoint(s:WorldState,p:Point):boolean{const q=localPoint(s,p);re
 export function onJourneyRoad(s:WorldState):boolean {
  if(s.course?.serviceRoute)return serviceOnRoad(s.vehicle);
  if(s.mission?.id!==9&&s.mission?.id!==10)return false;
- const c=journeyFor(s),part=c.parts.find(p=>p.kind==='snelweg'&&s.course!.routeS>=p.start-5);
+ const c=journeyFor(s),part=c.parts.find(p=>p.kind==='snelweg');
  if(!part)return false;
  return onHighwayPoint(s,s.vehicle);
 }

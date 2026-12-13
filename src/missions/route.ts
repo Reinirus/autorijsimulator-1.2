@@ -1,3 +1,4 @@
+import {advanceCombinationProgress} from './combination-road';
 import {finishBayPosition} from './finish-bay';
 import {advanceResidentialProgress} from './residential-progress';
 import {roadSpeedLimit} from './urban';
@@ -50,6 +51,7 @@ export function advanceRoute(before:WorldState,next:WorldState,dt:number):WorldS
  const old=before.mission!,m:RouteRuntime={...old,events:[...old.events],encounters:old.encounters.map(e=>({...e}))};next={...next,mission:m};const route=activeRoute(next);
  if(m.completed)return {...next,running:false,vehicle:{...next.vehicle,speed:0}};
  if(m.id===7)advanceRoundaboutProgress(next);else if(m.id===8)advanceRuralProgress(next);
+ advanceCombinationProgress(next);
  if(next.course?.serviceRoute)advanceServiceProgress(next);else if(m.id===9||m.id===10)advanceHighwayProgress(next);
  if(m.id===9||m.id===10)next=advanceJourney(before,next,dt);
  else if(m.id===7||m.id===8)next=advanceAdvanced(before,next,dt);
