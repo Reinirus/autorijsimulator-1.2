@@ -1,5 +1,7 @@
 # Verlengde ritten met hulpdiensten
 
+De extra woonstraten hebben nu ook [tuinen, weides, dieren, bankjes en bloemen](VERLENGDE-OMGEVING.md).
+
 Kies een missie en vink **Verlengde rit met hulpdiensten (+400 m)** aan. Alle tien missies hebben deze keuze. De bestaande basisrit blijft verplicht; de oorspronkelijke eindstop is een tussenstop voor de extra route. Zonder het vinkje blijft de bestaande korte versie beschikbaar. De snelwegvariant met tankstop kan ook worden verlengd. De hulpdienstenvariant gebruikt leerstand.
 
 De verlenging bevat afhankelijk van de missie politie, ambulance of brandweer als achteropkomend of tegemoetkomend voertuig, met blauw zwaailicht en een gesynthetiseerde tweetonige sirene. Geluid wordt na Start missie beschikbaar; met **Sirene aan/uit** kun je het dempen. Het geluid is geen audiobestand van een externe partij. Spiegels en zijvensters gebruiken dezelfde voertuigwereld.
