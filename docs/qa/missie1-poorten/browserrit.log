@@ -1,0 +1,19 @@
+
+> nederlandse-autorijsimulator@0.1.0 test:issue7
+> playwright test --config playwright.issue7.config.ts tests/issue7/mission1-gates.spec.ts
+
+[WebServer] (node:17545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:17562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/issue7/mission1-gates.spec.ts:3:21 › Missie 1 poorten: volledige avondrit, bewaren, export en herstart (1.6m)
+
+  1 passed (1.6m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

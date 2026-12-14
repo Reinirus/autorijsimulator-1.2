@@ -29,6 +29,7 @@ export class DrivingView{
  private mirrorBuffers:Partial<Record<'links'|'rechts'|'binnen',{pixels:Uint8Array;image:ImageData}>>={};
  private mirrors=makeMirrors();private targets:Record<'links'|'rechts'|'binnen',THREE.WebGLRenderTarget>;
  private actorPool=new Map<string,THREE.Group>();private scenarioRoad:THREE.Group|null=null;private scenarioId='';private red!:THREE.Mesh;private yellow!:THREE.Mesh;private green!:THREE.Mesh;
+ private continuousGround!:THREE.Mesh;
  private baseWorld=new THREE.Group();private landscape:THREE.Group|null=null;
  private playerCar:THREE.Group;
  private ball=new THREE.Group();
@@ -39,8 +40,9 @@ export class DrivingView{
  this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  this.scene=new THREE.Scene();buildWorld(this.scene);detailWorld(this.scene);for(const object of [...this.scene.children])this.baseWorld.add(object);this.scene.add(this.baseWorld);
- // A continuous ground plane remains below every finite mission world.
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(20000,20000),new THREE.MeshLambertMaterial({color:'#80a46e'}));ground.name='continuous-ground';ground.rotation.x=-Math.PI/2;ground.position.y=-.2;this.scene.add(ground);
+ // Keep the ground near the camera: a 20-km triangle can occlude roads through depth precision loss.
+ // A 600-m tile follows the car and extends beyond the 180-m camera range.
+ const ground=this.continuousGround=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshLambertMaterial({color:'#80a46e'}));ground.name='continuous-ground';ground.rotation.x=-Math.PI/2;ground.position.y=-.2;this.scene.add(ground);
  this.scene.add(this.atmosphere.group);
  this.camera=new THREE.PerspectiveCamera(72,1,.08,180);
  this.playerCar=makePlayerCar(this.reverseMaterial,this.brakeMaterial);
@@ -52,7 +54,7 @@ export class DrivingView{
 
  }
  render(s:WorldState,mirrorElements:Record<'links'|'rechts'|'binnen',HTMLCanvasElement>|null,options:{mode?:'single'|'span';side?:Side;calibration?:Calibration;exterior?:boolean}={}):void {
- const {vehicle:v}=s;const config=options.calibration??DEFAULT_CALIBRATION;
+ const {vehicle:v}=s;this.continuousGround.position.set(v.x,-.2,v.z);const config=options.calibration??DEFAULT_CALIBRATION;
  // Keep the last real image when nothing changed: pause/dialogs must not keep the GPU busy.
  const frameKey=JSON.stringify([s.response?.phase,s.response?.ticket,s.response?.units,s.parking?.kind,s.environment,s.clock,s.vehicle,s.gear,s.indicator,s.input.brake,s.light,s.scenario?.id,s.mission?.id,s.course?.serviceRoute,s.course?.seed,options,this.renderer.domElement.clientWidth,this.renderer.domElement.clientHeight]);if(frameKey===this.lastFrameKey)return;this.lastFrameKey=frameKey;
  this.playerCar.position.set(v.x,0,v.z);

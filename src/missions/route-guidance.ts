@@ -10,6 +10,12 @@ export type RouteGuidance={kind:'route'|'lost'|'finish'|'complete';text:string};
 export function routeGuidance(s:WorldState):RouteGuidance|null{
  const m=s.mission;if(!m)return null;
  if(m.completed)return {kind:'complete',text:'✓ Route afgerond. Je bent klaar. Bekijk je rapport en verbeterpunten.'};
+ if(m.id===1&&!s.response){const g=ROUTES[1].points[m.index],distance=Math.hypot(s.vehicle.x-g.x,s.vehicle.z-g.z),prefix=`Stap ${m.index+1} van 3 · ${m.index} voltooid. `;
+  if(s.gear==='R')return {kind:'finish',text:prefix+'Je staat in achteruit (R). Stop en kies Vooruit (D) onder het rijbeeld.'};
+  if(s.vehicle.z>40||s.vehicle.z<ROUTES[1].points.at(-1)!.z-10||Math.abs(s.vehicle.x)>8)return {kind:'lost',text:prefix+'Je bent buiten het korte oefentraject. Klik Opnieuw; de eerste poort staat 9 meter voor de start.'};
+  if(!g.stop&&s.vehicle.z<g.z-1)return {kind:'lost',text:prefix+'Je bent poort '+(m.index+1)+' voorbijgereden zonder erdoor te rijden. Klik Opnieuw en rijd tussen de blauwe palen.'};
+  return {kind:g.stop?'finish':'route',text:prefix+g.instruction+(g.stop?' Blijf na het remmen even stilstaan.':' Je hoeft bij de poort niet te stoppen.')+' Afstand '+distance.toFixed(0)+' m.'};
+ }
  if(s.response&&s.response.phase!=='basis'){const g=s.response.route.points[m.index],distance=Math.hypot(s.vehicle.x-g.x,s.vehicle.z-g.z),inBay=g.stop&&((m.id===9||m.id===10)?finishBayPosition(s.vehicle,g).inside:distance<g.radius);return {kind:s.response.phase==='boete'||inBay?'finish':'route',text:s.response.notice+(inBay?'':' '+g.instruction+' Afstand '+distance.toFixed(0)+' m.')};}
  if(s.response?.ticket==='volgen')return {kind:'finish',text:s.response.notice+' '+activeRoute(s).points[m.index].instruction+' Afstand '+Math.hypot(s.vehicle.x-activeRoute(s).points[m.index].x,s.vehicle.z-activeRoute(s).points[m.index].z).toFixed(0)+' m.'};
  if(s.response?.phase==='basis'&&m.index===activeRoute(s).points.length-1)return {kind:'finish',text:'Tussenstop: '+activeRoute(s).points[m.index].instruction+' Daarna volgen 400 meter met hulpdiensten.'};
