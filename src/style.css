@@ -45,3 +45,12 @@ body{padding-bottom:72px}.build-version{position:fixed;bottom:0;left:0;right:0;z
 .lighting-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:1rem 0}.lighting-controls select{width:auto}.lighting-controls span{padding:.4rem}.lighting-hud{position:absolute;right:1rem;bottom:4.7rem;z-index:5;background:#162534e8;border-radius:.4rem;color:#ffe4a0;padding:.4rem .7rem;pointer-events:none}.lighting-hud:empty{display:none}
 
 .response-controls{margin:12px 0;padding:14px;border:1px solid #50768b;border-radius:10px;background:#153447}.response-controls[hidden]{display:none}#responseRoute{width:1.15em;height:1.15em;margin-right:.5em}
+
+/* Indicator lamps share the real indicator selection; the dashboard stays outside the road canvas. */
+.dashboard{position:relative;bottom:auto;display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:8px;min-height:50px;padding:8px 10px;border-top:1px solid #405669;z-index:20}
+.dashboard-readouts{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:6px 12px;min-width:0}
+.dashboard-readouts>span{white-space:nowrap}
+.dashboard-indicator{display:grid;place-items:center;width:34px;height:32px;color:#788899;background:#141f2b;border:1px solid #405266;border-radius:6px}
+.dashboard-indicator svg{display:block;width:28px;height:28px;fill:currentColor}
+.dashboard-indicator.is-active{color:#48f58a;animation:dashboard-indicator-blink .8s step-end infinite}
+@keyframes dashboard-indicator-blink{0%,49.999%{color:#48f58a;filter:drop-shadow(0 0 2px #48f58a66)}50%,100%{color:#788899;filter:none}}

@@ -65,11 +65,34 @@ jobs:
           BASE_PATH: /
       - run: npx playwright install --with-deps chromium
       - run: >-
-          npm run test:issue7 -- --grep-invert "Hulpdiensten: volledige native|Politie: native snelwegrit|Zelfstandige rit: volledige native"
+          npm run test:issue7 -- --grep-invert "Hulpdiensten: volledige native|Politie: native snelwegrit|Zelfstandige rit: volledige native|Dashboardknipperlichten"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: issue7-browserbewijs
+          path: test-results-issue7/
+          retention-days: 7
+  dashboard-knipperlichten:
+    name: Dashboardknipperlichten (alle tien missies)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          BASE_PATH: /
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:issue7 -- tests/issue7/dashboard-indicators.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dashboard-knipperlichten
           path: test-results-issue7/
           retention-days: 7
   home-windows:

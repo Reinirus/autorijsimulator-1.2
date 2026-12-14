@@ -1,0 +1,23 @@
+
+> nederlandse-autorijsimulator@0.1.0 test:issue7
+> playwright test --config playwright.issue7.config.ts tests/issue7/dashboard-indicators.spec.ts tests/issue7/indicator-keys.spec.ts --grep missie 9:|zichtbaar zonder overlap|Richtingaanwijzers:
+
+[WebServer] (node:7256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:7273) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/issue7/dashboard-indicators.spec.ts:8:40 › Dashboardknipperlichten missie 9: rijden, links, rechts, uit, knoppen, hervatten en opnieuw (40.5s)
+  ✓  2 tests/issue7/dashboard-indicators.spec.ts:17:95 › Dashboardknipperlichten zichtbaar zonder overlap op 1366x900 (10.6s)
+  ✓  3 tests/issue7/dashboard-indicators.spec.ts:17:95 › Dashboardknipperlichten zichtbaar zonder overlap op 800x600 (7.3s)
+  ✓  4 tests/issue7/dashboard-indicators.spec.ts:17:95 › Dashboardknipperlichten zichtbaar zonder overlap op 390x740 (6.6s)
+  ✓  5 tests/issue7/indicator-keys.spec.ts:2:1 › Richtingaanwijzers: G H N en Q C X werken tijdens rijden en laten Ctrl+C en dialogen vrij (12.4s)
+
+  5 passed (1.3m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
