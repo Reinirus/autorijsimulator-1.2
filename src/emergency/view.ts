@@ -6,7 +6,7 @@ import type {WorldState} from '../core/state';
 import type {ResponseState,EmergencyKind} from './runtime';
 import {poseAt} from '../missions/advanced-course';
 import {ribbon,sign} from '../world/advanced';
-import {roadEdges} from '../world/road-markings';
+import {roadEdges,dashedCentre} from '../world/road-markings';
 import {dutchHouses} from '../world/detail';
 import {detailedCar} from '../world/road-users';
 function box(g:THREE.Object3D,x:number,y:number,z:number,w:number,h:number,d:number,color:string,basic=false){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),basic?new THREE.MeshBasicMaterial({color}):new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);g.add(m);return m;}
@@ -21,7 +21,7 @@ export function emergencyVehicle(kind:EmergencyKind):THREE.Group{
 export class ResponseView{
  readonly group=new THREE.Group();private landscape:THREE.Group;private units=new Map<string,THREE.Group>();private flames=new THREE.Group();private smoke=new THREE.Group();private water=new THREE.Group();
  constructor(r:ResponseState){this.group.name='verlengde-hulpdienstenwereld';this.flames.name='woningbrand-vlammen';this.smoke.name='woningbrand-rook';this.water.name='brandweer-waterstraal';sign(this.group,r.start.x+4.2*Math.cos(r.start.heading),r.start.z+4.2*Math.sin(r.start.heading),r.start.heading,'30');if(r.route.id===9){const pad=new THREE.Group();pad.position.set(r.start.x,0,r.start.z);pad.rotation.y=-r.start.heading;this.group.add(pad);box(pad,0,.065,0,8,.03,10,'#727a80');for(const x of [-3.6,3.6])box(pad,x,.115,0,.1,.025,9,'#68caff');for(const z of [-4.5,4.5])box(pad,0,.115,z,7.2,.025,.1,'#68caff');}const path=r.path.slice(15);this.group.add(ribbon(path,7.2,'#48515a',.065,-1.55),roadEdges(path,7.2,-1.55,.105));for(const off of [-5.9,2.8])this.group.add(ribbon(path,1.6,'#abb0ac',.045,off));
- for(let s=65;s<460;s+=8){const a=poseAt(r.path,s),b=poseAt(r.path,s+3);this.group.add(ribbon([a,b],.1,'#eee8df',.11,-1.55));}
+ this.group.add(dashedCentre(path,-1.55));
  const scenery=responseLandscape(r);dutchHouses(this.group,scenery.homes.map(h=>({...h,h:h.heading})));this.landscape=buildLandscapeFromLayout(scenery.layout,r.route.id,false,scenery.walk);this.group.add(this.landscape);
  for(const p of r.route.points.filter(p=>!p.stop)){const mark=new THREE.Group();mark.position.set(p.x,0,p.z);mark.rotation.y=-r.start.heading;mark.name='learning-guide';for(const x of [-1,1])box(mark,x,.12,0,.1,.025,1.2,'#63c8ff');this.group.add(mark);}
  for(const distance of [0,400]){if(distance===400&&(r.route.id===9||r.route.id===10)){this.group.add(buildFinishBay(r.route.points.at(-1)!));continue;}const p=poseAt(r.path,distance+60),g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=-p.heading;g.name=distance?'response-end-bay':'police-check-bay';this.group.add(g);for(const z of [-2,2])box(g,0,.12,z,2.5,.025,.12,distance?'#f1cd54':'#68caff');}

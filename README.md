@@ -4,6 +4,8 @@
 
 ## Nieuwe oefeningen en zichtbaarheid
 
+[Wegmarkering en snelwegborden](docs/WEGMARKERING-EN-SNELWEGBORDEN.md): witte midden- en zijstrepen, hectometerbordjes en tijdige afritbewegwijzering boven de snelweg.
+
 [Snelweg: herstel bij de afrit en het eindvak](docs/SNELWEG-AFRITHERSTEL.md): gemiste bochtpunten blokkeren de eindstop niet meer; de aanwijzing helpt ook bij vooruitstand D.
 
 [Langere ritten met hulpdiensten](docs/HULPDIENSTEN.md): kies een missie en vink **Verlengde rit met hulpdiensten (+400 m)** aan. Eerst de bestaande oefening, daarna extra situaties met politie, ambulance of brandweer. Woonwijk krijgt een woningbrand; Snelweg een fictieve politiecontrole na te hard rijden.

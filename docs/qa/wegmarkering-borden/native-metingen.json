@@ -1,0 +1,374 @@
+{
+  "distance": 155.12252307118536,
+  "samples": [
+    {
+      "v": {
+        "x": 1.55,
+        "z": 19.191500000000005,
+        "heading": 0,
+        "speed": 1.6466666666666647,
+        "steering": 0
+      },
+      "m": {
+        "id": 9,
+        "index": 1,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 3.8084814808855376,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 10.366666666666761
+    },
+    {
+      "v": {
+        "x": 1.5180293789847978,
+        "z": 1.0306057582791588,
+        "heading": -0.3017565663469195,
+        "speed": 0.5216666666666667,
+        "steering": 0.23249999999999976
+      },
+      "m": {
+        "id": 9,
+        "index": 4,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 21.966158410209207,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 20.783333333333434
+    },
+    {
+      "v": {
+        "x": -0.22468400453916504,
+        "z": -18.43999576303466,
+        "heading": -0.06936636484167386,
+        "speed": 1.5716666666666645,
+        "steering": 0.52
+      },
+      "m": {
+        "id": 9,
+        "index": 8,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 41.49758789119712,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 30.833333333332863
+    },
+    {
+      "v": {
+        "x": 0.2817356084763483,
+        "z": -36.823477515921006,
+        "heading": -0.14561936886195628,
+        "speed": 2.059166666666667,
+        "steering": -0.054166666666666634
+      },
+      "m": {
+        "id": 9,
+        "index": 13,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 59.82252721104394,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 40.94999999999896
+    },
+    {
+      "v": {
+        "x": -1.0917352312927424,
+        "z": -53.839079985998644,
+        "heading": -0.04755401913548544,
+        "speed": 2.6741666666666672,
+        "steering": -0.18416666666666662
+      },
+      "m": {
+        "id": 9,
+        "index": 17,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 76.89929735665427,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 50.966666666665056
+    },
+    {
+      "v": {
+        "x": -1.7131609507808425,
+        "z": -72.63027690831419,
+        "heading": 0.038824479855548655,
+        "speed": 1.444166666666667,
+        "steering": -0.10416666666666663
+      },
+      "m": {
+        "id": 9,
+        "index": 21,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 95.71023235070096,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 61.03333333333115
+    },
+    {
+      "v": {
+        "x": -2.3538543183658276,
+        "z": -90.28424800528923,
+        "heading": 0.15229465926523353,
+        "speed": 2.3325000000000005,
+        "steering": -0.030833333333333365
+      },
+      "m": {
+        "id": 9,
+        "index": 24,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 113.36717557078121,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 71.13333333333058
+    },
+    {
+      "v": {
+        "x": -1.1161159497217197,
+        "z": -111.58079348220026,
+        "heading": 0.036266392103205536,
+        "speed": 2.605833333333334,
+        "steering": -0.25499999999999995
+      },
+      "m": {
+        "id": 9,
+        "index": 30,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 134.66372104769226,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 81.53333333332999
+    },
+    {
+      "v": {
+        "x": -2.1691452514262033,
+        "z": -129.63357225940302,
+        "heading": -0.21135805899546725,
+        "speed": 1.990833333333334,
+        "steering": 0.1066666666666668
+      },
+      "m": {
+        "id": 9,
+        "index": 35,
+        "completed": false,
+        "encounterId": "m9-invoegen",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 909,
+        "routeS": 152.716499824895,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m9-snelweg-auto-0": 0.016666666666666666,
+          "m9-snelweg-auto-1": 0.016666666666666666,
+          "m9-snelweg-auto-2": 0.016666666666666666,
+          "m9-snelweg-auto-3": 0.016666666666666666,
+          "m9-snelweg-auto-4": 0.016666666666666666,
+          "m9-snelweg-auto-5": 0.016666666666666666,
+          "m9-snelweg-auto-8": 0.016666666666666666
+        },
+        "checked": [],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "clock": 91.8333333333294
+    }
+  ]
+}

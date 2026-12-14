@@ -33,3 +33,10 @@ export function cycleLane(path:Point[],width:number,y=.096):THREE.Group {
 export function roundaboutEdges(center:Point):THREE.Mesh {
  const lines:Point[][]=[];for(const radius of [10.55,17.45]){let part:Point[]=[];for(let i=0;i<=192;i++){const a=i*Math.PI/96,x=Math.cos(a)*radius,z=Math.sin(a)*radius;const open=radius>15&&(Math.abs(x)<3.8||Math.abs(z)<3.8);if(open){if(part.length>1)lines.push(part);part=[];}else part.push({x:center.x+x,z:center.z+z});}if(part.length>1)lines.push(part);}return paintLines(lines,.11);
 }
+// White dashed centre/lane lines follow the actual curved road, in one draw call.
+export function dashedCentre(path:Point[],offset=0,y=.115,keep?:(p:Point)=>boolean,dash=3,gap=5):THREE.Mesh {
+ const ls:number[]=[0];for(let i=1;i<path.length;i++)ls.push(ls[i-1]+Math.hypot(path[i].x-path[i-1].x,path[i].z-path[i-1].z));const total=ls.at(-1)??0;
+ const at=(s:number)=>{let i=1;while(i<path.length-1&&ls[i]<s)i++;const a=path[i-1],b=path[i],d=ls[i]-ls[i-1]||1,t=Math.min(1,(s-ls[i-1])/d),nx=-(b.z-a.z)/d,nz=(b.x-a.x)/d;return {x:a.x+(b.x-a.x)*t+nx*offset,z:a.z+(b.z-a.z)*t+nz*offset};};
+ const lines:Point[][]=[];if(path.length>1)for(let s=0;s<total;s+=dash+gap){const line:Point[]=[];for(let t=s;t<Math.min(s+dash,total);t+=.75)line.push(at(t));line.push(at(Math.min(s+dash,total)));if(line.every(p=>!keep||keep(p)))lines.push(line);}
+ const mesh=paintLines(lines,y,.15);mesh.name='white-road-centre';mesh.userData.pattern={dash,gap};return mesh;
+}
