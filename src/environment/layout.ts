@@ -1,3 +1,4 @@
+import {highwayZ} from '../missions/highway-layout';
 import {cityOnRoad} from '../missions/city-course';
 import {START_BAY} from '../missions/start-bay';
 import {homes,homeLocal,homeWorld,type Home} from './housing';
@@ -22,7 +23,7 @@ export function sceneryRoadAt(id:number,q:Point,service=false):boolean {
  }));
  const c=service?SERVICE_TRIP:JOURNEYS[id as 9|10];if(projection(c.path,q).distance<5)return true;
  if(service&&serviceOnRoad(q))return true;
- return c.parts.some(part=>{const dx=q.x-part.origin.x,dz=q.z-part.origin.z,x=1.55+dx*Math.cos(part.heading)+dz*Math.sin(part.heading),z=23-dx*Math.sin(part.heading)+dz*Math.cos(part.heading);if(part.kind==='stad')return cityOnRoad({x,z})||Math.abs(x)<13&&z<35&&z> -700;if(part.kind==='snelweg')return x> -22.5&&x< -2.8&&z<26&&z>(service?-1085:-690);if(part.kind==='woonwijk')return Math.abs(x)<4.5&&z> -150&&z<45||[0,-60,-115].some(at=>Math.abs(z-at)<4.5&&Math.abs(x)<83);if(part.kind==='rotonde')return Math.hypot(x,z+35)<21||Math.abs(x)<5&&Math.abs(z+35)<70||Math.abs(z+35)<5&&Math.abs(x)<70;const rural=COURSES[8],near=projection(rural.road,{x,z});return near.distance<7;});
+ return c.parts.some(part=>{const dx=q.x-part.origin.x,dz=q.z-part.origin.z,x=1.55+dx*Math.cos(part.heading)+dz*Math.sin(part.heading),z=23-dx*Math.sin(part.heading)+dz*Math.cos(part.heading);if(part.kind==='stad')return cityOnRoad({x,z})||Math.abs(x)<13&&z<35&&z> -700;if(part.kind==='snelweg')return x> -22.5&&x< -2.8&&z<26&&z>(service?-1085:highwayZ(-690,id===10));if(part.kind==='woonwijk')return Math.abs(x)<4.5&&z> -150&&z<45||[0,-60,-115].some(at=>Math.abs(z-at)<4.5&&Math.abs(x)<83);if(part.kind==='rotonde')return Math.hypot(x,z+35)<21||Math.abs(x)<5&&Math.abs(z+35)<70||Math.abs(z+35)<5&&Math.abs(x)<70;const rural=COURSES[8],near=projection(rural.road,{x,z});return near.distance<7;});
 }
 // Gardens fit beside the actual residential pavement; the larger route corridor remains for fences.
 export function gardenRoadAt(id:number,q:Point,service=false):boolean {

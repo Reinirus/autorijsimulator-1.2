@@ -1,0 +1,20 @@
+
+> nederlandse-autorijsimulator@0.1.0 test
+> vitest run tests/unit/highway-long-overtake.test.ts
+
+
+ RUN  v3.2.7 /workspace/autorijsimulator-issue7
+
+ ✓ tests/unit/highway-long-overtake.test.ts (8 tests) 1304ms
+   ✓ werkelijk links inhalen en rechts terugkeren bij 100 verloopt zonder contact of routefout  1276ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  17:18:36
+   Duration  2.30s (transform 416ms, setup 0ms, collect 614ms, tests 1.30s, environment 0ms, prepare 116ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

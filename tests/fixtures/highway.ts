@@ -1,0 +1,8 @@
+import {DrivingView} from '../../src/renderer/scene';
+import {routeState} from '../../src/missions/route';
+import {JOURNEYS,transform,journeyActor} from '../../src/missions/journey-course';
+import {highwayZ} from '../../src/missions/highway-layout';
+import {journeySpeedLimit} from '../../src/missions/journey-speed';
+import {projection,poseAt,lengths} from '../../src/missions/advanced-course';
+import {DEFAULT_CALIBRATION} from '../../src/displays/config';
+const stage=new URLSearchParams(location.search).get('stage')??'oefenen',c=JOURNEYS[10],h=c.parts.find(p=>p.kind==='snelweg')!,q=stage==='afrit'?{x:-2.05,z:highwayZ(-555,true)}:{x:-5.65,z:-800},p=transform(q,h.origin,h.heading),at=projection(c.path,p).s,s=routeState(10),v=new DrivingView(document.querySelector<HTMLCanvasElement>('#drive')!);s.vehicle={...s.vehicle,...p,heading:poseAt(c.path,at).heading};s.course!.routeS=at;s.course!.limit=journeySpeedLimit(c,at);s.mission!.index=lengths(c.path).findIndex(s=>s>=at);s.actors=stage==='afrit'?[]:[{...journeyActor(c.npcs.find(n=>n.id==='m10-snelweg-auto-1')!),...transform({x:-5.65,z:q.z-60},h.origin,h.heading),heading:h.heading}];v.render(s,{links:document.querySelector<HTMLCanvasElement>('#leftMirror')!,binnen:document.querySelector<HTMLCanvasElement>('#centerMirror')!,rechts:document.querySelector<HTMLCanvasElement>('#rightMirror')!},{calibration:{...DEFAULT_CALIBRATION,pixelRatio:.5}});document.querySelector('#status')!.textContent=`Visuele testopstelling · ${stage} · snelweg ${(h.end-h.start).toFixed(0)} m · maximum ${s.course!.limit} km/u`;document.body.dataset.length=String(h.end-h.start);document.body.dataset.limit=String(s.course!.limit);document.body.dataset.ready='true';

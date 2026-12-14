@@ -4,7 +4,7 @@ Ontwikkelbranch: `codex/missie10-stad-en-tram-20261214`, vanaf `2af2ed0`. De eer
 
 ## Route en stad
 
-De bestaande woonwijk, kruispunten, rotonde, buitenweg en snelweg blijven aan het begin van missie 10 aanwezig. Na Afrit 1 rijdt de bestuurder door naar een aangesloten stadsdeel van ongeveer 700 meter. De volledige route is ongeveer twee kilometer. Het oude eindpunt na de afrit is geen eindstop meer; de rit eindigt in een parkeervak na de stad.
+De bestaande woonwijk, kruispunten, rotonde, buitenweg en snelweg blijven aan het begin van missie 10 aanwezig. Na Afrit 1 rijdt de bestuurder door naar een aangesloten stadsdeel van ongeveer 700 meter. De volledige route is na de snelwegverlenging ongeveer 4,4 kilometer. Het oude eindpunt na de afrit is geen eindstop meer; de rit eindigt in een parkeervak na de stad.
 
 Het stadsdeel bevat:
 
@@ -76,3 +76,24 @@ Herstelversie gecontroleerd in Chromium 156 op Debian Linux:
 - Geen nieuwe volledige native browserrit of Windows/Edge-run voor deze herstelversie. De volledige route is wel opnieuw in de modeltests gereden.
 
 Bewijs: [modeltests](qa/m10-zebra-snelheid/modeltests.log), [browsercontroles](qa/m10-zebra-snelheid/browser.log), [verplaatste zebra](qa/m10-zebra-snelheid/stad-zebra.png), [remproef](qa/m10-zebra-snelheid/stadszebra-remproef.png).
+
+## Langere snelweg en duidelijke inhaalfeedback (14 december 2026)
+
+Het snelwegdeel van missie 10 is uitgebreid van ongeveer 711 naar 3.111 meter: drie rechte oefenstukken van elk 800 meter erbij. De totale route is ongeveer 4.380 meter. Missie 9 en de tankroute behouden hun eigen lengte. De bestaande stad met trams en het eindvak blijven na de afrit bereikbaar.
+
+De geometrie van de rijbaan, zij- en middenstrepen, vangrail, routevoortgang, snelheidsgrenzen en hectometerbordjes volgen de langere snelweg. De portalen staan nog steeds werkelijk 300, 200 en 100 meter vóór het begin van de afslag. Het maximum blijft 100 op de hoofdrijbaan, 60 op de afrit en 30 op de stadsaanloop.
+
+Een passage op een andere toegestane rijstrook telt nu als passage op de rijbaan. Hij krijgt geen melding over een onbekende juridische situatie doordat de bestuurder naast de blauwe navigatielijn rijdt. Bij volgen verschijnt een neutrale waarneming; de aanwijzing zegt dat links inhalen bij vrije ruimte mag. Wie al op de gekozen rijstrook rijdt, krijgt bij het navigatiepunt geen nieuwe richtingsopdracht opgelegd. Op de buitenweg is de betrouwbare geometrie voor deze beoordeling eveneens de echte rijbaan. Dit neemt de controles op snelheid, echte contacten, afstand, voorrang en een te klein wisselvenster niet weg.
+
+Gewoon snelwegverkeer in missie 10 rijdt doorgaans ongeveer 72–97 km/u. Op drie oefenstukken verschijnt extra verkeer dat al in beweging is. Een bezette invoegpositie stelt het verschijnen uit. Het bestaande remmende verkeer blijft als afzonderlijk oefenmoment bestaan. Uitgereden snelwegauto’s worden pas buiten beeld verwijderd en keren niet bij hun startpositie terug.
+
+De eerste volledige langere modelrit vond ophoping van computerauto’s bij het einde van hun traject buiten de oefenroute. Dit is opgelost met de bovenstaande afhandeling. De uiteindelijke volledige modelritten slagen bij rustig en druk verkeer, zonder onderlinge of eigen aanrijdingen.
+
+Controle op de uiteindelijke herstelversie:
+
+- **518 modeltests in 54 bestanden geslaagd**, inclusief complete ritten van missie 9 en 10 bij rustig en druk verkeer.
+- Acht specifieke inhaal-/snelwegproeven: beide rijstroken, afritafstanden, rijbaanherkenning, werkelijk links inhalen en rechts terugkeren bij 100 zonder contact, snelheids- of rijlijnmelding, behoud van waarschuwing voor te kleine ruimte, uitstel van bezette startpositie en afhandeling van uitgereden verkeer.
+- **Vijf browsercontroles geslaagd**: dag/avond en stad, tramtheorie, stadszebra met remreactie, cruisecontrol-keuze en vaste visuele opstellingen van de langere snelweg en afrit (100/60).
+- TypeScript/Vite-build en ESLint geslaagd. Browserplatform: Chromium 156 op Debian Linux met softwarematige WebGL. Geen nieuwe Windows/Edge-run of volledige native browserrit van de langere route. De complete route is wel opnieuw in de fysieke modeltests gereden.
+
+Bewijs: [modeltests](qa/m10-lange-snelweg/modeltests.log), [inhaalproeven](qa/m10-lange-snelweg/inhaalproeven.log), [browsercontroles](qa/m10-lange-snelweg/browser.log), [lange rijbaan](qa/m10-lange-snelweg/lange-snelweg-oefenen.png), [afrit](qa/m10-lange-snelweg/lange-snelweg-afrit.png).

@@ -1,0 +1,178 @@
+
+> nederlandse-autorijsimulator@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/autorijsimulator-issue7
+
+stdout | tests/unit/milestone4e.test.ts > M4E physical route 9 rustig
+M4E_PHYSICS 9 rustig 100.1999999999956 711.404972552438 198 198 0 []
+
+stdout | tests/unit/milestone4e.test.ts > M4E physical route 9 druk
+M4E_PHYSICS 9 druk 95.81666666666251 711.4049850992687 198 198 0 []
+
+stdout | tests/unit/milestone4e.test.ts > M4E physical route 10 rustig
+M4E_PHYSICS 10 rustig 786.5499999996133 4380.168098648156 968 968 0 []
+
+stdout | tests/unit/milestone4e.test.ts > M4E physical route 10 druk
+M4E_PHYSICS 10 druk 785.5666666662809 4380.167873031995 968 968 0 []
+
+ ✓ tests/unit/milestone4e.test.ts (4 tests) 51569ms
+   ✓ M4E physical route 9 rustig  1373ms
+   ✓ M4E physical route 9 druk  1062ms
+   ✓ M4E physical route 10 rustig  29661ms
+   ✓ M4E physical route 10 druk  19467ms
+ ✓ tests/unit/milestone4d.test.ts (24 tests) 9600ms
+   ✓ M4D volledige fysicarit 7 rustig  619ms
+   ✓ M4D volledige fysicarit 7 druk  611ms
+   ✓ M4D volledige fysicarit 8 rustig  919ms
+   ✓ M4D volledige fysicarit 8 druk  656ms
+   ✓ richting wordt bij beide echte afslagen afzonderlijk beoordeeld, niet als verplichte linkerrichting bij oprijden  517ms
+   ✓ M4D 7: unieke encounters, oplopende tijden en anonieme export  530ms
+   ✓ M4D 8: unieke encounters, oplopende tijden en anonieme export  719ms
+   ✓ moeilijkheid en seeds zijn reproduceerbaar, met extra rotondeverkeer en minder zicht  1510ms
+   ✓ M4D 7: herstart behoudt moeilijkheid maar wist klok, verkeer en rapport  729ms
+   ✓ M4D 8: herstart behoudt moeilijkheid maar wist klok, verkeer en rapport  661ms
+   ✓ moeilijkheid en seed gaan mee in JSON/CSV en ongeldige varianten worden geweigerd  707ms
+   ✓ NPC’s missie 7 reageren zonder onderlinge botsingen  734ms
+   ✓ NPC’s missie 8 reageren zonder onderlinge botsingen  639ms
+ ✓ tests/unit/highway-recovery.test.ts (10 tests) 10265ms
+   ✓ missie 10 laat een echte afritrit met gemist punt en zijdelingse ruimte afronden  9647ms
+ ✓ tests/unit/m10-ramp-traffic.test.ts (2 tests) 6825ms
+   ✓ zelfstandige rit rustig: de voorligger rijdt de toerit op, versnelt en blijft doorrijden terwijl de leerling wacht  3624ms
+   ✓ zelfstandige rit druk: de voorligger rijdt de toerit op, versnelt en blijft doorrijden terwijl de leerling wacht  3196ms
+ ✓ tests/unit/day-evening.test.ts (11 tests) 1365ms
+   ✓ missie 8 houdt de voordeurroute open en heeft vierkante koeien- en paardenweides  442ms
+   ✓ missie 10 houdt de voordeurroute open en heeft vierkante koeien- en paardenweides  468ms
+ ✓ tests/unit/landscape.test.ts (29 tests) 1839ms
+   ✓ missie 8 heeft omheinde weides, tuin, vijver en straatmeubilair buiten de wegen  349ms
+   ✓ dieren blijven tijdens het lopen binnen het hek en scenery gebruikt gebundelde geometrie  527ms
+   ✓ vaste aankleding heeft ruimtelijke batches voor frustum-culling, geen wereldwijde megamesh  528ms
+ ✓ tests/unit/home-gardens.test.ts (13 tests) 1146ms
+   ✓ missie 8: tuinen bij huizen behalve snelweg, met weides, bloembakken en hemel  350ms
+ ✓ tests/unit/emergency.test.ts (13 tests) 1946ms
+ ✓ tests/unit/rural-route.test.ts (12 tests) 1490ms
+   ✓ gemist bochtpunt 20 wordt op het juiste wegdeel ingehaald  420ms
+   ✓ volledige buitenweg rustig met menselijke toetscadans en duidelijke navigatie  548ms
+   ✓ volledige buitenweg druk met menselijke toetscadans en duidelijke navigatie  501ms
+ ✓ tests/unit/free-houses.test.ts (12 tests) 1336ms
+   ✓ missie 8: huizen staan vrij, vier diersoorten hebben gesloten weides  356ms
+   ✓ missie 10: huizen staan vrij, vier diersoorten hebben gesloten weides  396ms
+   ✓ stoepdieren lopen op het trottoir, weidedieren blijven binnen hun omheining  443ms
+ ✓ tests/unit/herstel-realisme.test.ts (20 tests) 1249ms
+   ✓ drukke rotonderit blijft uitvoerbaar bij stuurinvoer per 6 fysicastappen  609ms
+   ✓ drukke rotonderit blijft uitvoerbaar bij stuurinvoer per 10 fysicastappen  612ms
+stdout | tests/unit/service-trip.test.ts > complete fysieke tankrit rustig: snelweg, pomp, tanken, opnieuw invoegen en parkeren
+SERVICE_TRIP_END 298 {
+  x: 20.012402509979047,
+  z: -1029.6003546021102,
+  heading: -0.01943763630660917,
+  speed: 0,
+  steering: -0.0241666666666668
+} { phase: 'filled', seconds: 8, level: 100 } 8
+
+stdout | tests/unit/service-trip.test.ts > complete fysieke tankrit druk: snelweg, pomp, tanken, opnieuw invoegen en parkeren
+SERVICE_TRIP_END 298 {
+  x: 20.013593461175518,
+  z: -1029.5992490770946,
+  heading: -0.021923636095260223,
+  speed: 0,
+  steering: -0.04750000000000014
+} { phase: 'filled', seconds: 8, level: 100 } 8
+
+ ✓ tests/unit/service-trip.test.ts (11 tests) 1588ms
+   ✓ complete fysieke tankrit rustig: snelweg, pomp, tanken, opnieuw invoegen en parkeren  775ms
+   ✓ complete fysieke tankrit druk: snelweg, pomp, tanken, opnieuw invoegen en parkeren  701ms
+ ✓ tests/unit/city-tram.test.ts (14 tests) 849ms
+ ✓ tests/unit/highway-long-overtake.test.ts (8 tests) 1076ms
+   ✓ werkelijk links inhalen en rechts terugkeren bij 100 verloopt zonder contact of routefout  1052ms
+ ✓ tests/unit/issue7-keyboard-cadence.test.ts (2 tests) 1784ms
+   ✓ missie 7 blijft volledig uitvoerbaar bij toetswijzigingen per halve seconde en fijn parkeren  1097ms
+   ✓ missie 9 blijft volledig uitvoerbaar bij toetswijzigingen per halve seconde en fijn parkeren  686ms
+ ✓ tests/unit/physics.test.ts (18 tests) 933ms
+   ✓ Deterministische besturing > rijdt achteruit en schakelt pas bij stilstand in 8  417ms
+   ✓ Deterministische besturing > rijdt achteruit en schakelt pas bij stilstand in 10  353ms
+ ✓ tests/unit/milestone4c.test.ts (20 tests) 870ms
+ ✓ tests/unit/milestone4b.test.ts (8 tests) 473ms
+ ✓ tests/unit/finish-bay.test.ts (7 tests) 382ms
+ ✓ tests/unit/milestone4e-state.test.ts (9 tests) 367ms
+   ✓ moeilijkheid is deterministisch, extra verkeer blijft apart en examen reset bewaart de ritstand  319ms
+ ✓ tests/unit/m10-systems.test.ts (6 tests) 323ms
+ ✓ tests/unit/pedestrian-crossing.test.ts (7 tests) 135ms
+ ✓ tests/unit/response-landscape.test.ts (10 tests) 149ms
+ ✓ tests/unit/issue7-controls.test.ts (8 tests) 52ms
+ ✓ tests/unit/milestone3.test.ts (63 tests) 115ms
+ ✓ tests/unit/world-visibility.test.ts (7 tests) 54ms
+ ✓ tests/unit/mission-routes.test.ts (5 tests) 73ms
+ ✓ tests/unit/start-bay.test.ts (6 tests) 47ms
+ ✓ tests/unit/cruise.test.ts (24 tests) 76ms
+ ✓ tests/unit/night-fixtures.test.ts (3 tests) 55ms
+ ✓ tests/unit/route-guidance.test.ts (12 tests) 25ms
+ ✓ tests/unit/emergency-finish.test.ts (2 tests) 19ms
+ ✓ tests/unit/urban-distinction.test.ts (2 tests) 62ms
+ ✓ tests/unit/crossing-fixtures.test.ts (8 tests) 18ms
+ ✓ tests/unit/conflict-ball.test.ts (7 tests) 22ms
+stdout | tests/unit/parking.test.ts > volledige fysieke achteruitparkeeroefening parallel
+PARKING_END parallel {
+  x: 5.601421231152246,
+  z: 8.611296387923671,
+  heading: -0.0818462736085141,
+  speed: 0,
+  steering: -0.4158333333333321
+} {
+  kind: 'parallel',
+  completed: true,
+  reverseDistance: 10.593222222222325,
+  dwell: 0.8000000000000008,
+  contacts: 0,
+  message: 'Parkeren afgerond. Je staat stil en recht binnen het vak.',
+  contactLatched: false
+}
+
+stdout | tests/unit/parking.test.ts > volledige fysieke achteruitparkeeroefening bay
+PARKING_END bay {
+  x: 9.128895093879521,
+  z: 0.0176738661907866,
+  heading: -1.5905245360259106,
+  speed: 0,
+  steering: 0.12749999999999997
+} {
+  kind: 'bay',
+  completed: true,
+  reverseDistance: 15.710173611111353,
+  dwell: 0.8000000000000008,
+  contacts: 0,
+  message: 'Parkeren afgerond. Je staat stil en recht binnen het vak.',
+  contactLatched: false
+}
+
+ ✓ tests/unit/parking.test.ts (5 tests) 22ms
+ ✓ tests/unit/hazards.test.ts (11 tests) 9ms
+ ✓ tests/unit/residential-progress.test.ts (4 tests) 24ms
+ ✓ tests/unit/theory.test.ts (7 tests) 7ms
+ ✓ tests/unit/mission2-position.test.ts (11 tests) 8ms
+ ✓ tests/unit/mission1-guidance.test.ts (6 tests) 8ms
+ ✓ tests/unit/highway-signage.test.ts (3 tests) 7ms
+ ✓ tests/unit/continuous-routes.test.ts (3 tests) 9ms
+ ✓ tests/unit/theory-storage.test.ts (6 tests) 6ms
+ ✓ tests/unit/displays.test.ts (11 tests) 6ms
+ ✓ tests/unit/exercise-file.test.ts (6 tests) 5ms
+ ✓ tests/unit/progress.test.ts (7 tests) 5ms
+ ✓ tests/unit/keyboard.test.ts (2 tests) 2ms
+ ✓ tests/unit/mirrors.test.ts (3 tests) 3ms
+ ✓ tests/unit/missions.test.ts (7 tests) 5ms
+ ✓ tests/unit/rules.test.ts (5 tests) 3ms
+ ✓ tests/unit/traffic.test.ts (2 tests) 3ms
+ ✓ tests/unit/camera-pose.test.ts (1 test) 3ms
+ ✓ tests/unit/pixels.test.ts (1 test) 2ms
+
+ Test Files  54 passed (54)
+      Tests  518 passed (518)
+   Start at  17:16:56
+   Duration  113.24s (transform 1.73s, setup 0ms, collect 5.81s, tests 98.32s, environment 7ms, prepare 2.75s)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,0 +1,27 @@
+
+> nederlandse-autorijsimulator@0.1.0 build
+> tsc -b && vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 106 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/build-info.json                 0.35 kB │ gzip:   0.27 kB
+dist/index.html                      0.38 kB │ gzip:   0.28 kB
+dist/assets/index-Cue9AD7T.css      11.24 kB │ gzip:   3.41 kB
+dist/assets/index-xaNpSUS6.js        2.37 kB │ gzip:   1.19 kB
+dist/assets/satellite-Cs5QY-ZI.js    2.92 kB │ gzip:   1.39 kB
+dist/assets/app-CRckxAjJ.js        135.65 kB │ gzip:  43.37 kB
+dist/assets/sync-By295-k1.js       710.45 kB │ gzip: 198.01 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 7.68s
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
