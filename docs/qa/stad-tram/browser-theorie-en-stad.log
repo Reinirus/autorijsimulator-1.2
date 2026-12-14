@@ -1,0 +1,29 @@
+
+> nederlandse-autorijsimulator@0.1.0 test:e2e
+> playwright test tests/e2e/city-tram.spec.ts tests/e2e/theory.spec.ts
+
+[WebServer] (node:41379) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+(node:41402) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/city-tram.spec.ts:3:1 › Stad: echte renderer toont tram, hoogbouw en nachtverlichting in vaste testopstelling (16.1s)
+  ✓   2 tests/e2e/city-tram.spec.ts:4:1 › Theorie: zes tram- en stadsvragen zijn bereikbaar, te beantwoorden en te bewaren (3.4s)
+  ✓   3 tests/e2e/city-tram.spec.ts:5:1 › Stadszebra: bij 30 km/u na één seconde remmen, stoppen en na de voetganger doorrijden in gerichte testopstelling (15.4s)
+  ✓   4 tests/e2e/theory.spec.ts:7:1 › M5 alle vragen precies eenmaal: oefenen, feedback, resultaat en opslag na herladen (6.0s)
+  ✓   5 tests/e2e/theory.spec.ts:8:1 › M5 gevaarherkenning oefentoets: geen antwoorduitleg vóór einde, daarna volledig rapport (1.9s)
+  ✓   6 tests/e2e/theory.spec.ts:9:1 › M5 dialoog pauzeert voertuig en invoer; M4-examen toont geen theorieknop (11.1s)
+  ✓   7 tests/e2e/theory.spec.ts:10:1 › M5 geblokkeerde opslag blokkeert oefenen niet (1.8s)
+  ✓   8 tests/e2e/theory.spec.ts:11:1 › M5 CSV-inhoud uit echte exportknop is anoniem; geen bewijs van bestandsdownload (2.0s)
+  ✓   9 tests/e2e/theory.spec.ts:12:1 › M5 strikte echte CSV-bestandsdownload (1.7s)
+  ✓  10 tests/e2e/theory.spec.ts:14:1 › M5 corrupt oud resultaat wordt genegeerd en afbreken overschrijft geen voltooid resultaat (2.1s)
+  ✓  11 tests/e2e/theory.spec.ts:15:1 › M5 antwoordknoppen werken met spatie zonder rij-invoer (1.1s)
+
+  11 passed (1.1m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

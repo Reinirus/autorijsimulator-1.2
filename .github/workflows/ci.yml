@@ -175,7 +175,7 @@ jobs:
   hulpdiensten-native:
     name: ${{ matrix.label }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:

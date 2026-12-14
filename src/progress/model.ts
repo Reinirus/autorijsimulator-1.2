@@ -28,7 +28,7 @@ function advice(good:number,total:number,theme:string):string{
 }
 export function summarize(data:LocalData):LocalSummary{
  const missions=data.missions;
- const domains=['Verkeersregels','Gevaarherkenning','Verkeersinzicht'];
+ const domains=[...new Set(QUESTION_BANK.map(q=>q.domain))];
  const theory=domains.map(name=>{
   const ids=new Set(QUESTION_BANK.filter(q=>q.domain===name).map(q=>q.id));
   const answers=data.theory?.answers.filter(a=>ids.has(a.id))??[];

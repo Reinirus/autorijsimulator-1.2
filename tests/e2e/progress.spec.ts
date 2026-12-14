@@ -58,7 +58,7 @@ for(const actualDownload of [true,false])test(`M5C twee fictieve leerlingen · $
   return Buffer.from(contents);
  }
  const a=await exportFile(label);
- expect(JSON.parse(a.toString()).theory.answers).toHaveLength(15);
+ expect(JSON.parse(a.toString()).theory.answers).toHaveLength(QUESTION_BANK.length);
  const csv=await exportFile('Exporteer anoniem docentoverzicht (CSV)');
  expect(csv.toString()).toContain('"Rijmissies";"Missie 1";"0";"1"');
  const context=p.context();

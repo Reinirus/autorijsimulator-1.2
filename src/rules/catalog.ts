@@ -27,3 +27,11 @@ export function rightOfWay(c:JunctionCase):RightOfWay {
 }
 
 Object.assign(RULES,{VISIBILITY:{id:'VISIBILITY',article:'RVV 1990 artikel 19',source:RVV,version:'2026-07-01',checkedAt:'2026-11-05',reviewedByHuman:false,status:'bron-gecontroleerd',summary:'Kunnen stoppen binnen de overzienbare en vrije afstand. Een modelwaarschuwing bewijst dit niet voor een echte rit.'},ROUND_DIRECTION:{id:'ROUND_DIRECTION',article:'RVV 1990 artikel 62 en bijlage 1 D1',source:RVV,version:'2026-07-01',checkedAt:'2026-11-05',reviewedByHuman:false,status:'bron-gecontroleerd',summary:'D1 geeft de verplichte rijrichting aan; voorrang volgt afzonderlijk uit aanwezige borden en markeringen.'}});
+Object.assign(RULES,{
+ TRAM_PRIORITY:verified('TRAM_PRIORITY','RVV 1990 artikel 15 lid 2 onder b','Op gelijkwaardige kruispunten verleen je als bestuurder voorrang aan de tram, ook als die van links komt. Lichten en voorrangstekens beoordeel je afzonderlijk.'),
+ TRAM_TURN:verified('TRAM_TURN','RVV 1990 artikel 18 lid 3','De verplichtingen van artikel 18 leden 1 en 2 gelden niet voor trambestuurders.'),
+ PASSENGERS:verified('PASSENGERS','RVV 1990 artikel 52','Bij het voorbijrijden van een stilstaande tram of autobus aan de instapzijde geef je passagiers gelegenheid in en uit te stappen.'),
+ TRAM_LIGHT:verified('TRAM_LIGHT','RVV 1990 artikel 70','Wit tram/buslicht betekent doorgaan voor de betrokken tram of bus en aangegeven richting; het is geen groen licht voor een personenauto.'),
+ BUS_STOP:verified('BUS_STOP','RVV 1990 artikel 56','Binnen de bebouwde kom geef je een autobus met richtingaanwijzer gelegenheid van de halte weg te rijden; uitzonderingen voor colonne en uitvaartstoet gelden.')
+});
+for(const id of ['TRAM_PRIORITY','TRAM_TURN','PASSENGERS','TRAM_LIGHT','BUS_STOP'])RULES[id].checkedAt='2026-12-14';

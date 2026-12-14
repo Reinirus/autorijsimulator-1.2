@@ -1,0 +1,105 @@
+
+> nederlandse-autorijsimulator@0.1.0 test:issue7
+> playwright test --config playwright.issue7.config.ts tests/issue7/independent-drive.spec.ts
+
+[WebServer] (node:35613) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:35630) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+M10_NATIVE 8 20.200000000000134 woonwijk 30 4.241999999999976
+M10_NATIVE 18 40.416666666665655 woonwijk 30 3.908999999999995
+M10_NATIVE 27 60.666666666664504 woonwijk 30 3.9959999999999796
+M10_NATIVE 37 80.73333333333004 woonwijk 30 10.442999999999993
+M10_NATIVE 47 100.86666666666223 rotonde 30 5.270999999999969
+M10_NATIVE 68 120.91666666666109 rotonde 30 7.413000000000001
+M10_NATIVE 89 141.0500000000044 buitenweg 60 12.572999999999995
+M10_NATIVE 97 161.06666666668698 buitenweg 60 6.680999999999993
+M10_NATIVE 117 181.43333333336986 buitenweg 60 9.044999999999975
+M10_NATIVE 144 201.71666666671933 buitenweg 60 23.831999999999606
+M10_NATIVE 156 221.71666666673525 buitenweg 60 9.135000000000002
+M10_NATIVE 167 241.7666666667512 buitenweg 60 9.381000000000002
+M10_NATIVE 177 261.76666666675726 snelweg 60 2.1240000000000006
+M10_NATIVE 187 282.0000000000722 snelweg 60 28.20000000000001
+M10_NATIVE 209 302.3166666667204 snelweg 60 25.986000000000008
+M10_NATIVE 243 322.40000000003545 snelweg 60 32.51699999999923
+M10_NATIVE 287 342.5166666666838 snelweg 60 21.413999999997642
+M10_NATIVE 337 362.9333333333319 snelweg 60 29.264999999995037
+M10_NATIVE 367 383.33333333331336 snelweg 30 10.535999999999996
+M10_NATIVE 379 403.3499999999618 stad 30 13.563000000000004
+M10_NATIVE 389 423.3999999999436 stad 30 14.547000000000004
+M10_NATIVE 399 443.5999999999252 stad 30 13.346999999999987
+M10_NATIVE 408 463.96666666657336 stad 30 2.8620000000000005
+M10_NATIVE 419 484.4666666665547 stad 30 13.829999999999998
+M10_NATIVE 427 504.66666666653634 stad 30 2.1240000000000006
+M10_NATIVE 436 524.8499999998513 stad 30 5.076000000000001
+M10_NATIVE 445 545.2833333331661 stad 30 9.381000000000002
+M10_NATIVE 451 565.3333333331478 stad 30 7.536000000000001
+M10_NATIVE 461 585.5833333331294 stad 30 2.2470000000000003
+M10_NATIVE 470 605.6499999997778 stad 30 6.183000000000002
+M10_NATIVE 479 626.0499999997593 stad 30 1.8780000000000003
+M10_NATIVE 488 646.2999999997409 stad 30 10.980000000000002
+M10_NATIVE 498 666.3999999997226 stad 30 13.563000000000004
+M10_NATIVE 509 686.7833333330374 stad 30 2.135999999999998
+M10_NATIVE 518 707.0999999996856 stad 30 12.087000000000003
+M10_NATIVE 528 727.1333333330007 stad 30 5.990999999999969
+M10_NATIVE 539 747.1499999996491 stad 30 10.365000000000002
+M10_NATIVE 558 767.3333333329641 stad 30 0
+  ✘  1 tests/issue7/independent-drive.spec.ts:6:1 › Zelfstandige rit: volledige native rit met actuele limieten, doorrijdend verkeer en eindstop (13.5m)
+
+
+  1) tests/issue7/independent-drive.spec.ts:6:1 › Zelfstandige rit: volledige native rit met actuele limieten, doorrijdend verkeer en eindstop 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "advice": "Laat gas los en rem rustig. Pas verder aan zicht en verkeer aan.",
+    +     "category": "regel",
+    +     "encounterId": "m10-stad-tram-links",
+    +     "eventId": "DRIVE:SPEED:4",
+    +     "facts": Array [
+    +       "positie x=993.31, z=-158.80 m",
+    +       "snelheid 30.1 km/u",
+    +     ],
+    +     "message": "Te hard: hier geldt maximaal 30 km/u.",
+    +     "ruleIds": Array [
+    +       "SPEED",
+    +     ],
+    +     "time": 370.4333333333251,
+    +   },
+    + ]
+
+       7 |  test.setTimeout(1500000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.text().startsWith('M10_NATIVE'))console.log(m.text());});await page.setViewportSize({width:1000,height:850});await openCurrentPreview(page);await page.selectOption('#missionSelect','10');await page.click('#start');await page.locator('.display-settings summary').click();await page.fill('#pixelRatio','0.5');await page.locator('#pixelRatio').press('Tab');await page.locator('.display-settings summary').click();const held=new Set<string>();let indicator='uit';await page.exposeFunction('m10NativeControls',async(input:{throttle:boolean;brake:boolean;left:boolean;right:boolean},direction:string)=>{if(direction!==indicator){await page.keyboard.press(direction==='links'?'g':direction==='rechts'?'h':'n');indicator=direction;}for(const [key,on] of Object.entries({w:input.throttle,s:input.brake,ArrowLeft:input.left,ArrowRight:input.right})){if(on&&!held.has(key)){await page.keyboard.down(key);held.add(key);}else if(!on&&held.has(key)){await page.keyboard.up(key);held.delete(key);}}});
+       8 |  const result=await page.evaluate(async({definition,source})=>{const pilot=new Function('return ('+source+')')(),control=(window as unknown as {m10NativeControls:(input:unknown,direction:string)=>Promise<void>}).m10NativeControls,begin=performance.now(),samples:unknown[]=[],mismatches:unknown[]=[];let lastLog=0,above30=0;return await new Promise<{completed:boolean;above30:number;encounters:number;samples:unknown[];mismatches:unknown[]}>((resolve,reject)=>{async function frame(){try{const el=document.querySelector<HTMLElement>('.screen')!,v=JSON.parse(el.dataset.vehicle!),m=JSON.parse(el.dataset.mission!),c=JSON.parse(el.dataset.traffic!).course,clock=Number(el.dataset.clock);let at=0,best=Infinity,total=0;for(let i=1;i<definition.path.length;i++){const a=definition.path[i-1],b=definition.path[i],dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz),t=Math.max(0,Math.min(1,((v.x-a.x)*dx+(v.z-a.z)*dz)/(l*l))),d=Math.hypot(v.x-a.x-t*dx,v.z-a.z-t*dz);if(d<best){best=d;at=total+l*t;}total+=l;}const part=definition.parts.find(p=>at<=p.end)??definition.parts.at(-1)!,expected=part.kind==='woonwijk'||part.kind==='rotonde'||at>=definition.endLimitAt?30:60,away=definition.parts.every(p=>Math.abs(p.start-at)>3)&&Math.abs(at-definition.endLimitAt)>3;if(away&&c.limit!==expected)mismatches.push({v,c,expected,at});if(part.kind==='snelweg'&&v.speed*3.6>31&&c.limit===60)above30++;if(clock-lastLog>20){lastLog=clock;samples.push({v,m,c,at});console.log('M10_NATIVE',m.index,clock,part.kind,c.limit,v.speed*3.6);}if(m.completed||performance.now()-begin>1400000){resolve({completed:m.completed,above30,encounters:m.encounterIndex,samples,mismatches});return;}const g=definition.gates.find(g=>c.routeS>g.s-20&&c.routeS<g.s+8&&['links','rechtswissel','uitrit'].includes(g.kind));await control(pilot(definition.path,m.index,v,c),g?.kind==='links'?'links':g?'rechts':'uit');requestAnimationFrame(()=>void frame());}catch(e){reject(e);}}requestAnimationFrame(()=>void frame());});},{definition:JOURNEYS[10],source:journeyPilot.toString()});
+    >  9 |  for(const k of held)await page.keyboard.up(k);await page.locator('.screen').screenshot({path:test.info().outputPath('zelfstandige-rit-volledig-afgerond.png')});await writeFile(test.info().outputPath('metingen.json'),JSON.stringify(result,null,2));expect(result.completed).toBe(true);expect(result.encounters).toBe(JOURNEYS[10].gates.length);expect(result.above30).toBeGreaterThan(2);expect(result.mismatches).toEqual([]);await expect(page.locator('#driveTask')).toContainText('Je bent klaar');await page.click('#missionSave');const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('nederlandse-autorijsimulator-m4-anoniem-v1')!).at(-1));expect(saved.completed).toBe(true);expect(saved.trafficEvents.filter((e:{eventId:string})=>/CONTACT|SPEED/.test(e.eventId))).toEqual([]);expect(errors).toEqual([]);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^
+      10 | });
+      11 |
+        at /workspace/autorijsimulator-issue7/tests/issue7/independent-drive.spec.ts:9:777
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-issue7/independent-drive-Zelfstan-2a937-rijdend-verkeer-en-eindstop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-issue7/independent-drive-Zelfstan-2a937-rijdend-verkeer-en-eindstop/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-issue7/independent-drive-Zelfstan-2a937-rijdend-verkeer-en-eindstop/error-context.md
+
+  Slow test file: tests/issue7/independent-drive.spec.ts (13.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests/issue7/independent-drive.spec.ts:6:1 › Zelfstandige rit: volledige native rit met actuele limieten, doorrijdend verkeer en eindstop 
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

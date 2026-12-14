@@ -22,6 +22,7 @@ export function decideTraffic(f:TrafficFacts):Decision {
  if(!f.signalActive&&f.conflicting){
   if(f.sign==='B6')return d('voorrang',['YIELD_SIGN'],'B6 / haaientanden: geef bestuurders op de kruisende weg voorrang, ook van links.');
   if(f.sign==='geen'){
+   if(f.otherTram)return d('voorrang',['PRIORITY','TRAM_PRIORITY'],'Gelijkwaardig kruispunt: verleen voorrang aan de tram, ook van links.');
    const yieldRequired=f.otherTram||(f.egoUnpaved&&!f.otherUnpaved)||(!f.otherUnpaved&&f.otherFromRight)||(f.egoUnpaved===f.otherUnpaved&&f.otherFromRight);
    if(yieldRequired)return d('voorrang',['PRIORITY'],'Gelijkwaardig kruispunt: verkeer van rechts, met de uitzonderingen voor onverhard/verhard en tram.');
   }

@@ -1,0 +1,11 @@
+import * as THREE from 'three';
+export function cityVehicle(kind:'tram'|'bus'|'vrachtwagen'){
+ const g=new THREE.Group(),length=kind==='tram'?18:kind==='bus'?11:10,width=kind==='vrachtwagen'?2.5:2.4,color=kind==='tram'?'#297eb8':kind==='bus'?'#e4b736':'#bd623c';g.name='city-'+kind;
+ const box=(name:string,x:number,y:number,z:number,w:number,h:number,d:number,c:string,basic=false)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),basic?new THREE.MeshBasicMaterial({color:c}):new THREE.MeshLambertMaterial({color:c}));m.name=name;m.position.set(x,y,z);g.add(m);return m;};
+ box('body',0,1.7,0,width,2.4,length,color);box('roof',0,3,0,width+.05,.18,length,'#d7dcdf');box('front-window',0,2.15,-length/2-.02,width-.25,1.05,.04,'#273b48');box('rear-window',0,2.15,length/2+.02,width-.25,.8,.04,'#273b48');
+ for(const side of [-1,1]){for(let z=-length/2+1;z<length/2-.5;z+=1.6){box('side-window',side*(width/2+.02),2.2,z,.04,.9,1.15,'#354f5d');if(kind!=='vrachtwagen'&&z>-length/2+2)box('passenger-door',side*(width/2+.045),1.25,z,.05,1.7,.06,'#d8dcdd');}for(const z of [-length*.34,length*.34]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.18,12),new THREE.MeshLambertMaterial({color:'#20282c'}));wheel.rotation.z=Math.PI/2;wheel.name='rolling-wheel';wheel.position.set(side*(kind==='tram'?.7175:width/2-.04),kind==='tram'?.55:.5,z);g.add(wheel);}box('npc-headlamp',side*.83,.95,-length/2-.04,.32,.2,.05,'#fff2bf',true);box('npc-tail-lamp',side*.83,1,length/2+.04,.25,.16,.05,'#ff3344',true);const blinker=box('city-indicator',side*(width/2+.03),1.15,-length/2+.3,.07,.17,.28,'#ffb927',true);blinker.userData.side=side;}
+ if(kind==='tram'){for(const side of [-1,1]){const arm=box('pantograph',side*.34,4.3,0,.07,2.8,.07,'#4e565b');arm.rotation.z=side*.45;}box('contact-strip',0,5.6,0,1.45,.09,.12,'#41494d');for(const z of [-3,3])box('articulation',0,1.7,z,width+.04,2.3,.25,'#4e575e');}
+ if(kind==='vrachtwagen'){box('cargo-box',0,2.1,1,width+.1,3,length-3,'#b3c5cd');box('cab',0,1.6,-length/2+1.2,width,2.5,2.4,color);}
+ return g;
+}
+export function animateCityVehicle(g:THREE.Group,kind:string,clock:number,progress=0){g.traverse(o=>{if(o.name==='city-indicator')o.visible=kind==='bus'&&progress<40&&o.userData.side===-1&&clock%.8<.4;});}
