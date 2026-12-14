@@ -3,6 +3,7 @@ import {writeFileSync} from 'node:fs';
 async function openSides(page:Page){test.setTimeout(60000);await page.getByRole('button',{name:'Open / herstel zijvensters'}).click();await expect.poll(()=>page.context().pages().length).toBe(3);const sides=page.context().pages().filter(p=>p!==page);for(const p of sides)await expect(p.locator('#connection')).toHaveText('Verbonden met middenvenster',{timeout:15000});return sides;}
 
 test('breed beeld, kalibratie en terugval behouden de bestaande missie',async({page})=>{
+ test.setTimeout(60000); // Windows software rendering also captures a full-page span screenshot.
  await page.goto('/');await page.getByRole('button',{name:'Start missie'}).click();await page.selectOption('#displayMode','span');
  await expect(page.locator('.screen')).toHaveAttribute('data-mode','span');
  await page.locator('summary').click();await page.locator('#leftAngle').fill('70');await page.locator('#leftAngle').dispatchEvent('change');
@@ -57,7 +58,11 @@ test('tijdelijk pakketverlies bevriest het zijbeeld en herstelt automatisch',asy
  await page.goto('/');await page.getByRole('button',{name:'Start missie'}).click();const sides=await openSides(page);const side=sides[0];
  await side.addInitScript(`const NativeChannel=window.BroadcastChannel;window.__dropFrames=false;window.BroadcastChannel=class extends NativeChannel {set onmessage(handler){super.onmessage=event=>{if(!window.__dropFrames)handler(event);};}};`);
  await side.reload();await expect(side.locator('#connection')).toHaveText('Verbonden met middenvenster');
- await side.evaluate('window.__dropFrames=true');await expect(side.locator('#lostConnection')).toBeVisible({timeout:5000});
+ // Start the fault only from a rendered, connected frame. A stale startup overlay is not evidence of this injected loss.
+ await expect(side.locator('#lostConnection')).toBeHidden();
+ await side.evaluate('window.__dropFrames=true');
+ // Drain the 100 ms interpolation buffer and the 1500 ms stale threshold before sampling the frozen frame.
+ await side.waitForTimeout(1700);await expect(side.locator('#lostConnection')).toBeVisible({timeout:5000});
  const frozen=await side.locator('#sideDrive').getAttribute('data-clock');await page.waitForTimeout(400);await expect(side.locator('#sideDrive')).toHaveAttribute('data-clock',frozen!);
  await side.evaluate('window.__dropFrames=false');await expect(side.locator('#lostConnection')).toBeHidden();
  await expect.poll(async()=>Number(await side.locator('#sideDrive').getAttribute('data-clock'))).toBeGreaterThan(Number(frozen));

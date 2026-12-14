@@ -1,0 +1,4 @@
+import {test,expect} from '@playwright/test';
+test('Avondvoorzieningen in alle tien missies',async({page})=>{
+ await page.goto('/');const result=await page.evaluate(async()=>{const {buildMissionRoad}=await import('/src/world/missions.ts'),{detailWorld}=await import('/src/world/detail.ts'),{buildStreetLamps,setNightSurfaces}=await import('/src/world/night-fixtures.ts');const rows=[];for(let id=1;id<=10;id++){const root=buildMissionRoad(id);detailWorld(root);root.add(buildStreetLamps(id));setNightSurfaces(root,true);let windows=0,lamps=0;root.traverse(o=>{if(o.name==='house-lit-windows')windows++;if(o.name==='street-lamp-lens')lamps++;});rows.push({id,windows,lamps});}return rows;});for(const r of result){expect(r.lamps,String(r.id)).toBeGreaterThan(0);if(r.id>=3&&r.id!==9)expect(r.windows,String(r.id)).toBeGreaterThan(0);}
+});

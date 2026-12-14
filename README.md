@@ -2,6 +2,23 @@
 
 **DEMO — NIET CBR-GECERTIFICEERD. Geen vervanging voor rijles.** Milestone 1 blijft formeel open voor hardware- en duurtests. De gebruiker heeft de ontwikkeling van Milestone 2 en 3 uitdrukkelijk toegestaan terwijl die acceptatie openstaat.
 
+## Nieuwe oefeningen en zichtbaarheid
+
+[Wegmarkering en snelwegborden](docs/WEGMARKERING-EN-SNELWEGBORDEN.md): witte midden- en zijstrepen, hectometerbordjes en tijdige afritbewegwijzering boven de snelweg.
+
+[Snelweg: herstel bij de afrit en het eindvak](docs/SNELWEG-AFRITHERSTEL.md): gemiste bochtpunten blokkeren de eindstop niet meer; de aanwijzing helpt ook bij vooruitstand D.
+
+[Langere ritten met hulpdiensten](docs/HULPDIENSTEN.md): kies een missie en vink **Verlengde rit met hulpdiensten (+400 m)** aan. Eerst de bestaande oefening, daarna extra situaties met politie, ambulance of brandweer. Woonwijk krijgt een woningbrand; Snelweg een fictieve politiecontrole na te hard rijden.
+
+[Herstel van de woonwijkweg en eindstop](docs/WOONWIJK-WEGHERSTEL.md).
+
+[Woonwijk met G5/G6 en een aparte kruispuntenroute](docs/WOONWIJK-EN-KRUISPUNTEN.md): maximaal 15 km/u binnen het erf; Kruispunten heeft een eigen L-route.
+
+- [Achteruit fileparkeren en achteruit een parkeervak in](docs/EXTRA-PARKEREN.md): kies de extra oefening, klik Start missie en schakel met R naar achteruit.
+- [Zebraborden en verlaagde verkeerslichten](docs/ZEBRABORDEN-EN-VERKEERSLICHTEN.md).
+- [Verlichting van andere weggebruikers, huisramen en gevaarlijke punten](docs/VERLICHTING-OMGEVING.md): kies Avond; L bedient de eigen dimlichten.
+- [Onderzoek naar de vijf CI-fouten op fcba33f](docs/CI-FCBA-HERCONTROLE.md). Volledige CI-acceptatie blijft afzonderlijk nodig.
+
 ## Besloten thuispreview zonder commando’s
 
 [Open of hervat je persoonlijke thuistest in GitHub Codespaces](https://codespaces.new/Reinirus/autorijsimulator-1.2/tree/codex/m5c-thuispreview?quickstart=1).
@@ -71,7 +88,7 @@ npm ci
 npm run dev
 ```
 
-Open de lokale Vite-URL. Start de missie. W/↑ vooruit; ↓/Z eerst remmen en daarna achteruit. S/spatie is uitsluitend remmen. A/← en D/→ sturen. Na handmatig R kiezen geeft W/↑ gas in R. Laat toetsen los om gas/stuurinput te beëindigen; de auto rolt uit. Bij focusverlies wordt de bediening gewist. Bestuur vanuit het middenvenster.
+Open de lokale Vite-URL. Start de missie. W/↑ vooruit; ↓/Z eerst remmen en daarna achteruit. S is gewoon remmen. Spatie/E en de knop Noodstop voeren een noodstop uit tot stilstand. A/← en D/→ sturen. Na handmatig R kiezen geeft W/↑ gas in R. Laat toetsen los om gas/stuurinput te beëindigen; de auto rolt uit. Bij focusverlies wordt de bediening gewist. Bestuur vanuit het middenvenster.
 
 ## Schermmodi
 
@@ -123,3 +140,21 @@ Bij een andere repositorynaam: stel BASE_PATH bij bouwen en PAGES_BASE bij de te
 De M4-ontwikkelversie staat voor beoordeling op branch milestone-4-rijmissies van Reinirus/autorijsimulator-1.2. De CI-workflow controleert push en pull requests. Pages wordt alleen via workflow_dispatch gestart; deze overdracht publiceert niet en merge naar main vereist beoordeling.
 
 Lees docs/TESTVERSLAG.md voor de werkelijk uitgevoerde controles en beperkingen, docs/OVERDRACHT_M3.md voor de pakketvergelijking, docs/M4_TECHNISCHE_BASIS.md voor het oordeel over M4 en docs/ARCHITECTUUR.md voor de opbouw. Historische verslagen zijn afzonderlijk bewaard. De zes M3-situaties zijn een begrensd verkeersmodel; menselijke juridische/didactische review en hardware-/duuracceptatie blijven open. Eigen code MIT, procedurele geometrie, geen gekopieerde CBR-content.
+
+Voor controle van de actieve preview en vijf korte bedieningsproeven: [Issue 7 — preview en bediening](docs/ISSUE7-PREVIEW-BEDIENING.md).
+
+### Extra snelwegroute met tankstop
+
+Kies **Snelweg met tankstop** bij de missiekeuze. Rijd naar pomp 1, tank, voeg opnieuw in en eindig op de parkeerplaats. [Handleiding met browserbeelden](docs/SNELWEG-TANKSTOP.md).
+
+Voor constante snelheid en uitleg over de blauwe routehulp: [Cruisecontrol](docs/CRUISECONTROL.md).
+
+Voor de nieuwe zijlijnen, fietssymbolen en gezichten: [Wegbeeld en personen](docs/WEGBEELD.md).
+
+Voor bochtadvies, cruisecontrol en de finish van missie 8: [Buitenwegen](docs/BUITENWEGEN.md).
+
+Voor dierenweides, tuinen en werkende hekken: [Omgeving](docs/OMGEVING.md).
+
+Voor vrije huisingangen, vierkante weides en rijden met dimlicht: [Dag, avond en erven](docs/DAG-AVOND-EN-ERVEN.md).
+
+Voor voortuintjes, zijtuinen en de hemel in alle missies: [Huistuinen en luchtomgeving](docs/HUISTUINEN-EN-LUCHT.md).

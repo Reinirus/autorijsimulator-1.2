@@ -1,0 +1,910 @@
+{
+  "completed": true,
+  "above30": 184,
+  "encounters": 12,
+  "samples": [
+    {
+      "v": {
+        "x": 1.55,
+        "z": -0.820506944444416,
+        "heading": 0,
+        "speed": 0.6241666666666668,
+        "steering": 0
+      },
+      "m": {
+        "id": 10,
+        "index": 7,
+        "completed": false,
+        "encounterId": "m10-rechts",
+        "encounterIndex": 0
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 23.820506944444414,
+        "visibility": 140,
+        "limit": 30,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666
+        },
+        "checked": [
+          "m10-rechts"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 23.820506944444414
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": -37.98171527777758,
+        "heading": 0,
+        "speed": 2.0341666666666605,
+        "steering": 0
+      },
+      "m": {
+        "id": 10,
+        "index": 16,
+        "completed": false,
+        "encounterId": "m10-B6",
+        "encounterIndex": 1
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 60.98171527777758,
+        "visibility": 140,
+        "limit": 30,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645
+        },
+        "checked": [
+          "m10-rechts"
+        ],
+        "risks": [],
+        "stopDistance": 15.938284722222418,
+        "stopReason": "B6 / haaientanden: geef bestuurders op de kruisende weg voorrang, ook van links.",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 60.98171527777758
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": -78.22238194444436,
+        "heading": 0,
+        "speed": 2.6291666666666584,
+        "steering": 0
+      },
+      "m": {
+        "id": 10,
+        "index": 27,
+        "completed": false,
+        "encounterId": "m10-licht",
+        "encounterIndex": 2
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 101.22238194444436,
+        "visibility": 140,
+        "limit": 30,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6"
+        ],
+        "risks": [],
+        "stopDistance": 29.197618055555637,
+        "stopReason": "Rood: stop vóór de bestemde stopstreep.",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 101.22238194444436
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": -119.97479861111084,
+        "heading": 0,
+        "speed": 0.4875000000000001,
+        "steering": 0
+      },
+      "m": {
+        "id": 10,
+        "index": 37,
+        "completed": false,
+        "encounterId": "m10-ring-B6",
+        "encounterIndex": 3
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 142.97479861111083,
+        "visibility": 140,
+        "limit": 30,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 142.97479861111083
+    },
+    {
+      "v": {
+        "x": 1.55,
+        "z": -165.69754166666632,
+        "heading": 0,
+        "speed": 1.398333333333306,
+        "steering": 0
+      },
+      "m": {
+        "id": 10,
+        "index": 49,
+        "completed": false,
+        "encounterId": "m10-ring-B6",
+        "encounterIndex": 3
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 188.69754166666632,
+        "visibility": 140,
+        "limit": 30,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 188.69754166666632
+    },
+    {
+      "v": {
+        "x": 9.169361119860179,
+        "z": -194.02386385893686,
+        "heading": 1.0632338991462749,
+        "speed": 1.2050000000000003,
+        "steering": -0.24583333333333343
+      },
+      "m": {
+        "id": 10,
+        "index": 68,
+        "completed": false,
+        "encounterId": "m10-ring-afslag",
+        "encounterIndex": 4
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 221.90854760852685,
+        "visibility": 140,
+        "limit": 30,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 221.90854760852685
+    },
+    {
+      "v": {
+        "x": 64.87640968617923,
+        "z": -201.31616854570098,
+        "heading": 1.6823997949715894,
+        "speed": 2.086666666666643,
+        "steering": -0.5099999999999999
+      },
+      "m": {
+        "id": 10,
+        "index": 91,
+        "completed": false,
+        "encounterId": "m10-buitenweg-volgen",
+        "encounterIndex": 5
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 282.5877447733023,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 282.5877447733023
+    },
+    {
+      "v": {
+        "x": 133.31138585959204,
+        "z": -225.57613813097555,
+        "heading": 1.1889754273496365,
+        "speed": 6.750833333333334,
+        "steering": 0.17376922750213136
+      },
+      "m": {
+        "id": 10,
+        "index": 116,
+        "completed": false,
+        "encounterId": "m10-buitenweg-fietser",
+        "encounterIndex": 6
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 358.15816937708667,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 358.15816937708667
+    },
+    {
+      "v": {
+        "x": 193.3087064455613,
+        "z": -210.66765909514774,
+        "heading": 2.6135850817649993,
+        "speed": 0.6008333333333321,
+        "steering": 0.52
+      },
+      "m": {
+        "id": 10,
+        "index": 136,
+        "completed": false,
+        "encounterId": "m10-buitenweg-fietser",
+        "encounterIndex": 6
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 426.83939820108867,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 426.83939820108867
+    },
+    {
+      "v": {
+        "x": 241.86854212740684,
+        "z": -172.6383421186146,
+        "heading": 1.6003143209606678,
+        "speed": 0,
+        "steering": -0.07333333333333308
+      },
+      "m": {
+        "id": 10,
+        "index": 154,
+        "completed": false,
+        "encounterId": "m10-invoegen",
+        "encounterIndex": 7
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 491.4022649719152,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": 8.976491334035341,
+        "leadSpeed": 1.9968157071588524,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 491.4022649719152
+    },
+    {
+      "v": {
+        "x": 281.2038802346336,
+        "z": -172.98253640512266,
+        "heading": 1.6822647991074728,
+        "speed": 3.8358333333333343,
+        "steering": 0.14166666666666664
+      },
+      "m": {
+        "id": 10,
+        "index": 164,
+        "completed": false,
+        "encounterId": "m10-invoegen",
+        "encounterIndex": 7
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 530.737603079142,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": 9.93004759111068,
+        "leadSpeed": 1.999994663450263,
+        "headway": 2.5887588766745195,
+        "mode": "leren"
+      },
+      "at": 530.737603079142
+    },
+    {
+      "v": {
+        "x": 322.3436422954801,
+        "z": -173.26151350865155,
+        "heading": 1.5328021259471696,
+        "speed": 0.4875000000000001,
+        "steering": 0.4433333333333332
+      },
+      "m": {
+        "id": 10,
+        "index": 175,
+        "completed": false,
+        "encounterId": "m10-invoegen",
+        "encounterIndex": 7
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 571.8773651399885,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": 9.519836738580251,
+        "leadSpeed": 1.9986381997367528,
+        "headway": 19.527870232985126,
+        "mode": "leren"
+      },
+      "at": 571.8773651399885
+    },
+    {
+      "v": {
+        "x": 367.4690539916785,
+        "z": -174.5166338361862,
+        "heading": 1.4689041955924225,
+        "speed": 6.2216666666666685,
+        "steering": -0.2038002926856867
+      },
+      "m": {
+        "id": 10,
+        "index": 183,
+        "completed": false,
+        "encounterId": "m10-invoegen",
+        "encounterIndex": 7
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 617.0469335819005,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": 20.636719350063093,
+        "leadSpeed": 9.993264549241648,
+        "headway": 3.31691176266752,
+        "mode": "leren"
+      },
+      "at": 617.0469335819005
+    },
+    {
+      "v": {
+        "x": 500.41269741731816,
+        "z": -177.38457093014355,
+        "heading": 1.6310471940715385,
+        "speed": 7.438333333333172,
+        "steering": -0.1075190006812159
+      },
+      "m": {
+        "id": 10,
+        "index": 216,
+        "completed": false,
+        "encounterId": "m10-invoegen",
+        "encounterIndex": 7
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 750.0392228562538,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 750.0392228562538
+    },
+    {
+      "v": {
+        "x": 654.055890298331,
+        "z": -183.84875757828635,
+        "heading": 1.5486335188750548,
+        "speed": 8.768333333332706,
+        "steering": 0.07336762769949551
+      },
+      "m": {
+        "id": 10,
+        "index": 260,
+        "completed": false,
+        "encounterId": "m10-wissel-rechts",
+        "encounterIndex": 9
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 903.9306789715788,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser",
+          "m10-invoegen",
+          "m10-wissel-links"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 903.9306789715788
+    },
+    {
+      "v": {
+        "x": 829.0629456704982,
+        "z": -179.91735445611567,
+        "heading": 1.6329913553361601,
+        "speed": 9.42749999999872,
+        "steering": -0.01840861986253377
+      },
+      "m": {
+        "id": 10,
+        "index": 308,
+        "completed": false,
+        "encounterId": "m10-uitvoegen",
+        "encounterIndex": 11
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 1079.0695222028226,
+        "visibility": 140,
+        "limit": 60,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser",
+          "m10-invoegen",
+          "m10-wissel-links",
+          "m10-wissel-rechts",
+          "m10-remmend-verkeer"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 1079.0695222028226
+    },
+    {
+      "v": {
+        "x": 997.0118532480425,
+        "z": -158.56906947148047,
+        "heading": 1.597911191280501,
+        "speed": 2.308333333331407,
+        "steering": 0.17999999999999997
+      },
+      "m": {
+        "id": 10,
+        "index": 357,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 12
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 1249.9461248529117,
+        "visibility": 140,
+        "limit": 30,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser",
+          "m10-invoegen",
+          "m10-wissel-links",
+          "m10-wissel-rechts",
+          "m10-remmend-verkeer",
+          "m10-uitvoegen"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 1249.9461248529117
+    },
+    {
+      "v": {
+        "x": 1033.444081988799,
+        "z": -154.55942130940795,
+        "heading": 1.6097561373957892,
+        "speed": 0.28250000000000003,
+        "steering": -0.19999999999999996
+      },
+      "m": {
+        "id": 10,
+        "index": 372,
+        "completed": false,
+        "encounterId": "",
+        "encounterIndex": 12
+      },
+      "c": {
+        "difficulty": "rustig",
+        "seed": 1010,
+        "routeS": 1286.7778215872024,
+        "visibility": 140,
+        "limit": 30,
+        "activated": {
+          "m10-rechts-verkeer": 0.016666666666666666,
+          "m10-B6-verkeer": 34.733333333332645,
+          "m10-licht-verkeer": 62.066666666664425,
+          "m10-ringauto": 100.01666666666227,
+          "m10-m8-voorligger": 135.16666666666637,
+          "m10-m8-tegenligger": 137.68333333333504,
+          "m10-m8-fietser": 161.35000000002054,
+          "m10-snelweg-auto-0": 193.0166666667124,
+          "m10-snelweg-auto-1": 193.0166666667124,
+          "m10-snelweg-auto-2": 193.0166666667124,
+          "m10-snelweg-auto-3": 193.0166666667124,
+          "m10-snelweg-auto-4": 193.0166666667124,
+          "m10-snelweg-auto-5": 193.0166666667124,
+          "m10-snelweg-auto-8": 193.0166666667124
+        },
+        "checked": [
+          "m10-rechts",
+          "m10-B6",
+          "m10-licht",
+          "m10-ring-B6",
+          "m10-ring-afslag",
+          "m10-buitenweg-volgen",
+          "m10-buitenweg-fietser",
+          "m10-invoegen",
+          "m10-wissel-links",
+          "m10-wissel-rechts",
+          "m10-remmend-verkeer",
+          "m10-uitvoegen"
+        ],
+        "risks": [],
+        "stopDistance": null,
+        "stopReason": "",
+        "leadGap": null,
+        "leadSpeed": null,
+        "headway": null,
+        "mode": "leren"
+      },
+      "at": 1286.7778215872024
+    }
+  ],
+  "mismatches": []
+}

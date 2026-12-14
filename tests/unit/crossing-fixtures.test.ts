@@ -1,0 +1,10 @@
+import {it,expect} from 'vitest';
+import * as THREE from 'three';
+import {addCrossingSigns} from '../../src/world/crossing-signs';
+import {buildScenarioRoad} from '../../src/world/scenarios';
+import {addSignalHeads,SIGNAL_HEIGHTS,updateSignalHeads} from '../../src/world/signals';
+import {ROUTES} from '../../src/missions/route';
+import {definitionFor} from '../../src/missions/encounters';
+it.each([0,Math.PI/2,Math.PI,-Math.PI/2])('L2-borden staan voor beide richtingen buiten de rijbaan, hoek %f',heading=>{const g=new THREE.Group(),p={x:20,z:-30};addCrossingSigns(g,p,heading);const signs=g.children;expect(signs).toHaveLength(2);for(const s of signs){const dx=s.position.x-p.x,dz=s.position.z-p.z,lateral=dx*Math.cos(heading)+dz*Math.sin(heading),along=dx*Math.sin(heading)-dz*Math.cos(heading);expect(Math.abs(lateral)).toBeCloseTo(5.5);expect(along*s.userData.side).toBeLessThan(0);const normal=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),s.rotation.y),toward=new THREE.Vector3(-Math.sin(heading),0,Math.cos(heading)).multiplyScalar(s.userData.side);expect(normal.dot(toward)).toBeCloseTo(1);}});
+it.each([3,5,6])('alle echte zebra’s in straatmissie %i hebben L2; onverwacht oversteken krijgt geen zebra-bord',id=>{for(const e of ROUTES[id].encounters){const d=definitionFor(e),g=buildScenarioRoad(e.scenario,d,Boolean(e.signals));expect(g.children.filter(o=>o.name==='crossing-sign-L2')).toHaveLength(d.zebra?2:0);}});
+it('lagere lichtkoppen houden hun kleurfasen en blijven aan de bermkant van de stoep',()=>{const g=new THREE.Group(),plan={offset:0,red:12,green:15,yellow:3};addSignalHeads(g,plan,6,true);for(const clock of [0,12,27]){updateSignalHeads(g,clock);g.traverse(o=>{if(o.name==='route-signal'){const v=o.getWorldPosition(new THREE.Vector3());expect(v.y).toBeLessThan(3);expect(v.y).toBeGreaterThan(2);expect(Math.abs(v.x)).toBeGreaterThan(5.3);}});}expect(SIGNAL_HEIGHTS.rood).toBe(2.95);});

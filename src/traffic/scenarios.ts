@@ -13,8 +13,9 @@ export function advanceScenarioActors(state:WorldState,def:ScenarioDefinition,dt
   if(def.signal&&a.x< -6){const light=state.scenario!.crossLight??crossLight(state.clock);const crossRed=light==='rood';const crossYellow=light==='oranje';const gap=-6.1-a.x;const canStop=a.speed*a.speed/(2*NPC_MODEL.braking)<=gap;
    if(crossRed||(crossYellow&&canStop)){desired=Math.min(desired,Math.sqrt(2*NPC_MODEL.braking*Math.max(0,gap)));if(gap<.08)desired=0;reason='wachten';}}
   const futureEgo={...v,x:v.x+Math.sin(v.heading)*v.speed*NPC_MODEL.predictionSeconds,z:v.z-Math.cos(v.heading)*v.speed*NPC_MODEL.predictionSeconds};
-  const future=nextRoutePoint(a,a.speed*NPC_MODEL.predictionSeconds);
-  if(overlapBodies(future,futureEgo)||overlapBodies(a,v)){desired=0;reason='noodrem';}
+  const future=nextRoutePoint(a,Math.max(a.speed,desired)*NPC_MODEL.predictionSeconds);
+  const touching=overlapBodies(a,v),separating=Math.hypot(a.x-v.x,a.z-v.z)>.5&&Math.hypot(future.x-futureEgo.x,future.z-futureEgo.z)>Math.hypot(a.x-v.x,a.z-v.z)+.001;
+  if(touching?!separating:overlapBodies(future,futureEgo)){desired=0;reason='noodrem';}
   const change=desired>a.speed?NPC_MODEL.acceleration*dt:-NPC_MODEL.braking*dt;const speed=Math.max(0,desired>a.speed?Math.min(desired,a.speed+change):Math.max(desired,a.speed+change));
   const moved=nextRoutePoint({...a,speed,mode:reason},(a.speed+speed)*dt/2);
   return moved;
