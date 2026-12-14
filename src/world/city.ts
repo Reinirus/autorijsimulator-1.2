@@ -1,6 +1,6 @@
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import * as THREE from 'three';
-import {CITY} from '../missions/city-course';
+import {CITY,CITY_ZEBRAS} from '../missions/city-course';
 import {ribbon,sign} from './advanced';
 import {streetEdges,dashedCentre,cycleLane,bicycleSymbol} from './road-markings';
 import {addCrossingSigns} from './crossing-signs';
@@ -11,7 +11,7 @@ export function buildCity(){const g=new THREE.Group();g.name='city-district';con
  for(let z=20;z>-680;z-=5)if(CITY.crossings.every(c=>Math.abs(z-c)>8))for(const side of [-1,1]){box('city-sidewalk',side*8.4,.13,z,3.2,.22,5,'#adb5b8');if(!(side===1&&z<=-355&&z>=-435))g.add(cycleLane([{x:side*5.6,z:z+2.5},{x:side*5.6,z:z-2.5}],1.4,.15));if(z%40===20&&!(side===1&&z<=-355&&z>=-435))g.add(bicycleSymbol(side*5.6,z,side===1?0:Math.PI,.7,.18));}
  g.add(cycleLane([{x:5.6,z:-352.5},{x:10.8,z:-365},{x:10.8,z:-420},{x:5.6,z:-437.5}],1.4,.15));
  for(const z of [CITY.tramZ,CITY.lightZ]){for(const rail of [-.7175,.7175])box('tram-rail',0,.12,z+rail,260,.035,.065,'#c3cdd2');for(let x=-128;x<130;x+=2)box('tram-sleeper',x,.08,z,.15,.06,2.1,'#73716b');for(const x of [-40,-12,12,40]){box('tram-wire-pole',x,2.9,z-4.8,.12,5.8,.12,'#667579');box('tram-wire-arm',x,5.6,z-2.4,.1,.1,4.8,'#667579');}box('tram-contact-wire',0,5.62,z,260,.025,.025,'#6d777d');}
- for(const z of [CITY.zebraZ,CITY.bikeZ]){for(let x=-3.6;x<4;x+=.9)box('city-zebra',x,.12,z,.48,.025,2.5,'white');addCrossingSigns(g,{x:0,z},0,4);}
+ for(const z of CITY_ZEBRAS){for(let x=-3.6;x<4;x+=.9)box('city-zebra',x,.12,z,.48,.025,2.5,'white');addCrossingSigns(g,{x:0,z},0,4);}
  const lights=new THREE.Group();lights.position.z=CITY.lightZ;addSignalHeads(lights,{offset:0,red:12,green:15,yellow:3},8,false);for(const head of lights.children)if(head.position.x>0)head.position.x=4.55;g.add(lights);box('city-stop-line',1.8,.12,CITY.lightZ+8,3.6,.02,.22,'white');
  box('bus-bay',5.5,.07,CITY.busZ-6,3,.04,24,'#48515a');box('bus-shelter-roof',8.5,2.7,CITY.busZ-4,2.4,.15,5,'#3f7b86');for(const z of [CITY.busZ-6,CITY.busZ-2])box('bus-shelter-post',9,1.35,z,.12,2.7,.12,'#76929c');box('bus-stop-board',7.4,2.4,CITY.busZ,1,.75,.1,'#f5c640');
  box('city-finish-parking',5.2,.065,-657.5,3.4,.04,45,'#48515a');

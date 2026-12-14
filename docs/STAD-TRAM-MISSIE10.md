@@ -1,6 +1,6 @@
 # Missie 10: van snelweg naar stad en tram
 
-Ontwikkelbranch: `codex/missie10-stad-en-tram-20261214`, vanaf `2af2ed0`. Niet gepusht of gemerged.
+Ontwikkelbranch: `codex/missie10-stad-en-tram-20261214`, vanaf `2af2ed0`. De eerste versie `ea279dc` is met toestemming gepusht; niet gemerged.
 
 ## Route en stad
 
@@ -40,7 +40,7 @@ De wettelijke bron is op 14 december 2026 geraadpleegd: [RVV 1990, geldend vanaf
 
 De gereden geregelde kruising gebruikt het bestaande driekleurige verkeerslichtmodel. Speciale witte tram/buslichten worden in de theorie behandeld.
 
-## Controle en bewijs
+## Controle en bewijs van de eerste stadsuitbreiding (`ea279dc`)
 
 De modeltests rijden met echte voertuigfysica. De volledige browsertest bedient de bestaande toetsen en leest telemetrie; hij schrijft geen voertuigpositie of klok.
 
@@ -58,3 +58,21 @@ Bewijs: [modeltests](qa/stad-tram/modeltests.log), [browsercontroles](qa/stad-tr
 Platform: Chromium 156 op Debian Linux met softwarematige WebGL. Geen nieuwe lokale Windows/Edge-run. De laatste volledige browserrit is geslaagd in 12,8 minuten: alle 17 ontmoetingen, correcte limieten, eindvak bereikt, opgeslagen rapport zonder CONTACT- of SPEED-meldingen en geen JavaScript-paginafouten. Zie [volledige browserrit](qa/stad-tram/volledige-browserrit.log), [metingen](qa/stad-tram/metingen.json) en [afgeronde rit](qa/stad-tram/zelfstandige-rit-volledig-afgerond.png).
 
 Testhistorie: een eerdere volledige browserrit haalde alle 17 ontmoetingen en het eindvak, maar werd terecht afgekeurd op een snelheidsmelding bij 30,1 km/u na de afrit. De geautomatiseerde bestuurder remde te laat af. De eerste aanpassing daarvan hield vervolgens het gas blijvend los; die rit is afgebroken. Alleen de testbesturing is aangepast om vóór de limietovergang af te remmen en daarna weer gas te geven. De snelheidsovertredingscontrole van de simulator is niet versoepeld. De bestanden met `tweede-` tonen de eerdere afgekeurde rit.
+
+## Herstel zebrapaden en snelheden (14 december 2026)
+
+Beide stadszebra’s liggen nu 14 meter vóór de betreffende kruisingsas. De kruisende straat is 8 meter breed; ook de volledige 2,5 meter diepe zebra ligt dus buiten het kruisingsvlak. Borden, voetgangersroute, stopafstand en beoordeling volgen de nieuwe oversteekplek. De fietser kruist op zijn eigen kruising en rijdt niet over deze zebra.
+
+Missie 10 heeft nu 60 km/u op de toerit, 100 km/u op de hoofdrijbaan, 60 km/u op de afrit en 30 km/u vanaf de bestaande stadsaanloop. De A1-borden en modelgrenzen zijn aangepast. Cruisecontrol laat in missie 10 maximaal 100 kiezen en gebruikt de actuele limiet van het wegdeel. De fysica kan 100 werkelijk bereiken en remt geleidelijk; er is geen sprong omlaag bij het wisselen van limiet. De bestaande achteruitlimiet blijft gelden. Andere missies behouden hun bestaande snelheidsinstellingen.
+
+De nieuwe verificatie wordt apart opgeslagen onder `docs/qa/m10-zebra-snelheid`; de eerdere volledige browserrit hierboven is bewijs van `ea279dc`, niet van deze herstelversie.
+
+Herstelversie gecontroleerd in Chromium 156 op Debian Linux:
+
+- **510 modeltests (53 bestanden)** geslaagd, inclusief volledige fysieke ritten bij rustig en druk verkeer, nieuwe snelheidsgrenzen en cruisecontrol op 100 met geleidelijk afremmen naar 60.
+- **Vier browsercontroles** geslaagd: dag/avond en stadsbeelden, tramtheorie, verplaatste zebra met één seconde remreactie bij 30 km/u en doorrijden na de voetganger, cruisecontrol-keuze tot 100 en terugschakelen naar missie 9.
+- TypeScript/Vite-build en ESLint geslaagd.
+- Gecontroleerd dat 100 op de snelweg geen snelheidsmelding geeft, 110 wel en 70 op de afrit wel; de auto wordt daarbij niet kunstmatig naar 60 begrensd.
+- Geen nieuwe volledige native browserrit of Windows/Edge-run voor deze herstelversie. De volledige route is wel opnieuw in de modeltests gereden.
+
+Bewijs: [modeltests](qa/m10-zebra-snelheid/modeltests.log), [browsercontroles](qa/m10-zebra-snelheid/browser.log), [verplaatste zebra](qa/m10-zebra-snelheid/stad-zebra.png), [remproef](qa/m10-zebra-snelheid/stadszebra-remproef.png).
