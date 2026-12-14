@@ -1,3 +1,4 @@
+import {START_BAY} from '../missions/start-bay';
 import {addCrossingSigns} from './crossing-signs';
 import {SIGNAL_HEIGHTS} from './signals';
 import {cycleLane,bicycleSymbol} from './road-markings';
@@ -21,7 +22,7 @@ export function buildScenarioRoad(id:ScenarioId,definition?:ScenarioDefinition,r
  }
  if(def.zebra)addCrossingSigns(group,{x:0,z:10},0,3.6,0,def.signal);
  if(def.zebra)for(let x=-3.5;x<4;x+=1)box(x,10,.5,2,'white').name='zebra-stripe';
- if(id==='wegrijden'){box(5.2,20,3.2,8,'#464e56').position.y=.04;box(6.75,20,.08,8,'white');box(5.2,24,3.2,.08,'white');box(5.2,16,3.2,.08,'white');}
+ if(id==='wegrijden'){const mid=(START_BAY.minZ+START_BAY.maxZ)/2,length=START_BAY.maxZ-START_BAY.minZ;box(5.2,mid,3.2,length,'#464e56').position.y=.04;box(6.75,mid,.08,length,'white');for(const z of [START_BAY.minZ,START_BAY.maxZ])box(5.2,z,3.2,.08,'white');}
  return group;
 }
 export function disposeGroup(group:THREE.Group){const materials=new Set<THREE.Material>(),textures=new Set<THREE.Texture>();group.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();if(o instanceof THREE.InstancedMesh)o.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material]){materials.add(m);if('map' in m&&m.map instanceof THREE.Texture)textures.add(m.map);}}});for(const t of textures)t.dispose();for(const m of materials)m.dispose();group.removeFromParent();}

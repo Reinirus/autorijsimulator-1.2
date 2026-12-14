@@ -1,3 +1,4 @@
+import {START_BAY} from '../missions/start-bay';
 import {homes,homeLocal,homeWorld,type Home} from './housing';
 import {ROUTES} from '../missions/route';
 import {COURSES,poseAt,projection,lengths,type Point} from '../missions/advanced-course';
@@ -12,7 +13,7 @@ export type Landscape={plots:Plot[];furniture:Furniture[];fences:Fence[];gardens
 export const plotWorld=(p:Plot,x:number,z:number)=>({x:p.x+x*Math.cos(p.heading)-z*Math.sin(p.heading),z:p.z+x*Math.sin(p.heading)+z*Math.cos(p.heading)});
 export const plotLocal=(p:Plot,q:Point)=>({x:(q.x-p.x)*Math.cos(p.heading)+(q.z-p.z)*Math.sin(p.heading),z:-(q.x-p.x)*Math.sin(p.heading)+(q.z-p.z)*Math.cos(p.heading)});
 export function sceneryRoadAt(id:number,q:Point,service=false):boolean {
- if(id<3)return Math.abs(q.x)<4.4&&q.z> -78&&q.z<48||Math.abs(q.z)<4.4&&Math.abs(q.x)<38||(q.x>3&&q.x<8&&q.z>14&&q.z<26||q.x>18&&q.x<33&&q.z>3&&q.z<8);
+ if(id<3)return Math.abs(q.x)<4.4&&q.z> -78&&q.z<48||Math.abs(q.z)<4.4&&Math.abs(q.x)<38||(q.x>START_BAY.minX-.6&&q.x<START_BAY.maxX+1.2&&q.z>START_BAY.minZ-2&&q.z<START_BAY.maxZ+2||q.x>18&&q.x<33&&q.z>3&&q.z<8);
  if(id<7)return streetSegments(ROUTES[id]).some(r=>q.x>r.minX-1&&q.x<r.maxX+1&&q.z>r.minZ-1&&q.z<r.maxZ+1);
  if(id===7&&[{x:0,z:-7},{x:100,z:-75}].some(p=>Math.abs(p.x-q.x)<14&&Math.abs(p.z-q.z)<4))return true;
  if(id<9)return COURSES[id as 7|8].rings.some(r=>Math.hypot(q.x-r.x,q.z-r.z)<20)||[-1,0,1].some(x=>[-1,0,1].some(z=>{
@@ -24,6 +25,7 @@ export function sceneryRoadAt(id:number,q:Point,service=false):boolean {
 }
 // Gardens fit beside the actual residential pavement; the larger route corridor remains for fences.
 export function gardenRoadAt(id:number,q:Point,service=false):boolean {
+ if(id<3)return Math.abs(q.x)<4.4&&q.z> -78&&q.z<48||Math.abs(q.z)<4.4&&Math.abs(q.x)<38||q.x>START_BAY.minX-.15&&q.x<START_BAY.maxX+.15&&q.z>START_BAY.minZ-.15&&q.z<START_BAY.maxZ+.15||q.x>18&&q.x<33&&q.z>3&&q.z<8;
  if(id===10)for(const part of JOURNEYS[10].parts)if(part.kind==='woonwijk'){const dx=q.x-part.origin.x,dz=q.z-part.origin.z,x=1.55+dx*Math.cos(part.heading)+dz*Math.sin(part.heading),z=23-dx*Math.sin(part.heading)+dz*Math.cos(part.heading);if(Math.abs(x)<85&&z> -155&&z<45)return Math.abs(x)<5.25&&z> -150&&z<45||[0,-60,-115].some(at=>Math.abs(z-at)<5.25&&x> -61&&x<81);}
  return sceneryRoadAt(id,q,service);
 }
@@ -56,6 +58,6 @@ export function landscapeLayout(id=1,service=false):Landscape {
  const fences:Fence[]=[];for(const p of plots)if(p.kind!=='garden'){const corners=[plotWorld(p,-p.w/2,-p.d/2),plotWorld(p,p.w/2,-p.d/2),plotWorld(p,p.w/2,p.d/2),plotWorld(p,-p.w/2,p.d/2)];corners.forEach((a,i)=>fences.push({a,b:corners[(i+1)%4]}));}
  // Houses stand completely free. Roadside fences only remain outside residential areas.
  for(let s=2;s<total-4;s+=4)for(const side of [-1,1]){const a=poseAt(path,s),b=poseAt(path,s+3.8),off=side*6.2-1.55,edge={a:{x:a.x+off*Math.cos(a.heading),z:a.z+off*Math.sin(a.heading)},b:{x:b.x+off*Math.cos(b.heading),z:b.z+off*Math.sin(b.heading)}};if(!housing.some(h=>[0,.5,1].some(t=>{const q=homeLocal(h,{x:edge.a.x+(edge.b.x-edge.a.x)*t,z:edge.a.z+(edge.b.z-edge.a.z)*t});return Math.abs(q.x)<11&&Math.abs(q.z)<11||(id===7||id===8)&&Math.abs(q.x-1.45)<4&&q.z> -34&&q.z<0;}))&&[0,.5,1].every(t=>!sceneryRoadAt(id,{x:edge.a.x+(edge.b.x-edge.a.x)*t,z:edge.a.z+(edge.b.z-edge.a.z)*t},service)))fences.push(edge);}
- const gardens:HomeGarden[]=id===9?[]:housing.map(site=>{const home={...site,heading:id===7||id===8?site.heading:site.x>0?Math.PI/2:-Math.PI/2};return {home,beds:[{x:-1.4,z:-4.1,w:2,d:1.2,kind:'front' as const},{x:-4.1,z:0,w:1.2,d:4.8,kind:'side' as const},{x:4.1,z:0,w:1.2,d:4.8,kind:'side' as const}].flatMap(b=>{const options=b.kind==='front'?[b]:[b,{...b,x:Math.sign(b.x)*3,w:.6,d:3.6},{...b,z:3.5,d:2.4},{...b,z:-3.5,d:2.4},{...b,x:Math.sign(b.x)*3,w:.6,z:3.5,d:2.4}];const found=options.find(b=>[-.5,0,.5].every(x=>[-.5,0,.5].every(z=>!gardenRoadAt(id,homeWorld(home,b.x+x*b.w,b.z+z*b.d),service))));return found?[found]:[];})};});
+ const gardens:HomeGarden[]=id===9?[]:housing.map(site=>{const home={...site,heading:id===7||id===8?site.heading:site.x>0?Math.PI/2:-Math.PI/2};return {home,beds:[{x:-1.4,z:-4.1,w:2,d:1.2,kind:'front' as const},{x:-4.1,z:0,w:1.2,d:4.8,kind:'side' as const},{x:4.1,z:0,w:1.2,d:4.8,kind:'side' as const}].flatMap(b=>{const options=b.kind==='front'?[b,{...b,z:-3.55,d:.5}]:[b,{...b,x:Math.sign(b.x)*3,w:.6,d:3.6},{...b,z:3.5,d:2.4},{...b,z:-3.5,d:2.4},{...b,x:Math.sign(b.x)*3,w:.6,z:3.5,d:2.4}];const found=options.find(b=>[-.5,0,.5].every(x=>[-.5,0,.5].every(z=>!gardenRoadAt(id,homeWorld(home,b.x+x*b.w,b.z+z*b.d),service))));return found?[found]:[];})};});
  const result={plots,furniture,fences,gardens};cache.set(key,result);return result;
 }

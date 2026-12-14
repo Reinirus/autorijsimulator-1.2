@@ -1,3 +1,4 @@
+import {START_BAY} from '../missions/start-bay';
 import * as THREE from 'three';
 import {ROUTES} from '../missions/route';
 import {COURSES,poseAt} from '../missions/advanced-course';
@@ -8,7 +9,7 @@ export type LampSite={x:number;z:number;heading:number};
 export function streetLampSites(id:number,service=false,parking=false):LampSite[]{
  if(parking)return [{x:-7,z:-12,heading:Math.PI},{x:14,z:12,heading:0}];
  const sites:LampSite[]=[];
- const add=(p:{x:number;z:number},heading=0,offset=6.4)=>{const q={x:p.x+offset*Math.cos(heading),z:p.z+offset*Math.sin(heading),heading};if(!sites.some(s=>Math.hypot(s.x-q.x,s.z-q.z)<12))sites.push(q);};
+ const add=(p:{x:number;z:number},heading=0,offset=6.4)=>{const q={x:p.x+offset*Math.cos(heading),z:p.z+offset*Math.sin(heading),heading};if(id===2&&q.x>START_BAY.minX-.2&&q.x<START_BAY.maxX+.2&&q.z>START_BAY.minZ-.2&&q.z<START_BAY.maxZ+.2)q.x=START_BAY.maxX+1;if(!sites.some(s=>Math.hypot(s.x-q.x,s.z-q.z)<12))sites.push(q);};
  if(id<3){for(const z of [16,-8,-42])add({x:0,z});if(id===2){const p=ROUTES[id].points.at(-1)!;add(p,p.heading??0);}}
  else if(id<7){for(const e of ROUTES[id].encounters)add({x:e.x??0,z:e.z+Math.cos(e.heading??0)*16},e.heading??0);const p=ROUTES[id].points.at(-1)!;add(p,p.heading??0);}
  else if(id<9){const c=COURSES[id as 7|8];for(const g of c.gates){const p=poseAt(c.path,Math.max(0,g.s-8));add(p,p.heading);}if(id===8){let start=0;for(const zone of c.zones){for(const at of [(start+zone.end)/2,Math.max(start,zone.end-12)]){const p=poseAt(c.path,at);add(p,p.heading);}start=zone.end;}}add(c.path[0],poseAt(c.path,0).heading);}

@@ -1,0 +1,8 @@
+import {test,expect} from '@playwright/test';
+import {openCurrentPreview} from '../helpers/current-preview';
+test('Startvak missie 2: eerste meters vooruit en achteruit zonder onterechte rijbaanmelding',async({page})=>{
+ test.setTimeout(150000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await openCurrentPreview(page);await page.selectOption('#missionSelect','2');await page.selectOption('#dayPeriod','avond');await page.click('#headlights');
+ const vehicle=async()=>JSON.parse(await page.locator('.screen').getAttribute('data-vehicle')||'{}');
+ for(const gear of ['D','R']){if(gear==='R')await page.click('#reset');await page.selectOption('#missionGear',gear);await page.click('#start');await page.locator('.screen').scrollIntoViewIfNeeded();await expect.poll(async()=>Number(await page.locator('.screen').getAttribute('data-clock')),{timeout:45000}).toBeGreaterThanOrEqual(8);await page.keyboard.press('g');await page.keyboard.down('w');try{await expect.poll(async()=>(await vehicle()).z,{timeout:30000})[gear==='D'?'toBeLessThanOrEqual':'toBeGreaterThanOrEqual'](gear==='D'?17:22);}finally{await page.keyboard.up('w');}await page.keyboard.down('s');await expect(page.locator('#speed')).toHaveText('0');await page.keyboard.up('s');await expect(page.locator('#missionReport')).not.toContainText('buiten de rijbaan');await expect(page.locator('#missionReport')).not.toContainText('oefenlijn');await expect(page.locator('#trafficAlert')).not.toHaveAttribute('data-code',/LANE/);await page.locator('.screen').screenshot({path:test.info().outputPath('startvak-'+gear+'.png')});await page.click('#stop');}
+ expect(errors).toEqual([]);
+});
