@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorijsimulator · controle stuur en pedalen</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark}body{max-width:950px;margin:0 auto;padding:1rem;background:#111b26;color:#f2f5fa}
+h1{font-size:clamp(1.35rem,4vw,2rem)}.card{padding:1rem;border:1px solid #657489;border-radius:12px;margin:1rem 0;background:#1d2b3c}
+button,select{font:inherit;padding:.5rem;border-radius:7px}button{background:#a4f6ca;color:#101f21;border:0;cursor:pointer}
+a{color:#9edbff}.muted{color:#c3d0db}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.5rem}
+.item{border:1px solid #657489;padding:.5rem;border-radius:7px}.bar{height:13px;border:1px solid #8293a5;border-radius:6px;overflow:hidden;background:#293b4e}
+.fill{height:100%;background:#61dba3;width:0}output{font-variant-numeric:tabular-nums}strong{word-break:break-word}
+</style></head>
+<body><main><h1>Stuur en pedalen controleren</h1>
+<p>Technische voorbereiding voor de Nederlandse Autorijsimulator. Dit scherm <strong>bestuurt de auto nog niet</strong>. Gebruik het om straks jouw stuur en pedalen te herkennen, ongeacht het merk.</p>
+<div class="card"><button id="activate">Zoek aangesloten stuur / pedalen</button>
+<p id="status" role="status">Klik op de knop. Beweeg daarna het stuur of druk een pedaal of knop in.</p>
+<label for="devices">Apparaat: </label><select id="devices" aria-label="Kies aangesloten stuur of controller"><option value="">Nog geen apparaat gevonden</option></select>
+<p class="muted">Verschijnt er niets? Sluit het apparaat met USB aan, activeer het met een knop en gebruik Edge of Chrome op een HTTPS-adres of localhost. Sommige fabrikanten vereisen een stuurprogramma of pc-modus.</p></div>
+<div class="card"><h2>Ruwe signalen</h2><p id="identity">Nog geen apparaat gekozen.</p><div class="grid" id="axes"></div><h3>Knoppen</h3><div class="grid" id="buttons"></div></div>
+<div class="card"><h2>Later instellen</h2><p>Beweeg achtereenvolgens het stuur, het gaspedaal en het rempedaal. Noteer welke as verandert. Dezelfde as kan bij verschillende merken omgekeerd werken of twee pedalen combineren.</p>
+<p>Voor een echte rijfunctie bouwen we later een kalibratie met nulpunt, eindpunten, dode zone, noodstop en veilige terugval wanneer de stekker losraakt. Test dat eerst op de echte hardware.</p>
+<p><strong>Privacy:</strong> deze controle verstuurt geen meetwaarden en bewaart geen leerlinggegevens. Je kunt dit tabblad sluiten wanneer je klaar bent.</p></div>
+<p><a href="/">Terug naar de simulator</a></p></main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let enabled=false,chosen='',lastStructure='';
+function read(){try{return typeof navigator.getGamepads==='function'?[...navigator.getGamepads()].filter(Boolean):[]}catch{return []}}
+function node(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n}
+function update(){if(!enabled)return;
+ const pads=read(),sel=$('devices'),options=pads.map(p=>String(p.index)+':'+p.id);
+ if(options.join('|')!==lastStructure){lastStructure=options.join('|');sel.replaceChildren();if(!pads.length){sel.append(node('option','Geen apparaat gevonden'));sel.value='';}else{for(const p of pads){const o=node('option',p.id+' · #'+p.index);o.value=String(p.index);sel.append(o)}if(!pads.some(p=>String(p.index)===chosen))chosen=String(pads[0].index);sel.value=chosen;}}
+ const pad=pads.find(p=>String(p.index)===chosen);
+ $('status').textContent=!('getGamepads'in navigator)?'Deze browser ondersteunt geen Gamepad API.':pad?'Apparaat gevonden. Beweeg stuur en pedalen om de waarden te zien.':'Nog geen apparaat gevonden. Druk een knop in of beweeg het stuur.';
+ $('identity').textContent=pad?pad.id+' · '+pad.axes.length+' assen · '+pad.buttons.length+' knoppen':'Nog geen apparaat gekozen.';
+ const axes=$('axes'),buttons=$('buttons');axes.replaceChildren();buttons.replaceChildren();
+ if(pad){pad.axes.forEach((v,i)=>{const box=node('div');box.className='item';box.append(node('strong','As '+i+': '+Number(v).toFixed(3)));const bar=node('div');bar.className='bar';const fill=node('div');fill.className='fill';fill.style.width=(Math.max(0,Math.min(1,(Number(v)+1)/2))*100).toFixed(1)+'%';bar.append(fill);box.append(bar);axes.append(box)});
+ pad.buttons.forEach((b,i)=>{const box=node('div','Knop '+i+': '+Number(b.value).toFixed(3)+(b.pressed?' · ingedrukt':''));box.className='item';if(b.pressed)box.style.borderColor='#61dba3';buttons.append(box)});}
+ requestAnimationFrame(update);
+}
+$('activate').addEventListener('click',()=>{if(enabled)return;enabled=true;update()});
+$('devices').addEventListener('change',e=>{chosen=e.target.value});
+})();
+</script></body></html>
